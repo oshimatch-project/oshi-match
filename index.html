@@ -316,19 +316,35 @@ function openDM(name){
  document.getElementById("dmTitle").textContent=`${name}とのメッセージ`;
  renderChat(name);
 }
+
 function renderChat(name){
- const chat=state.chats[name]||[];
- document.getElementById("chatLog").innerHTML=chat.map(m=>`
- <div class="chat ${m.from==="me"?"mine":"theirs"}">${m.text}</div>`).join("");
- const choices=[
-  "こちらこそ！マッチングできて嬉しい♡",
-  "プロフィールを見て気になってたんだ。",
-  "これからいろいろお話ししたいな！"
- ];
- document.getElementById("replyChoices").innerHTML=choices.map((t,i)=>
-  `<button class="secondary" onclick="replyDM('${name}',${i})">${t}</button>`
- ).join("");
+  const chat = state.chats[name] || [];
+
+  document.getElementById("chatLog").innerHTML = chat.map(m => {
+    let type = "theirs";
+
+    if(m.from === "me"){
+      type = "mine";
+    }
+
+    return '<div class="chat ' + type + '">' + m.text + '</div>';
+  }).join("");
+
+  const choices = [
+    "こちらこそ！マッチングできて嬉しい♡",
+    "プロフィールを見て気になってたんだ。",
+    "これからいろいろお話ししたいな！"
+  ];
+
+  document.getElementById("replyChoices").innerHTML =
+    choices.map((t, i) => {
+      return '<button class="secondary" onclick="replyDM(' +
+        JSON.stringify(name) + ',' + i + ')">' +
+        t +
+        '</button>';
+    }).join("");
 }
+
 function replyDM(name,index){
  const choices=[
   "こちらこそ！マッチングできて嬉しい♡",
