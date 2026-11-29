@@ -262,73 +262,128 @@ function likeProfile(){
 
   const matched = has(state.matches, name);
 
+  let icon = "♡";
+  let heading = "LIKEを送ったよ！";
+  let message = "あなたの気持ちが届くといいね。";
   let dmButton = "";
 
   if(matched){
-    dmButton =
-      '<button class="primary" onclick="openDM(' +
-      JSON.stringify(name) +
-      ')">メッセージを送る♡</button>';
+    icon = "💗";
+    heading = "マッチング成立！";
+    message = "お互いに気になっていたみたい。";
+    dmButton = "<button class=\"primary\" onclick=\"openDM('" +
+      name + "')\">メッセージを送る♡</button>";
   }
 
-  document.getElementById("profileCard").innerHTML = `
-    <div style="text-align:center;padding:18px">
-      <div style="font-size:42px">${matched ? "💗" : "♡"}</div>
-      <h2>${matched ? "マッチング成立！" : "LIKEを送ったよ！"}</h2>
-      <div class="name">${name}</div>
-      <p>${matched ? "お互いに気になっていたみたい。" : "あなたの気持ちが届くといいね。"}</p>
-      ${dmButton}
-      <button class="secondary" onclick="nextProfile()">次の人を見る</button>
-    </div>
-  `;
+  document.getElementById("profileCard").innerHTML =
+    '<div style="text-align:center;padding:18px">' +
+    '<div style="font-size:42px">' + icon + '</div>' +
+    '<h2>' + heading + '</h2>' +
+    '<div class="name">' + name + '</div>' +
+    '<p>' + message + '</p>' +
+    dmButton +
+    '<button class="secondary" onclick="nextProfile()">次の人を見る</button>' +
+    '</div>';
 }
 
 function showLikes(){
- show("likesScreen");
- const incoming=document.getElementById("incomingList");
- incoming.innerHTML=state.incoming.map(name=>`
- <div class="item"><b>${name}</b>
- ${has(state.matches,name)?'<span class="tag">MATCH!</span>':""}
- <br><button class="secondary" onclick="viewIncoming('${name}')">プロフィールを見る</button>
- ${has(state.matches,name)?'<button class="primary" onclick="openDM('${name}')">DMする♡</button>':""}
- </div>`).join("") || "まだLIKEは届いていません。";
- document.getElementById("outgoingList").innerHTML=state.sent.map(name=>`
- <div class="item">${name} ${has(state.matches,name)?'<span class="tag">MATCH!</span>':""}</div>`).join("") || "まだLIKEを送っていません。";
+  show("likesScreen");
+
+  const incoming = document.getElementById("incomingList");
+
+  const incomingHtml = state.incoming.map(function(name){
+    let tag = "";
+    let dm = "";
+
+    if(has(state.matches, name)){
+      tag = '<span class="tag">MATCH!</span>';
+      dm = '<button class="primary" onclick="openDM(\'' +
+        name + '\')">DMする♡</button>';
+    }
+
+    return '<div class="item"><b>' + name + '</b>' +
+      tag +
+      '<br><button class="secondary" onclick="viewIncoming(\'' +
+      name + '\')">プロフィールを見る</button>' +
+      dm +
+      '</div>';
+  }).join("");
+
+  incoming.innerHTML = incomingHtml || "まだLIKEは届いていません。";
+
+  const outgoingHtml = state.sent.map(function(name){
+    let tag = "";
+
+    if(has(state.matches, name)){
+      tag = '<span class="tag">MATCH!</span>';
+    }
+
+    return '<div class="item">' + name + ' ' + tag + '</div>';
+  }).join("");
+
+  document.getElementById("outgoingList").innerHTML =
+    outgoingHtml || "まだLIKEを送っていません。";
 }
+
 function viewIncoming(name){
- const p=getProfile(name);
- if(!p)return;
- alert(`${p.name}\n\n${p.desc}\n\n好きなこと：${p.hobby||"—"}\n\n気になったら「探す」からLIKEを送ってね♡`);
+  const p = getProfile(name);
+
+  if(!p)return;
+
+  alert(
+    p.name + "\n\n" +
+    p.desc + "\n\n" +
+    "好きなこと：" + (p.hobby || "—") +
+    "\n\n気になったら「探す」からLIKEを送ってね♡"
+  );
 }
+
 function showMatches(){
- show("matchesScreen");
- document.getElementById("matchesList").innerHTML=state.matches.map(name=>`
- <div class="item"><b>${name}</b><br>
- <button class="primary" onclick="openDM('${name}')">メッセージを開く♡</button></div>`).join("") || "まだマッチングしていません。気になる相手にLIKEを送ってみよう♡";
+  show("matchesScreen");
+
+  const html = state.matches.map(function(name){
+    return '<div class="item"><b>' + name + '</b><br>' +
+      '<button class="primary" onclick="openDM(\'' +
+      name + '\')">メッセージを開く♡</button></div>';
+  }).join("");
+
+  document.getElementById("matchesList").innerHTML =
+    html || "まだマッチングしていません。気になる相手にLIKEを送ってみよう♡";
 }
+
 function openDM(name){
- if(!has(state.matches,name))return;
- if(!state.chats[name]){
-  state.chats[name]=[{from:"them",text:`マッチングありがとう！ ${name}です。こうしてお話しできて嬉しいです。` }];
- }
- save();
- show("dmScreen");
- document.getElementById("dmTitle").textContent=`${name}とのメッセージ`;
- renderChat(name);
+  if(!has(state.matches, name))return;
+
+  if(!state.chats[name]){
+    state.chats[name] = [{
+      from:"them",
+      text:"マッチングありがとう！ " + name +
+        "です。こうしてお話しできて嬉しいです。"
+    }];
+  }
+
+  save();
+  show("dmScreen");
+
+  document.getElementById("dmTitle").textContent =
+    name + "とのメッセージ";
+
+  renderChat(name);
 }
 
 function renderChat(name){
   const chat = state.chats[name] || [];
 
-  document.getElementById("chatLog").innerHTML = chat.map(m => {
-    let type = "theirs";
+  document.getElementById("chatLog").innerHTML =
+    chat.map(function(m){
+      let type = "theirs";
 
-    if(m.from === "me"){
-      type = "mine";
-    }
+      if(m.from === "me"){
+        type = "mine";
+      }
 
-    return '<div class="chat ' + type + '">' + m.text + '</div>';
-  }).join("");
+      return '<div class="chat ' + type + '">' + m.text + '</div>';
+    }).join("");
 
   const choices = [
     "こちらこそ！マッチングできて嬉しい♡",
@@ -337,28 +392,37 @@ function renderChat(name){
   ];
 
   document.getElementById("replyChoices").innerHTML =
-    choices.map((t, i) => {
-      return '<button class="secondary" onclick="replyDM(' +
-        JSON.stringify(name) + ',' + i + ')">' +
-        t +
-        '</button>';
+    choices.map(function(t, i){
+      return '<button class="secondary" onclick="replyDM(\'' +
+        name + '\',' + i + ')">' + t + '</button>';
     }).join("");
 }
 
-function replyDM(name,index){
- const choices=[
-  "こちらこそ！マッチングできて嬉しい♡",
-  "プロフィールを見て気になってたんだ。",
-  "これからいろいろお話ししたいな！"
- ];
- const replies=[
-  "そう言ってもらえると嬉しいです。これからよろしくね！",
-  "えっ、そうだったんだ。プロフィールを見てもらえて嬉しいな。",
-  "もちろん！ゆっくりお互いのことを知っていこう。"
- ];
- state.chats[name].push({from:"me",text:choices[index]});
- state.chats[name].push({from:"them",text:replies[index]});
- save();renderChat(name);
+function replyDM(name, index){
+  const choices = [
+    "こちらこそ！マッチングできて嬉しい♡",
+    "プロフィールを見て気になってたんだ。",
+    "これからいろいろお話ししたいな！"
+  ];
+
+  const replies = [
+    "そう言ってもらえると嬉しいです。これからよろしくね！",
+    "えっ、そうだったんだ。プロフィールを見てもらえて嬉しいな。",
+    "もちろん！ゆっくりお互いのことを知っていこう。"
+  ];
+
+  state.chats[name].push({
+    from:"me",
+    text:choices[index]
+  });
+
+  state.chats[name].push({
+    from:"them",
+    text:replies[index]
+  });
+
+  save();
+  renderChat(name);
 }
 
 Object.assign(window, {
