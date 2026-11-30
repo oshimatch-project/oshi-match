@@ -372,58 +372,151 @@ function openDM(name){
 }
 
 function renderChat(name){
-  const chat = state.chats[name] || [];
+  var chat = state.chats[name] || [];
+  var chatHtml = "";
 
-  document.getElementById("chatLog").innerHTML =
-    chat.map(function(m){
-      let type = "theirs";
+  chat.forEach(function(m){
+    var type = "theirs";
+    if(m.from === "me") type = "mine";
+    chatHtml += '<div class="chat ' + type + '">' + m.text + '</div>';
+  });
 
-      if(m.from === "me"){
-        type = "mine";
-      }
+  document.getElementById("chatLog").innerHTML = chatHtml;
 
-      return '<div class="chat ' + type + '">' + m.text + '</div>';
-    }).join("");
-
-  const choices = [
+  var choices = [
     "こちらこそ！マッチングできて嬉しい♡",
     "プロフィールを見て気になってたんだ。",
     "これからいろいろお話ししたいな！"
   ];
 
-  document.getElementById("replyChoices").innerHTML =
-    choices.map(function(t, i){
-      return '<button class="secondary" onclick="replyDM(\'' +
-        name + '\',' + i + ')">' + t + '</button>';
-    }).join("");
+  if(name === "五月雨空也"){
+    var inviteExists = chat.some(function(m){ return m.event === "kuya_invite"; });
+    var inviteAnswered = chat.some(function(m){ return m.event === "kuya_invite_answer"; });
+    var dateStarted = chat.some(function(m){ return m.event === "kuya_date_started"; });
+    var dateDone = chat.some(function(m){ return m.event === "kuya_date_done"; });
+
+    if(inviteExists && !inviteAnswered){
+      choices = [
+        "行きたい！",
+        "空也くんとなら、どこでも楽しそう。",
+        "誘ってくれるのを待ってたよ。"
+      ];
+    }else if(inviteAnswered && !dateStarted){
+      document.getElementById("replyChoices").innerHTML =
+        '<button class="primary" onclick="startKuyaDate(\'' + name + '\')">サイゼリヤデートへ♡</button>';
+      return;
+    }else if(dateStarted && !dateDone){
+      choices = [
+        "緊張してる？",
+        "一緒に来られて嬉しいな。",
+        "何食べる？一緒に選ぼう！"
+      ];
+    }
+  }
+
+  var buttonsHtml = "";
+  choices.forEach(function(text, index){
+    buttonsHtml += '<button class="secondary" onclick="replyDM(\'' + name + '\',' + index + ')">' + text + '</button>';
+  });
+  document.getElementById("replyChoices").innerHTML = buttonsHtml;
 }
 
 function replyDM(name, index){
-  const choices = [
+  var chat = state.chats[name] || [];
+  state.chats[name] = chat;
+
+  if(name === "五月雨空也"){
+    var inviteExists = chat.some(function(m){ return m.event === "kuya_invite"; });
+    var inviteAnswered = chat.some(function(m){ return m.event === "kuya_invite_answer"; });
+    var dateStarted = chat.some(function(m){ return m.event === "kuya_date_started"; });
+    var dateDone = chat.some(function(m){ return m.event === "kuya_date_done"; });
+
+    if(inviteExists && !inviteAnswered){
+      var inviteChoices = [
+        "行きたい！",
+        "空也くんとなら、どこでも楽しそう。",
+        "誘ってくれるのを待ってたよ。"
+      ];
+      var inviteReplies = [
+        "……え、いいの？ いや、もちろん。俺から誘ったんだし。",
+        "っ、そういうことさらっと言うよね。……じゃあ、俺が考えておく。",
+        "……待ってたって。そういうの、反則だろ。"
+      ];
+      chat.push({from:"me", text:inviteChoices[index], event:"kuya_invite_answer"});
+      chat.push({from:"them", text:inviteReplies[index]});
+      chat.push({from:"them", text:"じゃあ今度、サイゼリヤに行こう。気取らずゆっくり話したいし。……嫌じゃなければ。", event:"kuya_date_ready"});
+      save();
+      renderChat(name);
+      return;
+    }
+
+    if(dateStarted && !dateDone){
+      var dateChoices = [
+        "緊張してる？",
+        "一緒に来られて嬉しいな。",
+        "何食べる？一緒に選ぼう！"
+      ];
+      var dateReplies = [
+        "してない。……いや、ちょっとだけ。君の前だと格好つけたくなるんだよ。",
+        "……そういうの、急に言うのずるい。俺も、楽しみにしてた。",
+        "いいね。じゃあ一緒にメニューを見よう。君のおすすめも知りたいし。"
+      ];
+      chat.push({from:"me", text:dateChoices[index], event:"kuya_date_reply"});
+      chat.push({from:"them", text:dateReplies[index], event:"kuya_date_done"});
+      chat.push({from:"them", text:"最初は少し緊張したけど、気づけば二人で笑い合える時間になっていた。", event:"kuya_date_epilogue"});
+      save();
+      renderChat(name);
+      return;
+    }
+  }
+
+  var choices = [
     "こちらこそ！マッチングできて嬉しい♡",
     "プロフィールを見て気になってたんだ。",
     "これからいろいろお話ししたいな！"
   ];
-
-  const replies = [
+  var replies = [
     "そう言ってもらえると嬉しいです。これからよろしくね！",
     "えっ、そうだったんだ。プロフィールを見てもらえて嬉しいな。",
     "もちろん！ゆっくりお互いのことを知っていこう。"
   ];
 
-  state.chats[name].push({
-    from:"me",
-    text:choices[index]
-  });
+  chat.push({from:"me", text:choices[index]});
+  chat.push({from:"them", text:replies[index]});
 
-  state.chats[name].push({
-    from:"them",
-    text:replies[index]
-  });
+  if(name === "五月雨空也"){
+    var normalReplyCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+    var alreadyInvited = chat.some(function(m){ return m.event === "kuya_invite"; });
+
+    if(normalReplyCount >= 3 && !alreadyInvited){
+      chat.push({from:"them", text:"そういえばさ。今度、俺と出かけない？ 君となら、きっと楽しいと思うんだよね。", event:"kuya_invite"});
+    }
+  }
 
   save();
   renderChat(name);
 }
+
+function startKuyaDate(name){
+  if(name !== "五月雨空也") return;
+
+  var chat = state.chats[name] || [];
+  var accepted = chat.some(function(m){ return m.event === "kuya_invite_answer"; });
+  var alreadyStarted = chat.some(function(m){ return m.event === "kuya_date_started"; });
+  if(!accepted || alreadyStarted) return;
+
+  chat.push({from:"them", text:"待った？ ……いや、俺も今来たところ。", event:"kuya_date_started"});
+  chat.push({from:"them", text:"サイゼリヤって落ち着くよね。こういうところで、ゆっくり話すのもいいと思って。"});
+  chat.push({from:"them", text:"……別に緊張してるわけじゃないけど。"});
+
+  state.chats[name] = chat;
+  save();
+  renderChat(name);
+}
+
+window.startKuyaDate = startKuyaDate;
 
 Object.assign(window, {
   show,
