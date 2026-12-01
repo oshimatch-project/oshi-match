@@ -415,35 +415,96 @@ function renderChat(name){
         "一緒に来られて嬉しいな。",
         "何食べる？一緒に選ぼう！"
       ];
+    }else if(dateDone){
+      document.getElementById("replyChoices").innerHTML = "";
+      return;
     }else if(!inviteExists){
-      
-if(normalReplyCount === 0){
-  choices = [
-    "こちらこそ！マッチングできて嬉しい♡",
-    "プロフィールを見て気になってたんだ。",
-    "空也くんとお話ししてみたかったの！"
-  ];
-}else if(normalReplyCount === 1){
-  choices = [
-    "趣味の時間を楽しんでるよ！",
-    "空也くんのことも知りたいな。",
-    "最近はちょっと忙しいかな。"
-  ];
-}else if(normalReplyCount === 2){
-  choices = [
-    "私も空也くんのこと気になる！",
-    "もっといろいろ話したいな。",
-    "実際に会ったら楽しそうだね。"
-  ];
-}else if(normalReplyCount === 3){
-  choices = [
-    "私も話してると楽しいよ。",
-    "それって脈ありってこと？",
-    "今度は直接お話ししたいな。"
-  ];
-}
+      if(normalReplyCount === 0){
+        choices = [
+          "こちらこそ！マッチングできて嬉しい♡",
+          "プロフィールを見て気になってたんだ。",
+          "空也くんとお話ししてみたかったの！"
+        ];
+      }else if(normalReplyCount === 1){
+        choices = [
+          "趣味の時間を楽しんでるよ！",
+          "空也くんのことも知りたいな。",
+          "最近はちょっと忙しいかな。"
+        ];
+      }else if(normalReplyCount === 2){
+        choices = [
+          "私も空也くんのこと気になる！",
+          "もっといろいろ話したいな。",
+          "実際に会ったら楽しそうだね。"
+        ];
+      }else{
+        choices = [
+          "私も話してると楽しいよ。",
+          "それって脈ありってこと？",
+          "今度は直接お話ししたいな。"
+        ];
+      }
     }
   }
+
+  if(name === "風真玲太"){
+    var reitaReplyCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    var reitaInviteExists = chat.some(function(m){ return m.event === "reita_invite"; });
+    var reitaInviteAnswered = chat.some(function(m){ return m.event === "reita_invite_answer"; });
+    var reitaDateStarted = chat.some(function(m){ return m.event === "reita_date_started"; });
+    var reitaDateDone = chat.some(function(m){ return m.event === "reita_date_done"; });
+
+    if(reitaInviteExists && !reitaInviteAnswered){
+      choices = [
+        "行きたい！楽しみにしてるね♡",
+        "玲太くんと二人で出かけられるの嬉しいな。",
+        "どこに連れて行ってくれるの？"
+      ];
+    }else if(reitaInviteAnswered && !reitaDateStarted){
+      document.getElementById("replyChoices").innerHTML =
+        '<button class="primary" onclick="startReitaDate(\'' + name + '\')">玲太くんとデートへ♡</button>';
+      return;
+    }else if(reitaDateStarted && !reitaDateDone){
+      choices = [
+        "今日は誘ってくれてありがとう！",
+        "二人でいると、なんだか落ち着くね。",
+        "もう少し一緒にいたいな。"
+      ];
+    }else if(reitaDateDone){
+      document.getElementById("replyChoices").innerHTML = "";
+      return;
+    }else if(!reitaInviteExists){
+      if(reitaReplyCount === 0){
+        choices = [
+          "こちらこそ！よろしくね♡",
+          "プロフィールを見て気になってたの！",
+          "玲太くんって、すごく話しやすそうだね！"
+        ];
+      }else if(reitaReplyCount === 1){
+        choices = [
+          "今日はちょっと疲れちゃったかな。",
+          "嬉しいことがあったよ！",
+          "玲太くんの一日も聞きたいな。"
+        ];
+      }else if(reitaReplyCount === 2){
+        choices = [
+          "私も玲太くんからの連絡、楽しみだよ。",
+          "みんなにもそうやって優しいの？",
+          "それって、ちょっと期待しちゃうな♡"
+        ];
+      }else{
+        choices = [
+          "私も同じ気持ちだよ。",
+          "玲太くん、意外と積極的なんだね♡",
+          "もっと近くでお話ししたいな。"
+        ];
+      }
+    }
+  }
+
   var buttonsHtml = "";
   choices.forEach(function(text, index){
     buttonsHtml += '<button class="secondary" onclick="replyDM(\'' + name + '\',' + index + ')">' + text + '</button>';
@@ -454,6 +515,127 @@ if(normalReplyCount === 0){
 function replyDM(name, index){
   var chat = state.chats[name] || [];
   state.chats[name] = chat;
+
+  if(name === "風真玲太"){
+    var reitaCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    var reitaInvite = chat.some(function(m){ return m.event === "reita_invite"; });
+    var reitaAnswered = chat.some(function(m){ return m.event === "reita_invite_answer"; });
+    var reitaStarted = chat.some(function(m){ return m.event === "reita_date_started"; });
+    var reitaDone = chat.some(function(m){ return m.event === "reita_date_done"; });
+
+    if(reitaInvite && !reitaAnswered){
+      var inviteChoices = [
+        "行きたい！楽しみにしてるね♡",
+        "玲太くんと二人で出かけられるの嬉しいな。",
+        "どこに連れて行ってくれるの？"
+      ];
+      var inviteReplies = [
+        "本当？よかった！君と一緒に行きたい場所を考えておくね。",
+        "俺も嬉しいよ。二人でゆっくり過ごせるの、楽しみだな。",
+        "ふふ、それは当日までのお楽しみ。きっと気に入ってもらえると思うよ！"
+      ];
+
+      chat.push({from:"me", text:inviteChoices[index], event:"reita_invite_answer"});
+      chat.push({from:"them", text:inviteReplies[index]});
+      chat.push({from:"them", text:"じゃあ、今度の休みにカフェへ行かない？そのあと、街を少し散歩するのもいいな。", event:"reita_date_ready"});
+      save();
+      renderChat(name);
+      return;
+    }
+
+    if(reitaStarted && !reitaDone){
+      var dateChoices = [
+        "今日は誘ってくれてありがとう！",
+        "二人でいると、なんだか落ち着くね。",
+        "もう少し一緒にいたいな。"
+      ];
+      var dateReplies = [
+        "こちらこそ来てくれてありがとう！今日は君と過ごしたくて、ちょっと楽しみにしてたんだ。",
+        "本当？よかった。俺も君といると自然体でいられる気がするよ。",
+        "……嬉しいな。俺も、もう少し君と一緒にいたいと思ってた。"
+      ];
+
+      chat.push({from:"me", text:dateChoices[index], event:"reita_date_reply"});
+      chat.push({from:"them", text:dateReplies[index], event:"reita_date_done"});
+      chat.push({from:"them", text:"みんなに向ける笑顔とは少し違う、君だけに見せる照れた笑顔。今日は二人にとって、忘れられない一日になった。", event:"reita_date_epilogue"});
+      save();
+      renderChat(name);
+      return;
+    }
+
+    if(!reitaInvite){
+      var reitaChoices = [];
+      var reitaReplies = [];
+
+      if(reitaCount === 0){
+        reitaChoices = [
+          "こちらこそ！よろしくね♡",
+          "プロフィールを見て気になってたの！",
+          "玲太くんって、すごく話しやすそうだね！"
+        ];
+        reitaReplies = [
+          "ありがとう！俺もこうして話せて嬉しいよ。これからよろしくね！",
+          "えっ、そうだったんだ。嬉しいな。俺も君のこと、もっと知りたいよ。",
+          "よく言われるかも。でも、君にもそう思ってもらえたなら嬉しいな！"
+        ];
+      }else if(reitaCount === 1){
+        reitaChoices = [
+          "今日はちょっと疲れちゃったかな。",
+          "嬉しいことがあったよ！",
+          "玲太くんの一日も聞きたいな。"
+        ];
+        reitaReplies = [
+          "そっか、お疲れさま。今日はゆっくり休んでね。少しでも気分転換になったらいいな。",
+          "いいね！何があったの？よかったら俺にも聞かせてほしいな。",
+          "俺はね、今日は友達と話してたよ。楽しかったけど、君と話せるのも楽しみにしてたんだ。"
+        ];
+      }else if(reitaCount === 2){
+        reitaChoices = [
+          "私も玲太くんからの連絡、楽しみだよ。",
+          "みんなにもそうやって優しいの？",
+          "それって、ちょっと期待しちゃうな♡"
+        ];
+        reitaReplies = [
+          "本当？それを聞けて嬉しいな。俺も君からの連絡、待ってるんだよ。",
+          "うーん、そう見えるかもしれないね。でも、君と話しているときの気持ちは、誰にでも同じってわけじゃないよ。",
+          "期待してくれていいよ。俺も、君とはもっと仲良くなりたいと思ってるから。"
+        ];
+      }else{
+        reitaChoices = [
+          "私も同じ気持ちだよ。",
+          "玲太くん、意外と積極的なんだね♡",
+          "もっと近くでお話ししたいな。"
+        ];
+        reitaReplies = [
+          "よかった。君も同じ気持ちでいてくれたんだね。……もっと近くにいたいな。",
+          "ふふ、好きな人にはちゃんと気持ちを伝えたいからね。",
+          "俺もそうしたい。よかったら今度、二人で出かけない？"
+        ];
+      }
+
+      chat.push({from:"me", text:reitaChoices[index]});
+      chat.push({from:"them", text:reitaReplies[index]});
+
+      var reitaUpdatedCount = chat.filter(function(m){
+        return m.from === "me" && !m.event;
+      }).length;
+
+      if(reitaUpdatedCount >= 4){
+        chat.push({
+          from:"them",
+          text:"君ともっと一緒にいたいんだ。今度、二人で出かけてみない？",
+          event:"reita_invite"
+        });
+      }
+
+      save();
+      renderChat(name);
+      return;
+    }
+  }
 
   if(name === "五月雨空也"){
     var inviteExists = chat.some(function(m){ return m.event === "kuya_invite"; });
@@ -614,6 +796,36 @@ function startKuyaDate(name){
   save();
   renderChat(name);
 }
+
+function startReitaDate(name){
+  if(name !== "風真玲太") return;
+
+  var chat = state.chats[name] || [];
+  var accepted = chat.some(function(m){ return m.event === "reita_invite_answer"; });
+  var alreadyStarted = chat.some(function(m){ return m.event === "reita_date_started"; });
+
+  if(!accepted || alreadyStarted) return;
+
+  chat.push({
+    from:"them",
+    text:"待たせちゃったかな？今日は来てくれてありがとう！",
+    event:"reita_date_started"
+  });
+  chat.push({
+    from:"them",
+    text:"このカフェ、雰囲気がいいよね。君と来てみたかったんだ。"
+  });
+  chat.push({
+    from:"them",
+    text:"このあと少し街を歩かない？まだ君と一緒にいたいな。"
+  });
+
+  state.chats[name] = chat;
+  save();
+  renderChat(name);
+}
+
+window.startReitaDate = startReitaDate;
 
 window.startKuyaDate = startKuyaDate;
 
