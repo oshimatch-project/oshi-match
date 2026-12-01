@@ -416,25 +416,26 @@ function renderChat(name){
         "何食べる？一緒に選ぼう！"
       ];
     }else if(!inviteExists){
-      if(normalReplyCount === 0){
-        choices = [
-          "趣味の時間を楽しんでるよ！",
-          "空也くんのことも知りたいな。",
-          "最近はちょっと忙しいかな。"
-        ];
-      }else if(normalReplyCount === 1){
-        choices = [
-          "私も空也くんのこと気になる！",
-          "もっといろいろ話したいな。",
-          "実際に会ったら楽しそうだね。"
-        ];
-      }else if(normalReplyCount === 2){
-        choices = [
-          "私も話してると楽しいよ。",
-          "それって脈ありってこと？",
-          "今度は直接お話ししたいな。"
-        ];
-      }
+      
+if(normalReplyCount === 0){
+  choices = [
+    "こちらこそ！マッチングできて嬉しい♡",
+    "プロフィールを見て気になってたんだ。",
+    "空也くんとお話ししてみたかったの！"
+  ];
+}else if(normalReplyCount === 1){
+  choices = [
+    "趣味の時間を楽しんでるよ！",
+    "空也くんのことも知りたいな。",
+    "最近はちょっと忙しいかな。"
+  ];
+}else if(normalReplyCount === 2){
+  choices = [
+    "私も空也くんのこと気になる！",
+    "もっといろいろ話したいな。",
+    "実際に会ったら楽しそうだね。"
+  ];
+}
     }
   }
 
