@@ -390,6 +390,10 @@ function renderChat(name){
   ];
 
   if(name === "五月雨空也"){
+    var normalReplyCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
     var inviteExists = chat.some(function(m){ return m.event === "kuya_invite"; });
     var inviteAnswered = chat.some(function(m){ return m.event === "kuya_invite_answer"; });
     var dateStarted = chat.some(function(m){ return m.event === "kuya_date_started"; });
@@ -411,6 +415,26 @@ function renderChat(name){
         "一緒に来られて嬉しいな。",
         "何食べる？一緒に選ぼう！"
       ];
+    }else if(!inviteExists){
+      if(normalReplyCount === 0){
+        choices = [
+          "趣味の時間を楽しんでるよ！",
+          "空也くんのことも知りたいな。",
+          "最近はちょっと忙しいかな。"
+        ];
+      }else if(normalReplyCount === 1){
+        choices = [
+          "私も空也くんのこと気になる！",
+          "もっといろいろ話したいな。",
+          "実際に会ったら楽しそうだね。"
+        ];
+      }else if(normalReplyCount === 2){
+        choices = [
+          "私も話してると楽しいよ。",
+          "それって脈ありってこと？",
+          "今度は直接お話ししたいな。"
+        ];
+      }
     }
   }
 
@@ -442,6 +466,7 @@ function replyDM(name, index){
         "っ、そういうことさらっと言うよね。……じゃあ、俺が考えておく。",
         "……待ってたって。そういうの、反則だろ。"
       ];
+
       chat.push({from:"me", text:inviteChoices[index], event:"kuya_invite_answer"});
       chat.push({from:"them", text:inviteReplies[index]});
       chat.push({from:"them", text:"じゃあ今度、サイゼリヤに行こう。気取らずゆっくり話したいし。……嫌じゃなければ。", event:"kuya_date_ready"});
@@ -461,9 +486,73 @@ function replyDM(name, index){
         "……そういうの、急に言うのずるい。俺も、楽しみにしてた。",
         "いいね。じゃあ一緒にメニューを見よう。君のおすすめも知りたいし。"
       ];
+
       chat.push({from:"me", text:dateChoices[index], event:"kuya_date_reply"});
       chat.push({from:"them", text:dateReplies[index], event:"kuya_date_done"});
       chat.push({from:"them", text:"最初は少し緊張したけど、気づけば二人で笑い合える時間になっていた。", event:"kuya_date_epilogue"});
+      save();
+      renderChat(name);
+      return;
+    }
+
+    if(!inviteExists){
+      var normalReplyCount = chat.filter(function(m){
+        return m.from === "me" && !m.event;
+      }).length;
+
+      var stageChoices = [];
+      var stageReplies = [];
+
+      if(normalReplyCount === 0){
+        stageChoices = [
+          "趣味の時間を楽しんでるよ！",
+          "空也くんのことも知りたいな。",
+          "最近はちょっと忙しいかな。"
+        ];
+        stageReplies = [
+          "そうなんだ。好きなことを楽しんでる時間って、いいよね。俺もそういう時間は大事にしたいな。",
+          "俺？ えっと、俺のこと？ ……なんか、改めて聞かれると少し照れるね。",
+          "そっか。忙しいんだね。無理はしないでね。こうして話せるときに話せたら嬉しいし。"
+        ];
+      }else if(normalReplyCount === 1){
+        stageChoices = [
+          "私も空也くんのこと気になる！",
+          "もっといろいろ話したいな。",
+          "実際に会ったら楽しそうだね。"
+        ];
+        stageReplies = [
+          "……本当？ それ、ちょっと嬉しいな。俺も君のこと、もっと知りたいと思ってた。",
+          "うん。俺もまだ聞きたいことがあるし、ゆっくり話していこうよ。",
+          "実際に？ ……そうだね。会って話したら、今よりもっと楽しいかもしれない。"
+        ];
+      }else{
+        stageChoices = [
+          "私も話してると楽しいよ。",
+          "それって脈ありってこと？",
+          "今度は直接お話ししたいな。"
+        ];
+        stageReplies = [
+          "……よかった。俺も、君と話してると時間が経つのが早いんだよね。",
+          "えっ。そ、そういう意味で言ったんだけど……気づいてた？",
+          "……俺もそうしたい。よかったら今度、俺と出かけない？"
+        ];
+      }
+
+      chat.push({from:"me", text:stageChoices[index]});
+      chat.push({from:"them", text:stageReplies[index]});
+
+      var updatedCount = chat.filter(function(m){
+        return m.from === "me" && !m.event;
+      }).length;
+
+      if(updatedCount >= 3){
+        chat.push({
+          from:"them",
+          text:"……今度、俺と出かけない？ 君となら、きっと楽しいと思うんだよね。",
+          event:"kuya_invite"
+        });
+      }
+
       save();
       renderChat(name);
       return;
@@ -475,6 +564,7 @@ function replyDM(name, index){
     "プロフィールを見て気になってたんだ。",
     "これからいろいろお話ししたいな！"
   ];
+
   var replies = [
     "そう言ってもらえると嬉しいです。これからよろしくね！",
     "えっ、そうだったんだ。プロフィールを見てもらえて嬉しいな。",
@@ -483,17 +573,6 @@ function replyDM(name, index){
 
   chat.push({from:"me", text:choices[index]});
   chat.push({from:"them", text:replies[index]});
-
-  if(name === "五月雨空也"){
-    var normalReplyCount = chat.filter(function(m){
-      return m.from === "me" && !m.event;
-    }).length;
-    var alreadyInvited = chat.some(function(m){ return m.event === "kuya_invite"; });
-
-    if(normalReplyCount >= 3 && !alreadyInvited){
-      chat.push({from:"them", text:"そういえばさ。今度、俺と出かけない？ 君となら、きっと楽しいと思うんだよね。", event:"kuya_invite"});
-    }
-  }
 
   save();
   renderChat(name);
