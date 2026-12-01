@@ -505,6 +505,64 @@ function renderChat(name){
     }
   }
 
+  if(name === "不破湊"){
+    var fuwaReplyCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    var fuwaInviteExists = chat.some(function(m){ return m.event === "fuwa_invite"; });
+    var fuwaInviteAnswered = chat.some(function(m){ return m.event === "fuwa_invite_answer"; });
+    var fuwaDateStarted = chat.some(function(m){ return m.event === "fuwa_date_started"; });
+    var fuwaDateDone = chat.some(function(m){ return m.event === "fuwa_date_done"; });
+
+    if(fuwaInviteExists && !fuwaInviteAnswered){
+      choices = [
+        "行きたい！楽しみ♡",
+        "湊くんと二人きり？ちょっとドキドキする。",
+        "誘ってくれるの待ってたよ。"
+      ];
+    }else if(fuwaInviteAnswered && !fuwaDateStarted){
+      document.getElementById("replyChoices").innerHTML =
+        '<button class="primary" onclick="startFuwaDate(\'' + name + '\')">湊くんと夜カフェデートへ♡</button>';
+      return;
+    }else if(fuwaDateStarted && !fuwaDateDone){
+      choices = [
+        "今日は湊くんと来られて嬉しい！",
+        "今日はいつもより優しいね？",
+        "もう少し一緒にいたいな。"
+      ];
+    }else if(fuwaDateDone){
+      document.getElementById("replyChoices").innerHTML = "";
+      return;
+    }else if(!fuwaInviteExists){
+      if(fuwaReplyCount === 0){
+        choices = [
+          "こちらこそ！よろしくね♡",
+          "湊くんとお話ししてみたかったの！",
+          "なんだか緊張しちゃうな。"
+        ];
+      }else if(fuwaReplyCount === 1){
+        choices = [
+          "ちょっと疲れちゃったかも。",
+          "今日はいいことがあったよ！",
+          "湊くんはどんな一日だった？"
+        ];
+      }else if(fuwaReplyCount === 2){
+        choices = [
+          "私からの連絡、待っててくれたの？",
+          "湊くんって意外と寂しがり屋？",
+          "私も湊くんと話すの楽しみだよ。"
+        ];
+      }else{
+        choices = [
+          "私も声が聞きたいな。",
+          "そんなこと言われたら照れちゃう。",
+          "湊くん、甘えんぼさんだね♡"
+        ];
+      }
+    }
+  }
+
   var buttonsHtml = "";
   choices.forEach(function(text, index){
     buttonsHtml += '<button class="secondary" onclick="replyDM(\'' + name + '\',' + index + ')">' + text + '</button>';
@@ -515,7 +573,130 @@ function renderChat(name){
 function replyDM(name, index){
   var chat = state.chats[name] || [];
   state.chats[name] = chat;
+  if(name === "不破湊"){
+    var fuwaInvite = chat.some(function(m){ return m.event === "fuwa_invite"; });
+    var fuwaAnswered = chat.some(function(m){ return m.event === "fuwa_invite_answer"; });
+    var fuwaStarted = chat.some(function(m){ return m.event === "fuwa_date_started"; });
+    var fuwaDone = chat.some(function(m){ return m.event === "fuwa_date_done"; });
 
+    if(fuwaInvite && !fuwaAnswered){
+      var inviteChoices = [
+        "行きたい！楽しみにしてるね♡",
+        "湊くんと二人きり？ちょっとドキドキする。",
+        "誘ってくれるの待ってたよ。"
+      ];
+      var inviteReplies = [
+        "ほんま？よかった〜。君とゆっくり過ごせるん、楽しみやわ。",
+        "はは、そんな緊張せんでも大丈夫やって。俺も楽しみにしてるよ。",
+        "え〜、待っててくれたん？それは嬉しいなぁ。"
+      ];
+
+      chat.push({from:"me", text:inviteChoices[index], event:"fuwa_invite_answer"});
+      chat.push({from:"them", text:inviteReplies[index]});
+      chat.push({from:"them", text:"じゃあ今度、夜カフェ行こか。夜の方がゆっくり話せそうやし。君と二人で過ごしてみたいんよね。", event:"fuwa_date_ready"});
+      save();
+      renderChat(name);
+      return;
+    }
+
+    if(fuwaStarted && !fuwaDone){
+      var dateChoices = [
+        "今日は湊くんと来られて嬉しい！",
+        "今日はいつもより優しいね？",
+        "もう少し一緒にいたいな。"
+      ];
+      var dateReplies = [
+        "俺も。君と来るん、楽しみにしてたんよ。",
+        "いつも優しいつもりやけどな〜。……今日はちょっと特別かも。",
+        "……帰したくないって言うたら、困る？"
+      ];
+
+      chat.push({from:"me", text:dateChoices[index], event:"fuwa_date_reply"});
+      chat.push({from:"them", text:dateReplies[index], event:"fuwa_date_done"});
+      chat.push({from:"them", text:"いつもの余裕たっぷりな笑顔。その奥に、君と離れがたい気持ちが少しだけのぞいていた。", event:"fuwa_date_epilogue"});
+      save();
+      renderChat(name);
+      return;
+    }
+
+    if(fuwaDone){
+      return;
+    }
+
+    if(!fuwaInvite){
+      var fuwaCount = chat.filter(function(m){
+        return m.from === "me" && !m.event;
+      }).length;
+
+      var fuwaChoices = [];
+      var fuwaReplies = [];
+
+      if(fuwaCount === 0){
+        fuwaChoices = [
+          "こちらこそ！よろしくね♡",
+          "湊くんとお話ししてみたかったの！",
+          "なんだか緊張しちゃうな。"
+        ];
+        fuwaReplies = [
+          "お、ありがと〜！気楽に話してくれたらええからね。よろしく〜。",
+          "え〜、ほんま？嬉しいなぁ。俺も君と話してみたかったんよ。",
+          "はは、そんな緊張せんでええよ。ゆっくり仲良くなろな〜。"
+        ];
+      }else if(fuwaCount === 1){
+        fuwaChoices = [
+          "ちょっと疲れちゃったかも。",
+          "今日はいいことがあったよ！",
+          "湊くんはどんな一日だった？"
+        ];
+        fuwaReplies = [
+          "お疲れさま〜。ちゃんと休まなあかんよ？無理せんといてな。",
+          "おっ、ええやん！何があったん？俺にも聞かせて〜。",
+          "俺はぼちぼちかな〜。でも、こうして君と話せてるし、ええ日やね。"
+        ];
+      }else if(fuwaCount === 2){
+        fuwaChoices = [
+          "私からの連絡、待っててくれたの？",
+          "湊くんって意外と寂しがり屋？",
+          "私も湊くんと話すの楽しみだよ。"
+        ];
+        fuwaReplies = [
+          "ん〜？バレた？まあ、君からやったら嬉しいなって思ってるよ。",
+          "あはは、どうやろね〜。君がおらんとちょっと寂しいかも？",
+          "ほんま？それ聞けただけで、今日の俺はご機嫌やわ。"
+        ];
+      }else{
+        fuwaChoices = [
+          "私も声が聞きたいな。",
+          "そんなこと言われたら照れちゃう。",
+          "湊くん、甘えんぼさんだね♡"
+        ];
+        fuwaReplies = [
+          "ほんま？じゃあ今度、電話でもしてみよか。君の声、聞いてみたいし。",
+          "はは、照れてるん？かわええなぁ。……俺も、ちょっと照れてるけど。",
+          "あはは、バレてもうた。……君の前やと、ちょっと甘えたくなるんよね。"
+        ];
+      }
+
+      chat.push({from:"me", text:fuwaChoices[index]});
+      chat.push({from:"them", text:fuwaReplies[index]});
+
+      var fuwaUpdatedCount = chat.filter(function(m){
+        return m.from === "me" && !m.event;
+      }).length;
+
+      if(fuwaUpdatedCount >= 4){
+        chat.push({
+          from:"them",
+          text:"今度さ、二人で出かけへん？夜カフェとかどう？君とゆっくり話してみたいんよね。",
+          event:"fuwa_invite"
+        });
+      }
+
+      save();
+      renderChat(name);
+      return;
+    }
+  }
   if(name === "風真玲太"){
     var reitaCount = chat.filter(function(m){
       return m.from === "me" && !m.event;
@@ -824,7 +1005,35 @@ function startReitaDate(name){
   save();
   renderChat(name);
 }
+function startFuwaDate(name){
+  if(name !== "不破湊") return;
 
+  var chat = state.chats[name] || [];
+  var accepted = chat.some(function(m){ return m.event === "fuwa_invite_answer"; });
+  var alreadyStarted = chat.some(function(m){ return m.event === "fuwa_date_started"; });
+
+  if(!accepted || alreadyStarted) return;
+
+  chat.push({
+    from:"them",
+    text:"お、来てくれたんや。待ってたよ〜。",
+    event:"fuwa_date_started"
+  });
+  chat.push({
+    from:"them",
+    text:"ここの夜カフェ、ええ雰囲気やろ？君と来てみたかってん。",
+  });
+  chat.push({
+    from:"them",
+    text:"今日は時間気にせんと、ゆっくり話そな。",
+  });
+
+  state.chats[name] = chat;
+  save();
+  renderChat(name);
+}
+
+window.startFuwaDate = startFuwaDate;
 window.startReitaDate = startReitaDate;
 
 window.startKuyaDate = startKuyaDate;
