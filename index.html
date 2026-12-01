@@ -435,10 +435,16 @@ if(normalReplyCount === 0){
     "もっといろいろ話したいな。",
     "実際に会ったら楽しそうだね。"
   ];
+}else if(normalReplyCount === 3){
+  choices = [
+    "私も話してると楽しいよ。",
+    "それって脈ありってこと？",
+    "今度は直接お話ししたいな。"
+  ];
+}
 }
     }
   }
-
   var buttonsHtml = "";
   choices.forEach(function(text, index){
     buttonsHtml += '<button class="secondary" onclick="replyDM(\'' + name + '\',' + index + ')">' + text + '</button>';
@@ -504,18 +510,30 @@ function replyDM(name, index){
       var stageChoices = [];
       var stageReplies = [];
 
+      
       if(normalReplyCount === 0){
+        stageChoices = [
+          "こちらこそ！マッチングできて嬉しい♡",
+          "プロフィールを見て気になってたんだ。",
+          "空也くんとお話ししてみたかったの！"
+        ];
+        stageReplies = [
+          "俺も嬉しいよ。こうして話せるの、なんか新鮮だね。そういえば、普段はどんなふうに過ごしてるの？",
+          "えっ、プロフィールを？ ……ありがとう。ちょっと照れるね。普段はどんなことをしてるの？",
+          "俺も話してみたかったんだ。……普段はどんなふうに過ごしてる？"
+        ];
+      }else if(normalReplyCount === 1){
         stageChoices = [
           "趣味の時間を楽しんでるよ！",
           "空也くんのことも知りたいな。",
           "最近はちょっと忙しいかな。"
         ];
         stageReplies = [
-          "そうなんだ。好きなことを楽しんでる時間って、いいよね。俺もそういう時間は大事にしたいな。",
+          "そうなんだ。好きなことを楽しんでる時間って、いいよね。君の好きなこと、もっと聞いてみたいな。",
           "俺？ えっと、俺のこと？ ……なんか、改めて聞かれると少し照れるね。",
           "そっか。忙しいんだね。無理はしないでね。こうして話せるときに話せたら嬉しいし。"
         ];
-      }else if(normalReplyCount === 1){
+      }else if(normalReplyCount === 2){
         stageChoices = [
           "私も空也くんのこと気になる！",
           "もっといろいろ話したいな。",
@@ -546,7 +564,9 @@ function replyDM(name, index){
         return m.from === "me" && !m.event;
       }).length;
 
-      if(updatedCount >= 3){
+      if(updatedCount >= 4 && !chat.some(function(m){
+        return m.event === "kuya_invite";
+      })){
         chat.push({
           from:"them",
           text:"……今度、俺と出かけない？ 君となら、きっと楽しいと思うんだよね。",
