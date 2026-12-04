@@ -1063,65 +1063,75 @@ function replyDM(name, index){
     }
   }
 
-  if(name === "岡平健治"){
+    if(name === "岡平健治"){
     var okahiraDone = chat.some(function(m){
       return m.event === "okahira_done";
     });
-
     if(okahiraDone) return;
 
     var okahiraCount = chat.filter(function(m){
       return m.from === "me" && !m.event;
     }).length;
 
-    var okahiraChoices = [];
-    var okahiraReplies = [];
-
-    if(okahiraCount === 0){
-      okahiraChoices = [
+    var okahiraChoices = [
+      [
         "J-POPをよく聴くよ！",
         "そのときの気分でいろいろ聴くかな",
         "昔の曲も好きだよ！"
-      ];
-      okahiraReplies = [
-        "いいね！J-POPって、その時代ごとの空気も感じられて面白いよね。最近はどんな曲を聴いてる？",
-        "わかるなぁ。音楽って、その日の気分で聴きたいものが変わるよね。思いがけない曲に出会えるのも楽しいし！",
-        "おお、昔の曲も聴くんだね！時代が変わっても、いい曲はずっと残っていくんだなぁって思うよ。"
-      ];
-    }else if(okahiraCount === 1){
-      okahiraChoices = [
+      ],
+      [
         "自分の曲が誰かの思い出になるって素敵だね",
         "曲を作るときって、どんなことを考えるの？",
         "健治くんにとって、音楽って特別なものなんだね"
-      ];
-      okahiraReplies = [
-        "そう言ってもらえると嬉しいな。音楽って、聴いてた頃の景色まで思い出させてくれることがあるよね。",
-        "そのとき感じたことや、日常の何気ないことかな。何かを伝えたいって思ったときに、自然と曲になっていく感じだね。",
-        "うん、ずっとそばにあるものだね。楽しいときも、そうじゃないときも、音楽には何度も助けられてきたよ。"
-      ];
-    }else if(okahiraCount === 2){
-      okahiraChoices = [
+      ],
+      [
         "……もしかして、19のこと？",
         "ケイゴさんって、もしかしてあのケイゴさん？",
         "二人で歌ってた頃の曲、今でも好きだよ"
-      ];
-      okahiraReplies = [
+      ]
+    ];
+
+    var okahiraReplies = [
+      [
+        "いいね！J-POPって、その時代ごとの空気も感じられて面白いよね。最近はどんな曲を聴いてる？",
+        "わかるなぁ。音楽って、その日の気分で聴きたいものが変わるよね。思いがけない曲に出会えるのも楽しいし！",
+        "おお、昔の曲も聴くんだね！時代が変わっても、いい曲はずっと残っていくんだなぁって思うよ。"
+      ],
+      [
+        "そう言ってもらえると嬉しいな。音楽って、聴いてた頃の景色まで思い出させてくれることがあるよね。",
+        "そのとき感じたことや、日常の何気ないことかな。何かを伝えたいって思ったときに、自然と曲になっていく感じだね。",
+        "うん、ずっとそばにあるものだね。楽しいときも、そうじゃないときも、音楽には何度も助けられてきたよ。"
+      ],
+      [
         "えっ、19わかる……？ うわぁ、嬉しいなぁ！そうそう、あの頃のことだよ。今でも覚えててくれる人がいるんだね。",
         "あはは、そうそう！ケイゴだよ。もしかして、19聴いてくれてた？",
         "ありがとう！そう言ってもらえると、あの頃の自分たちにも届くような気がするよ。"
-      ];
+      ]
+    ];
+
+    var okahiraNextMessages = [
+      "俺はやっぱり、歌うことも曲を作ることも好きなんだよね。自分の作った曲を誰かが聴いてくれて、その人の思い出の一部になってたりすると、すごく嬉しいんだ。",
+      "昔、ケイゴと二人で音楽をやってたことがあってさ。二人で歌ってた頃は、いろんなことがあったなぁ。今でも大切な思い出なんだよね。"
+    ];
+
+    if(okahiraCount >= 3) return;
+
+    chat.push({
+      from:"me",
+      text:okahiraChoices[okahiraCount][index]
+    });
+
+    chat.push({
+      from:"them",
+      text:okahiraReplies[okahiraCount][index]
+    });
+
+    if(okahiraCount < 2){
+      chat.push({
+        from:"them",
+        text:okahiraNextMessages[okahiraCount]
+      });
     }else{
-      return;
-    }
-
-    chat.push({from:"me", text:okahiraChoices[index]});
-    chat.push({from:"them", text:okahiraReplies[index]});
-
-    var okahiraUpdatedCount = chat.filter(function(m){
-      return m.from === "me" && !m.event;
-    }).length;
-
-    if(okahiraUpdatedCount >= 3){
       chat.push({
         from:"them",
         text:"今日は音楽の話ができて楽しかったよ。昔のことも、今好きな音楽のことも、誰かと話すとまた違った楽しさがあるね。またおすすめの曲、教えてよ！俺からもいい曲を紹介するね。",
