@@ -171,7 +171,7 @@ if(!state || !Array.isArray(state.sent) || !Array.isArray(state.incoming)){
 if(!state.matches)state.matches=[];
 if(!state.chats)state.chats={};
 if(typeof state.current!=="number")state.current=0;
-
+if(typeof state.unreadLikes !== "number") state.unreadLikes=0;
 function save(){
  localStorage.setItem("oshiMatchSave",JSON.stringify(state));
 }
