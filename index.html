@@ -85,13 +85,21 @@ input{width:100%;padding:13px;border:1px solid #e9ccd7;border-radius:14px;font-s
   <button class="dark" onclick="showMatches()">マッチ一覧へ戻る</button>
 </section>
 </main>
-
 <nav>
   <button class="secondary" onclick="show('home')">HOME</button>
   <button class="secondary" onclick="show('discover')">探す</button>
-  <button class="secondary" onclick="showLikes()">LIKE</button>
+  <button class="secondary" onclick="showLikes()">
+    LIKE <span id="likeBadge"></span>
+  </button>
   <button class="secondary" onclick="showMatches()">DM</button>
 </nav>
+
+<div id="likeNotice"
+  style="display:none;position:fixed;top:16px;left:5%;width:90%;
+  z-index:9999;background:#fff0f5;border:1px solid #f3a5c0;
+  border-radius:14px;padding:16px;text-align:center;
+  box-shadow:0 4px 16px #0002;">
+</div>
 
 <script>
 (function(){
@@ -212,15 +220,83 @@ function updateMatches(){
  });
  save();
 }
-function unlockIncoming(){
- const stages=[3,6,9,12,15,18];
- stages.forEach((count,index)=>{
-  if(state.sent.length>=count && incomingOrder[index+3]){
-   addUnique(state.incoming,incomingOrder[index+3]);
-  }
- });
- updateMatches();
+
+function renderLikeBadge(){
+  var count = Number(state.unreadLikes) || 0;
+
+  document.querySelectorAll('button[onclick="showLikes()"]').forEach(function(button){
+    var badge = button.querySelector("#likeBadge");
+
+    if(badge){
+      badge.textContent = count > 0 ? count : "";
+    }else{
+      button.textContent = "LIKEを見る♡" + (count > 0 ? " (" + count + ")" : "");
+    }
+  });
 }
+
+function showLikeNotice(count){
+  var notice = document.getElementById("likeNotice");
+  if(!notice) return;
+
+  notice.innerHTML =
+    '<strong>新着LIKEが' + count + '件届きました♡</strong><br>' +
+    '<button class="secondary" onclick="showLikes()">LIKEを見る♡</button>';
+
+  notice.style.display = "block";
+
+  if(window.likeNoticeTimer){
+    clearTimeout(window.likeNoticeTimer);
+  }
+
+  window.likeNoticeTimer = setTimeout(function(){
+    notice.style.display = "none";
+  }, 5000);
+}
+
+function unlockIncoming(showNotice){
+  var stages = [
+    {count:2, amount:1},
+    {count:4, amount:1},
+    {count:6, amount:2},
+    {count:8, amount:2},
+    {count:10, amount:2},
+    {count:12, amount:2},
+    {count:14, amount:2},
+    {count:16, amount:2},
+    {count:18, amount:2},
+    {count:20, amount:1}
+  ];
+
+  var nextIndex = 3;
+  var newNames = [];
+
+  stages.forEach(function(stage){
+    if(state.sent.length >= stage.count){
+      for(var i = 0; i < stage.amount; i++){
+        var name = incomingOrder[nextIndex];
+        nextIndex++;
+
+        if(name && !has(state.incoming, name)){
+          state.incoming.push(name);
+          newNames.push(name);
+        }
+      }
+    }
+  });
+
+  if(newNames.length > 0){
+    state.unreadLikes = (Number(state.unreadLikes) || 0) + newNames.length;
+  }
+
+  updateMatches();
+  renderLikeBadge();
+
+  if(newNames.length > 0 && showNotice !== false){
+    showLikeNotice(newNames.length);
+  }
+}
+
 function renderProfile(){
  const p=profiles[state.current];
 
@@ -323,6 +399,16 @@ function showLikes(){
 
   document.getElementById("outgoingList").innerHTML =
     outgoingHtml || "まだLIKEを送っていません。";
+
+  state.unreadLikes = 0;
+  save();
+
+  renderLikeBadge();
+
+  var notice = document.getElementById("likeNotice");
+  if(notice){
+    notice.style.display = "none";
+  }
 }
 
 function viewIncoming(name){
@@ -1154,6 +1240,13 @@ Object.assign(window, {
   openDM,
   replyDM
 });
+
+try {
+  unlockIncoming(false);
+  renderLikeBadge();
+} catch (error) {
+  console.error("LIKE更新エラー:", error);
+}
 
 try {
   save();
