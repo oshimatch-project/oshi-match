@@ -712,9 +712,8 @@ function renderChat(name){
   }
   if(name === "N"){
     var nDone = chat.some(function(m){
-      return m.event === "n_done";
-    });
-
+  return m.event === "n_date_epilogue";
+});
     if(nDone){
       document.getElementById("replyChoices").innerHTML = "";
       if(replyPanel) replyPanel.style.display = "none";
