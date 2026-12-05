@@ -464,11 +464,22 @@ function openDM(name){
 function renderChat(name){
   var chat = state.chats[name] || [];
   var chatHtml = "";
+  var replyPanel = document.getElementById("replyPanel");
+
+  if(replyPanel){
+    replyPanel.style.display = "";
+  }
 
   chat.forEach(function(m){
     var type = "theirs";
     if(m.from === "me") type = "mine";
-    chatHtml += '<div class="chat ' + type + '">' + m.text + '</div>';
+
+    var isEpilogue = m.event && /_date_epilogue$/.test(m.event);
+    var style = isEpilogue
+      ? ' style="background:#f1eef7;color:#777;font-style:italic;text-align:center;"'
+      : "";
+
+    chatHtml += '<div class="chat ' + type + '"' + style + '>' + m.text + '</div>';
   });
 
   document.getElementById("chatLog").innerHTML = chatHtml;
@@ -486,6 +497,7 @@ function renderChat(name){
 
     if(okahiraDone){
       document.getElementById("replyChoices").innerHTML = "";
+      if(replyPanel) replyPanel.style.display = "none";
       return;
     }
 
@@ -542,6 +554,7 @@ function renderChat(name){
       ];
     }else if(dateDone){
       document.getElementById("replyChoices").innerHTML = "";
+      if(replyPanel) replyPanel.style.display = "none";
       return;
     }else if(!inviteExists){
       if(normalReplyCount === 0){
@@ -600,6 +613,7 @@ function renderChat(name){
       ];
     }else if(reitaDateDone){
       document.getElementById("replyChoices").innerHTML = "";
+      if(replyPanel) replyPanel.style.display = "none";
       return;
     }else if(!reitaInviteExists){
       if(reitaReplyCount === 0){
@@ -658,6 +672,7 @@ function renderChat(name){
       ];
     }else if(fuwaDateDone){
       document.getElementById("replyChoices").innerHTML = "";
+      if(replyPanel) replyPanel.style.display = "none";
       return;
     }else if(!fuwaInviteExists){
       if(fuwaReplyCount === 0){
