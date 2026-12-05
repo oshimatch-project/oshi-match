@@ -441,10 +441,14 @@ function openDM(name){
   if(!has(state.matches, name))return;
 
   if(!state.chats[name]){
+    var firstMessage = name === "岡平健治"
+      ? "マッチングありがとう！岡平健治です。こうして話せるのも何かの縁だね。普段はどんな音楽を聴くの？"
+      : "マッチングありがとう！ " + name +
+        "です。こうしてお話しできて嬉しいです。";
+
     state.chats[name] = [{
       from:"them",
-      text:"マッチングありがとう！ " + name +
-        "です。こうしてお話しできて嬉しいです。"
+      text:firstMessage
     }];
   }
 
