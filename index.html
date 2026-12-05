@@ -710,7 +710,47 @@ function renderChat(name){
       }
     }
   }
+  if(name === "N"){
+    var nDone = chat.some(function(m){
+      return m.event === "n_done";
+    });
 
+    if(nDone){
+      document.getElementById("replyChoices").innerHTML = "";
+      if(replyPanel) replyPanel.style.display = "none";
+      return;
+    }
+
+    var nReplyCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    if(nReplyCount === 0){
+      choices = [
+        "自分のことを知ろうとしてくれたときかな。",
+        "何気ない話で一緒に笑えたとき！",
+        "相手の考え方を知れたときかな。"
+      ];
+    }else if(nReplyCount === 1){
+      choices = [
+        "自分にはない考え方を知れるのって面白いよ！",
+        "最初は戸惑うけど、話してみたいと思うかな",
+        "無理に分かり合おうとしなくてもいいと思う"
+      ];
+    }else if(nReplyCount === 2){
+      choices = [
+        "私もNと話すのが楽しみだよ",
+        "Nのことも、もっと知りたいな",
+        "Nと話すと、いろんなことを考えちゃう"
+      ];
+    }else if(nReplyCount === 3){
+      choices = [
+        "もちろん。私もNと一緒にいたいよ",
+        "これからも、たくさんお話ししようね",
+        "Nのこと、もっと好きになってもいい？"
+      ];
+    }
+  }
   var buttonsHtml = "";
   choices.forEach(function(text, index){
     buttonsHtml += '<button class="secondary" onclick="replyDM(\'' + name + '\',' + index + ')">' + text + '</button>';
