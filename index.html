@@ -480,7 +480,7 @@ function renderChat(name){
     replyPanel.style.display = "";
   }
   chat.forEach(function(m){
-    if(m.event === "koyama_shige_notification"){
+    if(m.event === "koyama_shige_notification" || m.event === "koyama_shige_reply"){
       chatHtml +=
         '<div style="background:#f3f0f7;border:1px solid #ded6eb;border-radius:12px;padding:12px;margin:12px auto;text-align:center;max-width:85%;">' +
           '<div style="font-size:11px;color:#88799d;margin-bottom:5px;">📩 新着通知</div>' +
