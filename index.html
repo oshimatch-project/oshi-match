@@ -752,6 +752,59 @@ function renderChat(name){
       ];
     }
   }
+    if(name === "小山慶一郎"){
+    var koyamaDone = chat.some(function(m){
+      return m.event === "koyama_date_epilogue";
+    });
+
+    if(koyamaDone){
+      document.getElementById("replyChoices").innerHTML = "";
+      if(replyPanel) replyPanel.style.display = "none";
+      return;
+    }
+
+    var koyamaReplyCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    if(koyamaReplyCount === 0){
+      choices = [
+        "家でのんびり過ごすことが多いかな！",
+        "出かけるのが好き！いろんなところに行きたいな",
+        "そのときの気分次第かな〜。小山くんは？"
+      ];
+    }else if(koyamaReplyCount === 1){
+      choices = [
+        "シゲくんにもよろしく伝えてね（笑）",
+        "小山くん、すごく楽しそうだね！",
+        "もしかして、私との会話を見られたくなかった？笑"
+      ];
+    }else if(koyamaReplyCount === 2){
+      choices = [
+        "誰かに話を聞いてほしいかな",
+        "一人でゆっくりしたいタイプ！",
+        "相手によるかな。好きな人なら話したい！"
+      ];
+    }else if(koyamaReplyCount === 3){
+      choices = [
+        "小山くんにもそういう一面があるんだね",
+        "いつも頑張ってるんだね。無理しないでね",
+        "私と話してるときは、何も考えずに笑ってね！"
+      ];
+    }else if(koyamaReplyCount === 4){
+      choices = [
+        "本当に綺麗だね。一緒に来られて嬉しい",
+        "小山くんが選んでくれた場所だから、余計に素敵に見えるよ",
+        "景色も綺麗だけど、今日は小山くんと話せるのが一番楽しみだったよ"
+      ];
+    }else if(koyamaReplyCount === 5){
+      choices = [
+        "うん、また一緒に出かけたいな",
+        "次は小山くんのおすすめの場所に連れて行って！",
+        "私も。小山くんとなら、どこへ行っても楽しそう"
+      ];
+    }
+  }
   var buttonsHtml = "";
   choices.forEach(function(text, index){
     buttonsHtml += '<button class="secondary" onclick="replyDM(\'' + name + '\',' + index + ')">' + text + '</button>';
