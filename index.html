@@ -450,6 +450,14 @@ function openDM(name){
       from:"them",
       text:firstMessage
     }];
+  }else if(name === "岡平健治"){
+    var chat = state.chats[name];
+
+    if(chat.length > 0 &&
+       chat[0].from === "them" &&
+       chat[0].text === "マッチングありがとう！ 岡平健治です。こうしてお話しできて嬉しいです。"){
+      chat[0].text = "マッチングありがとう！岡平健治です。こうして話せるのも何かの縁だね。普段はどんな音楽を聴くの？";
+    }
   }
 
   save();
