@@ -436,13 +436,14 @@ function showMatches(){
   document.getElementById("matchesList").innerHTML =
     html || "まだマッチングしていません。気になる相手にLIKEを送ってみよう♡";
 }
-
 function openDM(name){
   if(!has(state.matches, name))return;
 
   if(!state.chats[name]){
     var firstMessage = name === "岡平健治"
       ? "マッチングありがとう！岡平健治です。こうして話せるのも何かの縁だね。普段はどんな音楽を聴くの？"
+      : name === "N"
+      ? "こうしてキミと話せることを、不思議に思うんだ。人と人が出会うって、素敵なことだね。ボクはN。キミは、誰かと話していて嬉しいと感じるのはどんなとき？"
       : "マッチングありがとう！ " + name +
         "です。こうしてお話しできて嬉しいです。";
 
@@ -468,7 +469,6 @@ function openDM(name){
 
   renderChat(name);
 }
-
 function renderChat(name){
   var chat = state.chats[name] || [];
   var chatHtml = "";
