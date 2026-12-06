@@ -485,6 +485,59 @@ function renderChat(name){
   if(replyPanel){
     replyPanel.style.display = "";
   }
+  
+  // 手越祐也：通話中の専用画面
+  if(name === "手越祐也"){
+    var tegoCallStarted = chat.some(function(m){
+      return m.event === "tego_call_started";
+    });
+    var tegoCallDone = chat.some(function(m){
+      return m.event === "tego_call_done";
+    });
+
+    if(tegoCallStarted && !tegoCallDone){
+      var callMessages = chat.filter(function(m){
+        return m.event === "tego_call_message" ||
+               m.event === "tego_call_reply";
+      });
+
+      var callReplyCount = chat.filter(function(m){
+        return m.event === "tego_call_reply" && m.from === "me";
+      }).length;
+
+      var callChoices = [
+        "手越くんは緊張しないの？",
+        "こうして話すと、もっと親近感が湧くね",
+        "なんだかずっと話していられそう（笑）"
+      ];
+
+      var callHtml =
+        '<div style="background:#f8f4fa;border-radius:18px;padding:18px;text-align:center;margin-bottom:16px;">' +
+          '<div style="font-size:13px;color:#987ba8;">📞 通話中</div>' +
+          '<div style="font-size:22px;font-weight:bold;margin:12px 0;">手越祐也</div>' +
+          '<div style="font-size:12px;color:#987ba8;">● 接続中</div>' +
+        '</div>';
+
+      callMessages.forEach(function(m){
+        var type = m.from === "me" ? "mine" : "theirs";
+        callHtml += '<div class="chat ' + type + '">' + m.text + '</div>';
+      });
+
+      document.getElementById("chatLog").innerHTML = callHtml;
+
+      var callButtons = "";
+      if(callReplyCount < 3){
+        callButtons = '<div style="text-align:center;color:#987ba8;font-size:12px;margin-bottom:8px;">通話中・会話を続ける</div>';
+        callChoices.forEach(function(text, index){
+          callButtons += '<button class="secondary" onclick="replyDM(\'' + name + '\',' + index + ')">' + text + '</button>';
+        });
+      }
+
+      document.getElementById("replyChoices").innerHTML = callButtons;
+      return;
+    }
+  }
+
   chat.forEach(function(m){
     if(m.event === "koyama_shige_notification" || m.event === "koyama_shige_reply"){
       chatHtml +=
