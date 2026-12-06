@@ -1624,6 +1624,29 @@ function replyDM(name, index){
       ]
     ];
 
+    var nessChoiceSets = [
+      [
+        "家でのんびり過ごすことが多いよ",
+        "友達と出かけたりするかな",
+        "趣味に没頭してることが多い！"
+      ],
+      [
+        "ネスくんにも息抜きは必要だよね",
+        "仕事中と普段って、やっぱり違う？",
+        "今の話し方の方が親しみやすいかも！"
+      ],
+      [
+        "モノマネってどんな人のをするの？",
+        "ビートボックスできるのすごい！",
+        "麻雀好きなんだ！私も興味あるよ"
+      ],
+      [
+        "私もネスくんと話すの楽しいよ",
+        "最初はちょっと緊張してた（笑）",
+        "もっといろんな話を聞かせてほしいな"
+      ]
+    ];
+
     var continuations = [
       "俺も休みの日は結構好き勝手に過ごしてるよ。執事だからって、いつもかしこまってるわけじゃないからね（笑）",
       "仕事の顔も自分ではあるんだけど、こっちの俺も知ってもらえたらいいなって思うよ。……なんか、キミにはつい気楽に話しちゃうね",
@@ -1631,7 +1654,7 @@ function replyDM(name, index){
       "キミと話してると、まだまだ話したいことが出てくるんだよね"
     ];
 
-    chat.push({from:"me", text:choices[index]});
+    chat.push({from:"me", text:nessChoiceSets[nessReplyCount][index]});
     chat.push({from:"them", text:nessReplies[nessReplyCount][index]});
     chat.push({from:"them", text:continuations[nessReplyCount]});
 
