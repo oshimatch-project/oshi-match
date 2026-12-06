@@ -424,11 +424,15 @@ function viewIncoming(name){
     "\n\n気になったら「探す」からLIKEを送ってね♡"
   );
 }
-
 function showMatches(){
   show("matchesScreen");
-
   const html = state.matches.map(function(name){
+    if(state.retired && state.retired.includes(name)){
+      return '<div class="item"><b>' + name + '</b> ' +
+        '<span class="tag">退会済み</span>' +
+        '<p class="sub">このマッチングは終了しました。</p></div>';
+    }
+
     return '<div class="item"><b>' + name + '</b><br>' +
       '<button class="primary" onclick="openDM(\'' +
       name + '\')">メッセージを開く♡</button></div>';
@@ -437,8 +441,12 @@ function showMatches(){
   document.getElementById("matchesList").innerHTML =
     html || "まだマッチングしていません。気になる相手にLIKEを送ってみよう♡";
 }
-
 function openDM(name){
+    if(state.retired && state.retired.includes(name)){
+    alert(name + "さんは退会したため、メッセージを送信できません。");
+    showMatches();
+    return;
+  }
   if(!has(state.matches, name))return;
 
   if(!state.chats[name]){
@@ -452,6 +460,8 @@ function openDM(name){
       ? "おっ、マッチングありがとう！手越祐也です！よろしくね！こういうのって、最初はちょっと緊張するものなのかな？俺は結構楽しみにしてたよ（笑）。君は休みの日って何してることが多い？"
       : name === "榊ネス"
       ? "マッチングありがとうございます。榊ネスです。……あはは、なんかこういう挨拶も少し堅苦しいかな。普段はもうちょっと気楽に話してるんだけどね。改めてよろしく！休みの日って、何して過ごすことが多い？"
+     : name === "ななもり。"
+? "マッチありがとう！よろしくね！ こういうところで新しい出会いがあるのって、なんだか不思議だね笑"
       : "マッチングありがとう！ " + name +
         "です。こうしてお話しできて嬉しいです。";
 
@@ -549,7 +559,13 @@ function renderChat(name){
         '</div>';
       return;
     }
-
+    if(m.event === "nanamori_retired"){
+      chatHtml +=
+        '<div style="background:#f3f0f7;border-radius:14px;padding:16px;margin:18px auto;text-align:center;max-width:90%;white-space:pre-line;color:#74616d;">' +
+        m.text +
+        '</div>';
+      return;
+    }
     var type = "theirs";
     if(m.from === "me") type = "mine";
 
@@ -567,7 +583,37 @@ function renderChat(name){
     "プロフィールを見て気になってたんだ。",
     "これからいろいろお話ししたいな！"
   ];
+  if(name === "ななもり。"){
+    var nanaRetired = chat.some(function(m){
+      return m.event === "nanamori_retired";
+    });
 
+    if(nanaRetired){
+      document.getElementById("replyChoices").innerHTML = "";
+      if(replyPanel) replyPanel.style.display = "none";
+      return;
+    }
+
+    var nanaReplyCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    if(nanaReplyCount === 0){
+      choices = [
+        "こちらこそ、よろしくね！"
+      ];
+    }else if(nanaReplyCount === 1){
+      choices = [
+        "一緒にいて楽しい人かな",
+        "何でも話せる人がいいな",
+        "お互いを大切にできる人！"
+      ];
+    }else if(nanaReplyCount === 2){
+      choices = [
+        "ところで、既婚者なのは知ってるよ。"
+      ];
+    }
+  }
   if(name === "榊ネス"){
     var nessDone = chat.some(function(m){
       return m.event === "ness_date_epilogue";
@@ -1003,6 +1049,82 @@ function replyDM(name, index){
     "友達と出かけたりするかな",
     "趣味に没頭してることが多い！"
   ];
+    if(name === "ななもり。"){
+    if(chat.some(function(m){
+      return m.event === "nanamori_retired";
+    })) return;
+
+    var nanaCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    var nanaChoices = [];
+    var nanaReplies = [];
+
+    if(nanaCount === 0){
+      nanaChoices = [
+        "こちらこそ、よろしくね！"
+      ];
+      nanaReplies = [
+        "まずは気軽にお話しできたら嬉しいな！ちなみに、どんな人と出会いたいと思ってる？"
+      ];
+    }else if(nanaCount === 1){
+      nanaChoices = [
+        "一緒にいて楽しい人かな",
+        "何でも話せる人がいいな",
+        "お互いを大切にできる人！"
+      ];
+      nanaReplies = [
+        "いいね！そういう関係って素敵だよね。俺も、気を遣いすぎずに自然体でいられる相手がいいなって思うよ！",
+        "いいね！そういう関係って素敵だよね。俺も、気を遣いすぎずに自然体でいられる相手がいいなって思うよ！",
+        "いいね！そういう関係って素敵だよね。俺も、気を遣いすぎずに自然体でいられる相手がいいなって思うよ！"
+      ];
+    }else if(nanaCount === 2){
+      chat.push({
+        from:"me",
+        text:"ところで、既婚者なのは知ってるよ。"
+      });
+      chat.push({
+        from:"them",
+        text:"…………。えっ。あっ……。そっか、知ってたんだね。"
+      });
+      chat.push({
+        from:"them",
+        text:"うん……。それなら、ここでお話しするのはやめておくね。ごめんね。マッチングしてくれてありがとう！"
+      });
+      chat.push({
+        from:"me",
+        text:"うん。お疲れさま。",
+        event:"nanamori_final_reply"
+      });
+      chat.push({
+        from:"them",
+        text:"ななもり。さんが退会しました。\nこのユーザーは退会したため、メッセージを送信できません。\nこのマッチングは終了しました。",
+        event:"nanamori_retired"
+      });
+
+      if(!state.retired.includes(name)){
+        state.retired.push(name);
+      }
+
+      save();
+      renderChat(name);
+      return;
+    }
+
+    chat.push({
+      from:"me",
+      text:nanaChoices[index]
+    });
+    chat.push({
+      from:"them",
+      text:nanaReplies[index]
+    });
+
+    save();
+    renderChat(name);
+    return;
+  }
   if(name === "不破湊"){
     var fuwaInvite = chat.some(function(m){ return m.event === "fuwa_invite"; });
     var fuwaAnswered = chat.some(function(m){ return m.event === "fuwa_invite_answer"; });
