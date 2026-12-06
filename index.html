@@ -867,6 +867,43 @@ function renderChat(name){
       ];
     }
   }
+  
+  if(name === "手越祐也"){
+    var tegoInvite = chat.some(function(m){
+      return m.event === "tego_call_invite";
+    });
+
+    var tegoReplyCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    if(tegoInvite){
+      document.getElementById("replyChoices").innerHTML =
+        '<button class="primary" onclick="startTegoshiCall(\'' + name + '\')">📞 手越くんと通話する♡</button>';
+      return;
+    }
+
+    if(tegoReplyCount === 0){
+      choices = [
+        "家でのんびり過ごすことが多いよ",
+        "友達と出かけたりするかな！",
+        "趣味に時間を使うことが多いよ"
+      ];
+    }else if(tegoReplyCount === 1){
+      choices = [
+        "好きな人と一緒にいるときかな",
+        "何気ない日常が楽しいとき！",
+        "誰かに喜んでもらえたときかな"
+      ];
+    }else if(tegoReplyCount === 2){
+      choices = [
+        "好きになったら自分から伝えたい！",
+        "相手の気持ちを確かめてからかな",
+        "恥ずかしくてなかなか言えないかも（笑）"
+      ];
+    }
+  }
+
   var buttonsHtml = "";
   choices.forEach(function(text, index){
     buttonsHtml += '<button class="secondary" onclick="replyDM(\'' + name + '\',' + index + ')">' + text + '</button>';
@@ -1775,7 +1812,42 @@ function replyDM(name, index){
   save();
   renderChat(name);
 }
+function startTegoshiCall(name){
+  var chat = state.chats[name] || [];
 
+  if(chat.some(function(m){
+    return m.event === "tego_call_started";
+  })){
+    return;
+  }
+
+  chat.push({
+    from:"them",
+    text:"",
+    event:"tego_call_started"
+  });
+
+  chat.push({
+    from:"them",
+    text:"もしもし！君？ やっと話せたね！なんか新鮮だな（笑）",
+    event:"tego_call_message"
+  });
+
+  chat.push({
+    from:"me",
+    text:"電話って、なんだか緊張するね（笑）",
+    event:"tego_call_message"
+  });
+
+  chat.push({
+    from:"them",
+    text:"えー、そう？ 俺は結構楽しみにしてたよ！",
+    event:"tego_call_message"
+  });
+
+  save();
+  renderChat(name);
+}
 function startKuyaDate(name){
   if(name !== "五月雨空也") return;
 
