@@ -436,6 +436,7 @@ function showMatches(){
   document.getElementById("matchesList").innerHTML =
     html || "まだマッチングしていません。気になる相手にLIKEを送ってみよう♡";
 }
+
 function openDM(name){
   if(!has(state.matches, name))return;
 
@@ -446,6 +447,8 @@ function openDM(name){
       ? "こうしてキミと話せることを、不思議に思うんだ。人と人が出会うって、素敵なことだね。ボクはN。キミは、誰かと話していて嬉しいと感じるのはどんなとき？"
       : name === "小山慶一郎"
       ? "お、マッチングありがとう！小山慶一郎です。こういうのって、最初何話せばいいか迷うよね（笑）。でも、せっかくだし楽しく話そ！ちなみに、休みの日って何してることが多い？"
+      : name === "榊ネス"
+      ? "マッチングありがとうございます。榊ネスです。……あはは、なんかこういう挨拶も少し堅苦しいかな。普段はもうちょっと気楽に話してるんだけどね。改めてよろしく！休みの日って、何して過ごすことが多い？"
       : "マッチングありがとう！ " + name +
         "です。こうしてお話しできて嬉しいです。";
 
@@ -471,6 +474,7 @@ function openDM(name){
 
   renderChat(name);
 }
+
 function renderChat(name){
   var chat = state.chats[name] || [];
   var chatHtml = "";
@@ -507,6 +511,48 @@ function renderChat(name){
     "プロフィールを見て気になってたんだ。",
     "これからいろいろお話ししたいな！"
   ];
+
+  if(name === "榊ネス"){
+    var nessDone = chat.some(function(m){
+      return m.event === "ness_date_epilogue";
+    });
+
+    if(nessDone){
+      document.getElementById("replyChoices").innerHTML = "";
+      if(replyPanel) replyPanel.style.display = "none";
+      return;
+    }
+
+    var nessReplyCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    if(nessReplyCount === 0){
+      choices = [
+        "家でのんびり過ごすことが多いよ",
+        "友達と出かけたりするかな",
+        "趣味に没頭してることが多い！"
+      ];
+    }else if(nessReplyCount === 1){
+      choices = [
+        "ネスくんにも息抜きは必要だよね",
+        "仕事中と普段って、やっぱり違う？",
+        "今の話し方の方が親しみやすいかも！"
+      ];
+    }else if(nessReplyCount === 2){
+      choices = [
+        "モノマネってどんな人のをするの？",
+        "ビートボックスできるのすごい！",
+        "麻雀好きなんだ！私も興味あるよ"
+      ];
+    }else if(nessReplyCount === 3){
+      choices = [
+        "私もネスくんと話すの楽しいよ",
+        "最初はちょっと緊張してた（笑）",
+        "もっといろんな話を聞かせてほしいな"
+      ];
+    }
+  }
 
   if(name === "岡平健治"){
     var okahiraDone = chat.some(function(m){
@@ -1538,6 +1584,58 @@ function replyDM(name, index){
           event:"koyama_date_epilogue"
         });
       }
+    }
+
+    save();
+    renderChat(name);
+    return;
+  }
+
+  if(name === "榊ネス"){
+    var nessReplyCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    var nessReplies = [
+      [
+        "いいね。休みの日くらい、ゆっくりする時間も大事だよね。俺も気づいたら一日終わってた、なんてことあるよ（笑）",
+        "お、いいね！誰かと出かけるのって楽しいよね。予定を立てて出かけるのも好きだけど、気ままに歩くのも結構好きだな",
+        "趣味に没頭できるのっていいよね。時間を忘れるくらい夢中になれるものがあるって、素敵だと思う"
+      ],
+      [
+        "そうなんだよね。ちゃんと休むのも大事な仕事のうち、って思うようにしてるよ",
+        "うん、やっぱり違うかな。仕事中は周りをよく見て動くようにしてるけど、普段はもう少し自由だよ（笑）",
+        "えっ、そう？（笑） ありがとう。そう言ってもらえると、なんだか安心するな"
+      ],
+      [
+        "結構いろいろやるよ（笑）。でも文字で説明するの難しいな……。今度、ボイスメッセージで送ってみようか？",
+        "ありがとう！昔から好きで、気づいたら遊びでやるようになってたんだよね。こういうのって、つい誰かに聞いてほしくなるんだよな（笑）",
+        "お、そうなんだ！麻雀って覚えることも多いけど、面白いよね。好きな役とかある？俺はね、つい熱くなっちゃうこともあるよ（笑）"
+      ],
+      [
+        "本当？ それならよかった。俺もキミと話せる時間、楽しみにしてるよ",
+        "あはは、実は俺もちょっと緊張してたんだよ。最初は何を話そうかなって考えてた（笑）",
+        "もちろん！まだ話してないこともたくさんあるしね。キミのことも、もっと知っていきたいな"
+      ]
+    ];
+
+    var continuations = [
+      "俺も休みの日は結構好き勝手に過ごしてるよ。執事だからって、いつもかしこまってるわけじゃないからね（笑）",
+      "仕事の顔も自分ではあるんだけど、こっちの俺も知ってもらえたらいいなって思うよ。……なんか、キミにはつい気楽に話しちゃうね",
+      "こういう話、普段はあんまり自分からしないんだけど……キミが興味を持って聞いてくれるから、つい話しちゃうな",
+      "キミと話してると、まだまだ話したいことが出てくるんだよね"
+    ];
+
+    chat.push({from:"me", text:choices[index]});
+    chat.push({from:"them", text:nessReplies[nessReplyCount][index]});
+    chat.push({from:"them", text:continuations[nessReplyCount]});
+
+    if(nessReplyCount === 3){
+      chat.push({
+        from:"them",
+        text:"最初は、マッチングアプリでこんなに話すことになるとは思ってなかったんだけどね\n\n気づいたら、キミからメッセージが来てないかなって確認するようになってた\n\n仕事中は相手に合わせて振る舞うことも多いんだけど……キミと話すときは、あまり考えずに言葉が出てくるんだよね\n\nこれからも、こうして話していけたら嬉しいな。次は俺からも、もっといろんな話をするよ",
+        event:"ness_date_epilogue"
+      });
     }
 
     save();
