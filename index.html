@@ -1778,6 +1778,138 @@ function replyDM(name, index){
   }
 
   if(name === "手越祐也"){
+    var tegoStarted = chat.some(function(m){
+      return m.event === "tego_call_started";
+    });
+
+    var tegoDone = chat.some(function(m){
+      return m.event === "tego_call_done";
+    });
+
+    // 通話中の返答
+    if(tegoStarted && !tegoDone){
+      var callCount = chat.filter(function(m){
+        return m.event === "tego_call_reply" && m.from === "me";
+      }).length;
+
+      var callChoices = [
+        "手越くんは緊張しないの？",
+        "こうして話すと、もっと親近感が湧くね",
+        "なんだかずっと話していられそう（笑）"
+      ];
+
+      var callReplies = [
+        "実はちょっとしてるよ（笑）。でも君と話せるのが嬉しいから、それ以上に楽しみの方が大きいかな！",
+        "本当？よかった！俺もそう思ってた。文字で話すのとはまた違う感じがするよね",
+        "あはは！それ嬉しいな。俺もまだまだ話したいことあるよ。時間が足りなくなっちゃいそう！"
+      ];
+
+      if(callCount >= 3) return;
+
+      chat.push({
+        from:"me",
+        text:callChoices[index],
+        event:"tego_call_reply"
+      });
+
+      chat.push({
+        from:"them",
+        text:callReplies[callCount],
+        event:"tego_call_reply"
+      });
+
+      if(callCount === 2){
+        chat.push({
+          from:"them",
+          text:"今日は電話してくれてありがとう！思ってた以上に楽しかった！",
+          event:"tego_call_message"
+        });
+        chat.push({
+          from:"them",
+          text:"またこうやって話そうね。今度は俺から誘ってもいい？",
+          event:"tego_call_message"
+        });
+        chat.push({
+          from:"them",
+          text:"📞 通話終了",
+          event:"tego_call_done"
+        });
+        chat.push({
+          from:"them",
+          text:"今日はありがとう！電話切ったあとも、なんか余韻が残ってる（笑）君と話すの、本当に楽しいんだよね。最初は気軽に話せたらいいなって思ってたけど、今はそれだけじゃないかも",
+        });
+      }
+
+      save();
+      renderChat(name);
+      return;
+    }
+
+    // 通話後の会話
+    if(tegoDone){
+      var afterCount = chat.filter(function(m){
+        return m.event === "tego_after_reply" && m.from === "me";
+      }).length;
+
+      if(afterCount >= 1) return;
+
+      var afterChoices = [
+        "私も、手越くんと話すのが楽しみになってるよ",
+        "それって、どういう意味？（笑）",
+        "私ももっと手越くんのことを知りたいな"
+      ];
+
+      var afterReplies = [
+        "本当？嬉しいな！これからも君が楽しみにしてくれるような時間を作りたいね",
+        "ふふ、気になる？ 俺はね、君のことをもっと特別に知りたいって思ってるよ",
+        "もちろん！俺も君のことをもっと知りたい。まだ知らないこと、いっぱいあるもんね！"
+      ];
+
+      chat.push({
+        from:"me",
+        text:afterChoices[index],
+        event:"tego_after_reply"
+      });
+
+      chat.push({
+        from:"them",
+        text:afterReplies[index],
+        event:"tego_after_reply"
+      });
+
+      chat.push({
+        from:"them",
+        text:"俺、好きな人にはちゃんと好きって伝えたいんだよね。曖昧なままにしたくないし、君には特にそう思う",
+        event:"tego_after_reply"
+      });
+
+      chat.push({
+        from:"them",
+        text:"最初は、マッチングして話せるようになっただけでも嬉しかったんだよね",
+        event:"tego_date_epilogue"
+      });
+      chat.push({
+        from:"them",
+        text:"でも、君と話す時間が増えて、電話もして……気づいたら、毎日君からの連絡を楽しみにしてる自分がいたよ",
+        event:"tego_date_epilogue"
+      });
+      chat.push({
+        from:"them",
+        text:"俺は君と、これからもたくさん笑っていたいし、いろんなことを共有していきたい",
+        event:"tego_date_epilogue"
+      });
+      chat.push({
+        from:"them",
+        text:"だから、これからも俺の隣にいてほしいな。君と出会えてよかった！",
+        event:"tego_date_epilogue"
+      });
+
+      save();
+      renderChat(name);
+      return;
+    }
+
+    // 通常DMの3段階
     var tegoCount = chat.filter(function(m){
       return m.from === "me" && !m.event;
     }).length;
