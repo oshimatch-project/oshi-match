@@ -1839,13 +1839,11 @@ function replyDM(name, index){
         text:callChoices[index],
         event:"tego_call_reply"
       });
-
       chat.push({
         from:"them",
-        text:callReplies[callCount],
+        text:callReplies[index],
         event:"tego_call_reply"
       });
-
       if(callCount === 0){
         chat.push({
           from:"them",
