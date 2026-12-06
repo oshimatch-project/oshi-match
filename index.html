@@ -929,13 +929,19 @@ function renderChat(name){
     var tegoReplyCount = chat.filter(function(m){
       return m.from === "me" && !m.event;
     }).length;
+    var tegoStarted = chat.some(function(m){
+      return m.event === "tego_call_started";
+    });
 
-    if(tegoInvite){
+    var tegoDone = chat.some(function(m){
+      return m.event === "tego_call_done";
+    });
+
+    if(tegoInvite && !tegoStarted && !tegoDone){
       document.getElementById("replyChoices").innerHTML =
         '<button class="primary" onclick="startTegoshiCall(\'' + name + '\')">📞 手越くんと通話する♡</button>';
       return;
     }
-
     if(tegoReplyCount === 0){
       choices = [
         "家でのんびり過ごすことが多いよ",
