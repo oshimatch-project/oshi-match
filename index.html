@@ -1833,9 +1833,7 @@ function replyDM(name, index){
         "本当？よかった！俺もそう思ってた。文字で話すのとはまた違う感じがするよね",
         "あはは！それ嬉しいな。俺もまだまだ話したいことあるよ。時間が足りなくなっちゃいそう！"
       ];
-
-      if(callCount >= 3) return;
-
+      if(callCount >= 1) return;
       chat.push({
         from:"me",
         text:callChoices[index],
@@ -1848,7 +1846,7 @@ function replyDM(name, index){
         event:"tego_call_reply"
       });
 
-      if(callCount === 2){
+      if(callCount === 0){
         chat.push({
           from:"them",
           text:"今日は電話してくれてありがとう！思ってた以上に楽しかった！",
