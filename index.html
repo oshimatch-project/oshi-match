@@ -1658,6 +1658,20 @@ function replyDM(name, index){
     chat.push({from:"them", text:nessReplies[nessReplyCount][index]});
     chat.push({from:"them", text:continuations[nessReplyCount]});
 
+    if(nessReplyCount === 1){
+      chat.push({
+        from:"them",
+        text:"そういえば、趣味の話ってしたっけ？ 俺、モノマネとかビートボックスとか、麻雀も好きなんだよね。意外って言われることもあるけど（笑）"
+      });
+    }
+
+    if(nessReplyCount === 2){
+      chat.push({
+        from:"them",
+        text:"こういう話、普段はあんまり自分からしないんだけど……キミが興味を持って聞いてくれるから、つい話しちゃうな。最初に話したときより、ずいぶん気楽に話せるようになった気がするね"
+      });
+    }
+
     if(nessReplyCount === 3){
       chat.push({
         from:"them",
