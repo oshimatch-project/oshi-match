@@ -875,6 +875,11 @@ function renderChat(name){
 function replyDM(name, index){
   var chat = state.chats[name] || [];
   state.chats[name] = chat;
+    var choices = [
+    "家でのんびり過ごすことが多いよ",
+    "友達と出かけたりするかな",
+    "趣味に没頭してることが多い！"
+  ];
   if(name === "不破湊"){
     var fuwaInvite = chat.some(function(m){ return m.event === "fuwa_invite"; });
     var fuwaAnswered = chat.some(function(m){ return m.event === "fuwa_invite_answer"; });
