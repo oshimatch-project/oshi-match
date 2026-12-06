@@ -957,6 +957,30 @@ function renderChat(name){
     }
   }
 
+  if(name === "手越祐也"){
+    var tegoDone = chat.some(function(m){
+      return m.event === "tego_call_done";
+    });
+
+    var tegoEpilogue = chat.some(function(m){
+      return m.event === "tego_date_epilogue";
+    });
+
+    if(tegoEpilogue){
+      document.getElementById("replyChoices").innerHTML = "";
+      if(replyPanel) replyPanel.style.display = "none";
+      return;
+    }
+
+    if(tegoDone){
+      choices = [
+        "私も、手越くんと話すのが楽しみになってるよ",
+        "それって、どういう意味？（笑）",
+        "私ももっと手越くんのことを知りたいな"
+      ];
+    }
+  }
+
   var buttonsHtml = "";
   choices.forEach(function(text, index){
     buttonsHtml += '<button class="secondary" onclick="replyDM(\'' + name + '\',' + index + ')">' + text + '</button>';
