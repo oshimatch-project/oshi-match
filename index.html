@@ -201,7 +201,40 @@ if(!Array.isArray(state.retired)) state.retired=[];
   function save(){
  localStorage.setItem("oshiMatchSave",JSON.stringify(state));
 }
+function openPlayerProfile(){
+  const profile = state.playerProfile || {
+    name: "",
+    intro: "",
+    likes: ""
+  };
 
+  document.getElementById("playerName").value = profile.name || "";
+  document.getElementById("playerIntro").value = profile.intro || "";
+  document.getElementById("playerLikes").value = profile.likes || "";
+
+  show("playerProfileScreen");
+}
+
+function savePlayerProfile(){
+  const name = document.getElementById("playerName").value.trim();
+  const intro = document.getElementById("playerIntro").value.trim();
+  const likes = document.getElementById("playerLikes").value.trim();
+
+  if(!name){
+    alert("呼ばれたい名前を入力してね！");
+    return;
+  }
+
+  state.playerProfile = {
+    name: name,
+    intro: intro,
+    likes: likes
+  };
+
+  save();
+  alert("プロフィールを保存したよ♡");
+  show("home");
+}
 function show(id){
   const target = document.getElementById(id);
 
