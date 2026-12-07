@@ -1313,6 +1313,101 @@ function replyDM(name, index){
       return;
     }
       }
+   if(name === "ひよこあにき"){
+    if(chat.some(function(m){
+      return m.event === "hiyoko_done";
+    })) return;
+
+    var hiyokoCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    var hiyokoChoices = [];
+    var hiyokoReplies = [];
+
+    if(hiyokoCount === 0){
+      hiyokoChoices = [
+        "えっ、そんなに違うの！？笑",
+        "詐欺ではないと思うけど……写真は更新しよう？笑",
+        "まずは落ち着いて！何があったの？"
+      ];
+      hiyokoReplies = [
+        "いや、そこまで驚く！？ いやでも、そうなんよ。自分でも鏡見て二度見したわ（笑）",
+        "やっぱ更新した方がええよな！？ 君、めっちゃ冷静で助かるわ……！",
+        "落ち着けるか！！ これは緊急事態やぞ！！ ……すまん、ちょっと取り乱した（笑）"
+      ];
+    }else if(hiyokoCount === 1){
+      hiyokoChoices = [
+        "今の髪型で撮り直せばいいんじゃない？",
+        "昔の写真を使い続けるのはやめよう（笑）",
+        "いっそ別人級にイメチェンしちゃう？"
+      ];
+      hiyokoReplies = [
+        "それが一番現実的か……！ でも写真写りって難しくない？ 俺、笑顔が不自然になるんよ",
+        "うっ……正論！！ いや、分かってるんやけど、昔の写真が盛れててな……",
+        "別人級！？ ちょっと待って、そこまでいったら本人確認で止められるやろ！！（笑）"
+      ];
+    }else if(hiyokoCount === 2){
+      hiyokoChoices = [
+        "自然体で撮るのが一番だよ！",
+        "誰かに撮ってもらったら？",
+        "もういっそ変顔で勝負しよう！"
+      ];
+      hiyokoReplies = [
+        "自然体か……！ なるほどな。って、自然体ってどうやるん！？ 意識した時点でもう自然ちゃうやん！！",
+        "それや！！ 誰かに撮ってもらえばええんか！ ……あれ、これ君に相談してる流れ？",
+        "変顔はあかんやろ！！ マッチングアプリやぞ！？ ……いや、逆に印象には残るか？"
+      ];
+    }else if(hiyokoCount === 3){
+      hiyokoChoices = [
+        "撮るときのポーズ、一緒に考えようか？",
+        "もう今のままでも十分面白いよ！",
+        "なんだかんだ、真剣に考えてるんだね"
+      ];
+      hiyokoReplies = [
+        "えっ、ほんまに！？ それは心強い！ じゃあ、どんなポーズがええか一緒に考えてくれへん？",
+        "面白いって褒め言葉なん！？ まあ、君がそう言うなら……今の俺で勝負するか！",
+        "そら真剣にもなるやろ！第一印象って大事やん？ ……でも、君と話してるとなんか気が楽になるわ"
+      ];
+    }else if(hiyokoCount === 4){
+      hiyokoChoices = [
+        "写真がどうなっても、またお話ししたいな",
+        "いい写真が撮れるといいね！",
+        "もう写真のこと忘れてない？笑"
+      ];
+      hiyokoReplies = [
+        "……おお。なんか今、めっちゃええこと言われた気がする。俺も君とはこれからも話したいわ！",
+        "ありがとう！撮り直したら、どんな写真になったか報告するわ！君のアドバイス、参考にさせてもらうな。",
+        "ハッ！！ 忘れてた！！ いや、君と話すのが楽しくて完全に目的を見失ってたわ（笑）"
+      ];
+    }else{
+      return;
+    }
+
+    if(typeof hiyokoChoices[index] === "undefined") return;
+
+    chat.push({
+      from:"me",
+      text:hiyokoChoices[index]
+    });
+
+    chat.push({
+      from:"them",
+      text:hiyokoReplies[index]
+    });
+
+    if(hiyokoCount === 4){
+      chat.push({
+        from:"them",
+        text:"なあ、今回の件でめっちゃ勉強になったわ！プロフィール写真、撮り直すことにした！君にも相談できて助かった。……いやほんま、マッチしてよかったわ！これからも気軽に話そうな！！",
+        event:"hiyoko_done"
+      });
+    }
+
+    save();
+    renderChat(name);
+    return;
+  }
   if(name === "フレッド・ウィーズリー"){
     if(chat.some(function(m){
       return m.event === "fred_done";
