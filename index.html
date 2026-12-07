@@ -3256,6 +3256,90 @@ var tegoNextMessages = [
     renderChat(name);
     return;
   }
+    if(name === "佐藤成樹"){
+    if(chat.some(function(m){
+      return m.event === "shigeki_done";
+    })) return;
+
+    var shigekiCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    var shigekiChoices = [];
+    var shigekiReplies = [];
+
+    if(shigekiCount === 0){
+      shigekiChoices = [
+        "ちょっと意外だった！手芸ってどんなものを作るの？",
+        "見た目で判断してないよ。笑",
+        "もんじゃ焼きとコーラが好きなんだよね？"
+      ];
+      shigekiReplies = [
+        "小物とか、いろいろやね。気が向いたときに作るんよ。意外と集中できるし、なかなか楽しいで。",
+        "それならよかった。まあ、見た目だけで決めつけられることも多いからね。そういう反応も面白いけど。",
+        "そうそう。よう知ってるやん。もんじゃ焼きにコーラ、なかなかええ組み合わせやと思うで。"
+      ];
+    }else if(shigekiCount === 1){
+      shigekiChoices = [
+        "器用なんだね。昔から好きだったの？",
+        "意外な趣味って、なんだかいいね。",
+        "シゲって、普段は何して過ごしてるの？"
+      ];
+      shigekiReplies = [
+        "昔からやね。何かを作ってると、余計なことを考えんで済むんよ。そういう時間も悪くないで。",
+        "そう？ まあ、人は見かけによらんってことやね。意外な一面がある方が、話してても飽きへんやろ？",
+        "そのときによるかな。気ままに過ごしてることが多いで。予定を詰め込むのは、あんまり好きやないんよ。"
+      ];
+    }else if(shigekiCount === 2){
+      shigekiChoices = [
+        "シゲが作ったもの、見てみたいな。",
+        "好きなことの話をしてるとき、楽しそうだね。",
+        "なんだか、もっとシゲのことを知りたくなった。"
+      ];
+      shigekiReplies = [
+        "見たいん？ ええよ。大したもんやないけど、今度見せたるわ。人に見せるのも、たまにはええかな。",
+        "そうかな。好きなことの話は、つい喋ってしまうね。あんたとやと、気楽に話せるんかもしれん。",
+        "それは光栄やね。俺も、あんたと話してると知らんうちにいろいろ話してしまうわ。"
+      ];
+    }else if(shigekiCount === 3){
+      shigekiChoices = [
+        "今度、作ったものを見せてくれる？",
+        "シゲと話してると、時間が経つのが早いね。",
+        "またこうして話せたら嬉しいな。"
+      ];
+      shigekiReplies = [
+        "もちろん。せっかくやし、ちゃんと見てもらおかな。あんたの感想も聞いてみたいし。",
+        "俺もそう思うわ。気楽に話せる相手って、案外貴重やからね。",
+        "俺もまた話したいと思ってたところやで。これからも気が向いたときに、連絡してな。"
+      ];
+    }else{
+      return;
+    }
+
+    if(typeof shigekiChoices[index] === "undefined") return;
+
+    chat.push({
+      from:"me",
+      text:shigekiChoices[index]
+    });
+
+    chat.push({
+      from:"them",
+      text:shigekiReplies[index]
+    });
+
+    if(shigekiCount === 3){
+      chat.push({
+        from:"them",
+        text:"また話そな。次は作ったものの写真でも送るわ。あんたと話せるん、楽しみにしてるで。",
+        event:"shigeki_done"
+      });
+    }
+
+    save();
+    renderChat(name);
+    return;
+  }
   var choices = [
     "こちらこそ！マッチングできて嬉しい♡",
     "プロフィールを見て気になってたんだ。",
