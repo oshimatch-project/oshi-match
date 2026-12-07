@@ -1472,6 +1472,57 @@ if(name === "ペパー"){
     });
     return;
   }
+    if(name === "トラファルガー・ロー"){
+    var count = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    var choices = [];
+
+    if(count >= 4){
+      replyChoices.innerHTML = "";
+      replyPanel.style.display = "none";
+      return;
+    }
+
+    if(count === 0){
+      choices = [
+        "ローはこういうアプリ、あまり使わないの？",
+        "答えられる範囲でいいよ。ローのことを知りたいな。",
+        "無理に話を合わせなくていいよ。私も自然に話したい。"
+      ];
+    }else if(count === 1){
+      choices = [
+        "普段はどんなふうに過ごしてるの？",
+        "人と仲良くなるのに時間がかかるタイプ？",
+        "ローって、意外と話しやすいね。"
+      ];
+    }else if(count === 2){
+      choices = [
+        "ローが気を許す相手って、どんな人？",
+        "あまり自分のことを話さないのは、昔から？",
+        "ローの話、もっと聞いてみたい。"
+      ];
+    }else if(count === 3){
+      choices = [
+        "また話したい。ローはどう？",
+        "少しずつだけど、ローのことがわかってきた気がする。",
+        "いつか直接会って話してみたいな。"
+      ];
+    }
+
+    replyChoices.innerHTML = "";
+    replyPanel.style.display = "block";
+
+    choices.forEach(function(choice, index){
+      var button = document.createElement("button");
+      button.className = "secondary";
+      button.textContent = choice;
+      button.onclick = function(){ replyDM(name, index); };
+      replyChoices.appendChild(button);
+    });
+    return;
+  }
   var buttonsHtml = "";
   choices.forEach(function(text, index){
     buttonsHtml += '<button class="secondary" onclick="replyDM(\'' + name + '\',' + index + ')">' + text + '</button>';
