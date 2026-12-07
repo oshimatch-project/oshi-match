@@ -711,6 +711,53 @@ function renderChat(name){
       ];
     }
     }
+    if(name === "ひよこあにき"){
+    var hiyokoDone = chat.some(function(m){
+      return m.event === "hiyoko_done";
+    });
+
+    if(hiyokoDone){
+      document.getElementById("replyChoices").innerHTML = "";
+      if(replyPanel) replyPanel.style.display = "none";
+      return;
+    }
+
+    var hiyokoCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    if(hiyokoCount === 0){
+      choices = [
+        "えっ、そんなに違うの！？笑",
+        "詐欺ではないと思うけど……写真は更新しよう？笑",
+        "まずは落ち着いて！何があったの？"
+      ];
+    }else if(hiyokoCount === 1){
+      choices = [
+        "今の髪型で撮り直せばいいんじゃない？",
+        "昔の写真を使い続けるのはやめよう（笑）",
+        "いっそ別人級にイメチェンしちゃう？"
+      ];
+    }else if(hiyokoCount === 2){
+      choices = [
+        "自然体で撮るのが一番だよ！",
+        "誰かに撮ってもらったら？",
+        "もういっそ変顔で勝負しよう！"
+      ];
+    }else if(hiyokoCount === 3){
+      choices = [
+        "撮るときのポーズ、一緒に考えようか？",
+        "もう今のままでも十分面白いよ！",
+        "なんだかんだ、真剣に考えてるんだね"
+      ];
+    }else if(hiyokoCount === 4){
+      choices = [
+        "写真がどうなっても、またお話ししたいな",
+        "いい写真が撮れるといいね！",
+        "もう写真のこと忘れてない？笑"
+      ];
+    }
+  }
   if(name === "榊ネス"){
     var nessDone = chat.some(function(m){
       return m.event === "ness_date_epilogue";
