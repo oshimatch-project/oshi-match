@@ -221,7 +221,8 @@ function openPlayerProfile(){
   const profile = state.playerProfile || {
     name: "",
     intro: "",
-    likes: ""
+    likes: "",
+    avatar: 0
   };
 
   document.getElementById("playerName").value = profile.name || "";
@@ -229,6 +230,30 @@ function openPlayerProfile(){
   document.getElementById("playerLikes").value = profile.likes || "";
 
   show("playerProfileScreen");
+  selectPlayerAvatar(
+    Number.isInteger(profile.avatar) ? profile.avatar : 0
+  );
+}
+
+function selectPlayerAvatar(index){
+  if(index < 0 || index > 2) return;
+
+  state.playerProfile.avatar = index;
+
+  for(let i = 0; i < 3; i++){
+    const button = document.getElementById("avatar" + i);
+    if(!button) continue;
+
+    button.className = i === index ? "primary" : "secondary";
+  }
+
+  const messages = [
+    "🌸 ピンクを選択中",
+    "🐬 ブルーを選択中",
+    "🌙 ラベンダーを選択中"
+  ];
+
+  document.getElementById("avatarMessage").textContent = messages[index];
 }
 
 function savePlayerProfile(){
@@ -244,7 +269,10 @@ function savePlayerProfile(){
   state.playerProfile = {
     name: name,
     intro: intro,
-    likes: likes
+    likes: likes,
+    avatar: Number.isInteger(state.playerProfile.avatar)
+      ? state.playerProfile.avatar
+      : 0
   };
 
   save();
