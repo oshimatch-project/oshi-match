@@ -1264,7 +1264,38 @@ if(name === "高杉晋助"){
       ];
     }
   }
+if(name === "桐谷修二"){
+  var kiriyaCount = chat.filter(m => m.from === "me" && !m.event).length;
 
+  if(kiriyaCount === 0){
+    choices = [
+      "桐谷くんって、いつもそんなに明るいの？",
+      "照れてるって聞くと、こっちまで照れるね笑",
+      "私もプロフィール見て気になってたよ！"
+    ];
+  }else if(kiriyaCount === 1){
+    choices = [
+      "友達といるときも、こんな感じ？",
+      "意外と人見知りだったりする？",
+      "桐谷くんの素の部分も知りたいな"
+    ];
+  }else if(kiriyaCount === 2){
+    choices = [
+      "無理して明るくしなくてもいいんだよ",
+      "そういう話をしてくれて嬉しい",
+      "私の前では気を遣わなくていいからね"
+    ];
+  }else if(kiriyaCount === 3){
+    choices = [
+      "また桐谷くんと話したいな",
+      "今度はもっとゆっくり話そうよ",
+      "みんなの前とは違う桐谷くんも好きだよ"
+    ];
+  }else{
+    replyChoices.innerHTML = "";
+    replyPanel.style.display = "none";
+  }
+}
   var buttonsHtml = "";
   choices.forEach(function(text, index){
     buttonsHtml += '<button class="secondary" onclick="replyDM(\'' + name + '\',' + index + ')">' + text + '</button>';
