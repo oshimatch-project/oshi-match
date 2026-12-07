@@ -3129,6 +3129,90 @@ var tegoNextMessages = [
     renderChat(name);
     return;
   } 
+    if(name === "六道骸"){
+    if(chat.some(function(m){
+      return m.event === "mukuro_done";
+    })) return;
+
+    var mukuroCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    var mukuroChoices = [];
+    var mukuroReplies = [];
+
+    if(mukuroCount === 0){
+      mukuroChoices = [
+        "骸くんって、なんだか不思議な雰囲気だね",
+        "どんな人なのか、もっと知りたいな",
+        "少し緊張するけど、お話ししてみたい"
+      ];
+      mukuroReplies = [
+        "ふふ、よく言われますよ。普通であることに、あまり興味がないもので。",
+        "それは僕も同じです。あなたがどんなことに興味を持ち、何を大切にしているのか。少しずつ知っていきたいですね。",
+        "緊張する必要はありませんよ。僕はあなたを困らせるために話しかけているわけではありませんから。今のところは、ですが。クフフ。"
+      ];
+    }else if(mukuroCount === 1){
+      mukuroChoices = [
+        "人のことを観察するのが好きなの？",
+        "骸くんは、簡単には本心を見せない人？",
+        "私のことも観察しているのかな"
+      ];
+      mukuroReplies = [
+        "好きというより、自然と目に入るのですよ。人は思っている以上に、言葉以外のところに本音が表れるものですから。",
+        "さて、どうでしょう。簡単に見せてしまっては、面白くないでしょう？",
+        "ええ、もちろん。あなたの反応はなかなか興味深い。もう少し見ていたくなりますね。"
+      ];
+    }else if(mukuroCount === 2){
+      mukuroChoices = [
+        "骸くんの本音も聞いてみたいな",
+        "私には少しくらい素直になってくれてもいいよ",
+        "そうやってからかわれるのも嫌いじゃないよ"
+      ];
+      mukuroReplies = [
+        "僕の本音ですか。そうですね……あなたとの会話を、思っていたより楽しんでいる。それは嘘ではありませんよ。",
+        "ふふ、随分と大胆なことを言いますね。あなたの前でなら、少しくらい気を許してもいいと思い始めていますよ。",
+        "それはよかった。あなたがどんな反応をするのか、つい確かめたくなってしまうんです。"
+      ];
+    }else if(mukuroCount === 3){
+      mukuroChoices = [
+        "私と話すのを楽しんでくれているんだね",
+        "またこうしてお話ししてもいい？",
+        "骸くんのこと、もっと知りたくなっちゃった"
+      ];
+      mukuroReplies = [
+        "ええ。あなたと話していると、退屈しません。これは僕にとって、なかなか珍しいことですよ。",
+        "もちろんです。むしろ、僕から連絡しても構いませんか？あなたと話したいと思ったときに。",
+        "クフフ、困りましたね。そこまで興味を持たれると、僕もあなたに隠し事ばかりしてはいられなくなりそうです。"
+      ];
+    }else{
+      return;
+    }
+
+    if(typeof mukuroChoices[index] === "undefined") return;
+
+    chat.push({
+      from:"me",
+      text:mukuroChoices[index]
+    });
+
+    chat.push({
+      from:"them",
+      text:mukuroReplies[index]
+    });
+
+    if(mukuroCount === 3){
+      chat.push({
+        from:"them",
+        text:"これからも、あなたと話す時間を楽しみにしていますよ。次は僕の知らないあなたの一面を、聞かせてください。",
+        event:"mukuro_done"
+      });
+    }
+
+    save();
+    renderChat(name);
+    return;
+  }
   var choices = [
     "こちらこそ！マッチングできて嬉しい♡",
     "プロフィールを見て気になってたんだ。",
