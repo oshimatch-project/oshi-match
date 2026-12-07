@@ -1366,9 +1366,18 @@ if(name === "ペパー"){
     replyPanel.style.display = "none";
   }
 }
-  if(name === "佐藤成樹"){
-    var count = chat.filter(function(m){ return m.from === "me"; }).length;
+    if(name === "佐藤成樹"){
+    var count = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
     var choices = [];
+
+    if(count >= 4){
+      replyChoices.innerHTML = "";
+      replyPanel.style.display = "none";
+      return;
+    }
 
     if(count === 0){
       choices = [
@@ -1401,6 +1410,7 @@ if(name === "ペパー"){
 
     choices.forEach(function(choice, index){
       var button = document.createElement("button");
+      button.className = "secondary";
       button.textContent = choice;
       button.onclick = function(){ replyDM(name, index); };
       replyChoices.appendChild(button);
