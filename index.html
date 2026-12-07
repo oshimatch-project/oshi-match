@@ -2769,6 +2769,98 @@ var tegoNextMessages = [
     return;
   }
 
+  if(name === "高杉晋助"){
+    if(chat.some(function(m){
+      return m.event === "takasugi_done";
+    })) return;
+
+    var takasugiCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    var takasugiChoices = [];
+    var takasugiReplies = [];
+
+    if(takasugiCount === 0){
+      takasugiChoices = [
+        "高杉くんが気になったから",
+        "なんとなく、目に留まったんだよね",
+        "高杉くんは、どうしてマッチしてくれたの？"
+      ];
+      takasugiReplies = [
+        "そうか。自分でも理由が分かっているならいいんじゃないか。俺は、少し変わったプロフィールだと思った。それで気になった。",
+        "なんとなく、か。案外そういうものかもしれないな。理由を並べるより、目に留まったという方が正直でいい。",
+        "プロフィールを見て、少し話してみたいと思った。それだけだ。大した理由じゃない。"
+      ];
+    }else if(takasugiCount === 1){
+      takasugiChoices = [
+        "いつもそんなふうに人を試すの？",
+        "思ったことをそのまま言っただけだよ",
+        "高杉くんは、人を信用しないタイプ？"
+      ];
+      takasugiReplies = [
+        "試しているつもりはない。人の言葉をそのまま受け取るほど、素直でもないだけだ。",
+        "それならいい。取り繕った言葉より、そっちの方が聞いていて面白い。",
+        "信用するかどうかは、話してみてから決める。最初から誰かを信じるほど、単純じゃないんでな。"
+      ];
+    }else if(takasugiCount === 2){
+      takasugiChoices = [
+        "急に返信がなくなったから心配したよ",
+        "忙しいなら気にしないでね",
+        "また話せてよかった"
+      ];
+      takasugiReplies = [
+        "心配するようなことじゃない。少し用事が重なっていただけだ。わざわざ気にしていたのか？",
+        "そう言ってもらえると助かる。こちらの都合で間が空いたんだ。悪かったな。",
+        "俺もだ。途中で話を切ったままにするのは、少し気になっていた。"
+      ];
+    }else if(takasugiCount === 3){
+      takasugiChoices = [
+        "高杉くんの考え方、もっと聞いてみたい",
+        "私と話すの、退屈じゃなかった？",
+        "今度は高杉くんから話題を振ってよ"
+      ];
+      takasugiReplies = [
+        "物好きだな。俺の話を聞いても、面白いことばかりじゃないぞ。それでもいいなら、いくらでも話してやる。",
+        "退屈なら、わざわざ戻ってきたりしない。少なくとも、お前との話は続けてもいいと思っている。",
+        "注文が多いな。そうだな……今度は、お前が最近気になっていることでも聞かせてくれ。"
+      ];
+    }else{
+      return;
+    }
+
+    if(typeof takasugiChoices[index] === "undefined") return;
+
+    chat.push({
+      from:"me",
+      text:takasugiChoices[index]
+    });
+
+    chat.push({
+      from:"them",
+      text:takasugiReplies[index]
+    });
+
+    if(takasugiCount === 1){
+      chat.push({
+        from:"them",
+        text:"少し立て込んでいる。また落ち着いたら連絡する。"
+      });
+    }
+
+    if(takasugiCount === 3){
+      chat.push({
+        from:"them",
+        text:"お前と話していると、思ったより時間が経つのが早い。こういう相手は珍しいんだ。これからも、気が向いたときに連絡してこい。",
+        event:"takasugi_done"
+      });
+    }
+
+    save();
+    renderChat(name);
+    return;
+  }
+
   var choices = [
     "こちらこそ！マッチングできて嬉しい♡",
     "プロフィールを見て気になってたんだ。",
