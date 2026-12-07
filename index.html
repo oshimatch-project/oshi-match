@@ -762,6 +762,40 @@ function renderChat(name){
       ];
     }
   }
+ 
+if(name === "高杉晋助"){
+  var takasugiCount = chat.filter(m => m.from === "me" && !m.event).length;
+
+  if(takasugiCount === 0){
+    choices = [
+      "高杉くんが気になったから",
+      "なんとなく、目に留まったんだよね",
+      "高杉くんは、どうしてマッチしてくれたの？"
+    ];
+  }else if(takasugiCount === 1){
+    choices = [
+      "いつもそんなふうに人を試すの？",
+      "思ったことをそのまま言っただけだよ",
+      "高杉くんは、人を信用しないタイプ？"
+    ];
+  }else if(takasugiCount === 2){
+    choices = [
+      "急に返信がなくなったから心配したよ",
+      "忙しいなら気にしないでね",
+      "また話せてよかった"
+    ];
+  }else if(takasugiCount === 3){
+    choices = [
+      "高杉くんの考え方、もっと聞いてみたい",
+      "私と話すの、退屈じゃなかった？",
+      "今度は高杉くんから話題を振ってよ"
+    ];
+  }else{
+    replyChoices.innerHTML = "";
+    replyPanel.style.display = "none";
+  }
+}
+
   if(name === "ひよこあにき"){
     var hiyokoDone = chat.some(function(m){
       return m.event === "hiyoko_done";
