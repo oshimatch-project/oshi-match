@@ -43,12 +43,30 @@ input{width:100%;padding:13px;border:1px solid #e9ccd7;border-radius:14px;font-s
     <h2>運命の推しに、出会おう。</h2>
     <p class="sub">ここから始まる、20人との恋の予感。</p>
    <button class="primary" data-screen="discover">はじめる♡</button>
+   <button class="secondary" onclick="openPlayerProfile()">プロフィールを登録♡</button>
     <button class="secondary" onclick="showLikes()">LIKEを見る♡</button>
     <button class="secondary" onclick="showMatches()">マッチ・DMを見る♡</button>
   </div>
   <p class="small" style="text-align:center">あなたの恋の進行状況は、この端末に保存されます。</p>
 </section>
+<section id="playerProfileScreen" class="hidden">
+  <h2>あなたのプロフィール</h2>
+  <p class="sub">あなたのことを、少し教えてね。</p>
 
+  <div class="card">
+    <label for="playerName">呼ばれたい名前</label>
+    <input id="playerName" type="text" placeholder="例：たぷみん" maxlength="20">
+
+    <label for="playerIntro">自己紹介</label>
+    <textarea id="playerIntro" placeholder="あなたのことを教えてね。" rows="4" maxlength="300"></textarea>
+
+    <label for="playerLikes">好きなもの・趣味</label>
+    <textarea id="playerLikes" placeholder="好きな作品、趣味、推しなど。" rows="3" maxlength="300"></textarea>
+  </div>
+
+  <button class="primary" onclick="savePlayerProfile()">プロフィールを保存♡</button>
+  <button class="dark" onclick="show('home')">ホームへ戻る</button>
+</section>
 <section id="discover" class="hidden">
   <h2>お相手を探す</h2>
   <p class="sub" id="progress"></p>
