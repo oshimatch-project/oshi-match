@@ -1298,6 +1298,38 @@ if(name === "桐谷修二"){
     replyPanel.style.display = "none";
   }
 }
+if(name === "ペパー"){
+  var pepperCount = chat.filter(m => m.from === "me" && !m.event).length;
+
+  if(pepperCount === 0){
+    choices = [
+      "料理が好きなんだね！得意料理はある？",
+      "おいしいものを食べると幸せになるよね",
+      "好きな食べ物かあ。ペパーは何が好き？"
+    ];
+  }else if(pepperCount === 1){
+    choices = [
+      "料理を好きになったきっかけは？",
+      "誰かに食べてもらうのも好き？",
+      "ペパーの手料理、食べてみたいな"
+    ];
+  }else if(pepperCount === 2){
+    choices = [
+      "いつも誰かのために頑張ってるんだね",
+      "ペパー自身のことも大切にしてね",
+      "たまには誰かに甘えてもいいんだよ"
+    ];
+  }else if(pepperCount === 3){
+    choices = [
+      "今度、一緒に料理してみたいな",
+      "ペパーとなら何を作っても楽しそう！",
+      "これからもいろんな話を聞かせてね"
+    ];
+  }else{
+    replyChoices.innerHTML = "";
+    replyPanel.style.display = "none";
+  }
+}
   var buttonsHtml = "";
   choices.forEach(function(text, index){
     buttonsHtml += '<button class="secondary" onclick="replyDM(\'' + name + '\',' + index + ')">' + text + '</button>';
