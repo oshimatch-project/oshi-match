@@ -3011,6 +3011,90 @@ var tegoNextMessages = [
     renderChat(name);
     return;
   }
+  if(name === "ペパー"){
+    if(chat.some(function(m){
+      return m.event === "pepper_done";
+    })) return;
+
+    var pepperCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    var pepperChoices = [];
+    var pepperReplies = [];
+
+    if(pepperCount === 0){
+      pepperChoices = [
+        "料理が好きなんだね！得意料理はある？",
+        "おいしいものを食べると幸せになるよね",
+        "好きな食べ物かあ。ペパーは何が好き？"
+      ];
+      pepperReplies = [
+        "サンドウィッチとか、いろいろ作るぞ！食材の組み合わせを考えるのも楽しいんだ。",
+        "だよな！うまいものを食べてるときって、嫌なことも忘れられる気がするぜ。",
+        "オレはサンドウィッチが好きだな。具をたっぷり入れて、自分好みに作れるのがいいんだ。"
+      ];
+    }else if(pepperCount === 1){
+      pepperChoices = [
+        "料理を好きになったきっかけは？",
+        "誰かに食べてもらうのも好き？",
+        "ペパーの手料理、食べてみたいな"
+      ];
+      pepperReplies = [
+        "昔から食べることが好きだったんだ。自分で作れるようになると、もっと楽しくなってさ。",
+        "もちろん！おいしいって言ってもらえると嬉しいだろ。つい張り切っちゃうんだよな。",
+        "おっ、いいな！オレの料理でよければ、いつかごちそうするぞ！"
+      ];
+    }else if(pepperCount === 2){
+      pepperChoices = [
+        "いつも誰かのために頑張ってるんだね",
+        "ペパー自身のことも大切にしてね",
+        "たまには誰かに甘えてもいいんだよ"
+      ];
+      pepperReplies = [
+        "そう見えるか？誰かの役に立てるなら、頑張りたいって思うんだ。まあ、空回りすることもあるけどな。",
+        "ありがとな。自分のことは後回しにしがちだから、そう言ってもらえると嬉しいぞ。",
+        "……あんた、優しいな。誰かにそんなこと言われたの、久しぶりかもしれない。"
+      ];
+    }else if(pepperCount === 3){
+      pepperChoices = [
+        "今度、一緒に料理してみたいな",
+        "ペパーとなら何を作っても楽しそう！",
+        "これからもいろんな話を聞かせてね"
+      ];
+      pepperReplies = [
+        "いいな！一緒に作れば、いつもよりずっと楽しいはずだ。何を作るか考えておくぞ！",
+        "ははっ、そう言ってもらえると腕が鳴るな！あんたの好きなものも教えてくれよ。",
+        "もちろんだ！オレもあんたと話すのが楽しみになってきた。これからもよろしくな！"
+      ];
+    }else{
+      return;
+    }
+
+    if(typeof pepperChoices[index] === "undefined") return;
+
+    chat.push({
+      from:"me",
+      text:pepperChoices[index]
+    });
+
+    chat.push({
+      from:"them",
+      text:pepperReplies[index]
+    });
+
+    if(pepperCount === 3){
+      chat.push({
+        from:"them",
+        text:"今度は一緒に料理しような！あんたとなら、きっと楽しい時間になると思うぞ。約束だからな！",
+        event:"pepper_done"
+      });
+    }
+
+    save();
+    renderChat(name);
+    return;
+  } 
   var choices = [
     "こちらこそ！マッチングできて嬉しい♡",
     "プロフィールを見て気になってたんだ。",
