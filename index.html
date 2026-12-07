@@ -52,18 +52,24 @@ input{width:100%;padding:13px;border:1px solid #e9ccd7;border-radius:14px;font-s
 <section id="playerProfileScreen" class="hidden">
   <h2>あなたのプロフィール</h2>
   <p class="sub">あなたのことを、少し教えてね。</p>
-
-  <div class="card">
+<div class="card" style="padding:20px">
+  <div style="margin-bottom:22px">
     <label for="playerName">呼ばれたい名前</label>
     <input id="playerName" type="text" placeholder="例：たぷみん" maxlength="20">
-
-    <label for="playerIntro">自己紹介</label>
-    <textarea id="playerIntro" placeholder="あなたのことを教えてね。" rows="4" maxlength="300"></textarea>
-
-    <label for="playerLikes">好きなもの・趣味</label>
-    <textarea id="playerLikes" placeholder="好きな作品、趣味、推しなど。" rows="3" maxlength="300"></textarea>
   </div>
 
+  <div style="margin-bottom:22px">
+    <label for="playerIntro">自己紹介</label>
+    <p class="small">あなたの性格や、どんな毎日を過ごしているか教えてね。</p>
+    <textarea id="playerIntro" placeholder="はじめまして！休日は好きな作品を楽しんだり、のんびり過ごしたりしています。気軽にお話しできたら嬉しいです♡" rows="5" maxlength="300"></textarea>
+  </div>
+
+  <div>
+    <label for="playerLikes">好きなもの・趣味</label>
+    <p class="small">好きな作品、趣味、食べ物など。</p>
+    <textarea id="playerLikes" placeholder="アニメ、ゲーム、音楽、カフェ巡り……" rows="4" maxlength="300"></textarea>
+  </div>
+</div>
   <button class="primary" onclick="savePlayerProfile()">プロフィールを保存♡</button>
   <button class="dark" onclick="show('home')">ホームへ戻る</button>
 </section>
