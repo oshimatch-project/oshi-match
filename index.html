@@ -3403,6 +3403,90 @@ var tegoNextMessages = [
     renderChat(name);
     return;
   }
+    if(name === "黒崎蘭丸"){
+    if(chat.some(function(m){
+      return m.event === "ranmaru_done";
+    })) return;
+
+    var ranmaruCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    var ranmaruChoices = [];
+    var ranmaruReplies = [];
+
+    if(ranmaruCount === 0){
+      ranmaruChoices = [
+        "ロックは好きだよ！蘭丸はどんな音楽を聴くの？",
+        "音楽をやってるんだね。どんな活動をしてるの？",
+        "得意じゃないのに、マッチしてくれてありがとう。笑"
+      ];
+      ranmaruReplies = [
+        "ロックなら、ジャンルはあまり問わねぇ。自分の信じた音を鳴らしてる奴らが好きだな。",
+        "歌ったり、演奏したりだな。音楽のことなら、いくらでも話せる。",
+        "礼を言われるようなことじゃねぇよ。俺も少し話してみようと思った。それだけだ。"
+      ];
+    }else if(ranmaruCount === 1){
+      ranmaruChoices = [
+        "蘭丸にとって、音楽ってどんな存在？",
+        "ライブとかもよくするの？",
+        "好きなことに真剣な人って素敵だと思う。"
+      ];
+      ranmaruReplies = [
+        "自分を偽らずにいられる場所、ってところか。言葉にするのが難しいもんも、音にすりゃ伝えられる。",
+        "まあな。ステージに立つと、余計なことを考えずに済む。あの感覚は嫌いじゃねぇ。",
+        "そういうもんか？ 俺は好きなことを中途半端にしたくねぇだけだ。褒められるようなことでもない。"
+      ];
+    }else if(ranmaruCount === 2){
+      ranmaruChoices = [
+        "蘭丸が音楽をしてるところ、見てみたいな。",
+        "普段はクールなのに、音楽の話になると熱いね。",
+        "蘭丸って、意外と面倒見がよかったりする？"
+      ];
+      ranmaruReplies = [
+        "いつか機会があればな。あんたに聴かせるなら、適当なものは見せられねぇけど。",
+        "熱くなるつもりはなかったんだがな。好きなことになると、つい話しちまう。",
+        "どうだろうな。困ってる奴を放っておけないことはあるが、面倒見がいいと言われると違う気もする。"
+      ];
+    }else if(ranmaruCount === 3){
+      ranmaruChoices = [
+        "今度、蘭丸の好きな曲を教えてほしいな。",
+        "もっと蘭丸のことを知りたいと思ってるよ。",
+        "こうして話せるようになって嬉しい。"
+      ];
+      ranmaruReplies = [
+        "ああ、いくつか選んでおく。あんたに聴いてほしいと思う曲をな。",
+        "俺のことなんて、知って面白いかは分からねぇぞ。それでもいいなら、少しずつ話してやる。",
+        "俺も、あんたと話すのは悪くないと思ってる。また気が向いたら連絡してくれ。"
+      ];
+    }else{
+      return;
+    }
+
+    if(typeof ranmaruChoices[index] === "undefined") return;
+
+    chat.push({
+      from:"me",
+      text:ranmaruChoices[index]
+    });
+
+    chat.push({
+      from:"them",
+      text:ranmaruReplies[index]
+    });
+
+    if(ranmaruCount === 3){
+      chat.push({
+        from:"them",
+        text:"今度、あんたに聴かせたい曲を送る。俺から連絡するのを待っててくれ。",
+        event:"ranmaru_done"
+      });
+    }
+
+    save();
+    renderChat(name);
+    return;
+  }
   var choices = [
     "こちらこそ！マッチングできて嬉しい♡",
     "プロフィールを見て気になってたんだ。",
