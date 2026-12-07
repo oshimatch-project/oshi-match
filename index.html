@@ -173,6 +173,13 @@ if(!state.chats)state.chats={};
 if(typeof state.current!=="number")state.current=0;
 if(typeof state.unreadLikes !== "number") state.unreadLikes=0;
 if(!Array.isArray(state.retired)) state.retired=[];
+  if(!state.playerProfile || typeof state.playerProfile !== "object"){
+  state.playerProfile = {
+    name: "",
+    intro: "",
+    likes: ""
+  };
+}
   function save(){
  localStorage.setItem("oshiMatchSave",JSON.stringify(state));
 }
