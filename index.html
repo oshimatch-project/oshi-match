@@ -462,6 +462,8 @@ function openDM(name){
       ? "マッチングありがとうございます。榊ネスです。……あはは、なんかこういう挨拶も少し堅苦しいかな。普段はもうちょっと気楽に話してるんだけどね。改めてよろしく！休みの日って、何して過ごすことが多い？"
            : name === "フレッド・ウィーズリー"
       ? "やあ！マッチありがとう！こういう出会いも面白そうだと思ってね。ところで、君はいたずらって好き？仕掛ける方？それとも見て笑う方？"
+    : name === "木手永四郎"
+? "マッチありがとうございます。\n木手永四郎です。\n\nプロフィールを拝見しましたが、なかなか興味深いですね。\nせっかくマッチしたんですから、お互いのことを少しずつ知っていきましょう。\n\nあまり気を遣わなくて結構ですよ。\n私も堅苦しい話ばかりするつもりはありませんから。\n\nまずは、あなたの好きなものでも聞かせてもらえますか？"
       : name === "ななもり。"
 ? "マッチありがとう！よろしくね！ こういうところで新しい出会いがあるのって、なんだか不思議だね笑"
       : "マッチングありがとう！ " + name +
@@ -663,6 +665,50 @@ function renderChat(name){
       ];
     }
   }
+    if(name === "木手永四郎"){
+    var kiteDone = chat.some(function(m){
+      return m.event === "kite_done";
+    });
+
+    if(kiteDone){
+      document.getElementById("replyChoices").innerHTML = "";
+      if(replyPanel) replyPanel.style.display = "none";
+      return;
+    }
+
+    var kiteCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    if(kiteCount === 0){
+      choices = [
+        "好きなものは色々あるよ！木手くんは？",
+        "木手くんって、普段はどんなことをしてるの？",
+        "なんだか面接みたいで緊張しちゃう（笑）"
+      ];
+    }
+      else if(kiteCount === 1){
+      choices = [
+        "テニスって、どんなところが好き？",
+        "忙しいのに、こうして話してくれてありがとう",
+        "休みの日はゆっくりできてる？"
+      ];
+    }
+      else if(kiteCount === 2){
+      choices = [
+        "木手くんって、意外と面倒見がいいんだね",
+        "いつも冷静だけど、怒ることもある？",
+        "もっと木手くんのことを知りたいな"
+      ];
+    }
+      else if(kiteCount === 3){
+      choices = [
+        "木手くんと話していると、もっと会いたくなるね",
+        "私の前では無理に冷静でいなくてもいいよ",
+        "今度は二人でゆっくり話してみたいな"
+      ];
+    }
+    }
   if(name === "榊ネス"){
     var nessDone = chat.some(function(m){
       return m.event === "ness_date_epilogue";
@@ -1098,7 +1144,127 @@ function replyDM(name, index){
     "友達と出かけたりするかな",
     "趣味に没頭してることが多い！"
   ];
-      if(name === "フレッド・ウィーズリー"){
+      if(name === "木手永四郎"){
+    var kiteCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    if(kiteCount === 0){
+      var kiteReplies = [
+        "私ですか？そうですね……好きなものはそれなりにありますよ。ただ、初対面で話すには少々マニアックなものもありますが。あなたの好きなものも、ぜひ聞かせてください。",
+        "普段ですか。テニスに関わることが多いですね。あとは日々の予定をこなしたり、周囲の様子を見たり……。意外と忙しいんですよ。あなたは休日をどう過ごしていますか？",
+        "おや、そう感じましたか。これは失礼。そんなつもりはなかったんですが……ふふ、少し質問を急ぎすぎましたかね。では、もっと気楽に話しましょう。"
+      ];
+
+      var kiteChoices = [
+        "好きなものは色々あるよ！木手くんは？",
+        "木手くんって、普段はどんなことをしてるの？",
+        "なんだか面接みたいで緊張しちゃう（笑）"
+      ];
+
+      chat.push({
+        from:"me",
+        text:kiteChoices[index]
+      });
+
+      chat.push({
+        from:"them",
+        text:kiteReplies[index]
+      });
+
+      save();
+      renderChat(name);
+      return;
+    }
+     else if(kiteCount === 1){
+      var kiteChoices = [
+        "テニスって、どんなところが好き？",
+        "忙しいのに、こうして話してくれてありがとう",
+        "休みの日はゆっくりできてる？"
+      ];
+
+      var kiteReplies = [
+        "テニスの魅力ですか。勝負の駆け引きもそうですが、自分の積み重ねが結果に表れるところでしょうか。簡単には思いどおりにならないからこそ、面白いんですよ。",
+        "ふふ、律儀な方ですね。私もあなたと話すのは悪くないと思っていますよ。こういう何気ない会話も、案外いいものです。",
+        "休めるときには休んでいますよ。もっとも、何もしないで過ごすのは少々苦手ですが……あなたは休日、どんなふうに過ごすのが好きですか？"
+      ];
+
+      chat.push({
+        from:"me",
+        text:kiteChoices[index]
+      });
+
+      chat.push({
+        from:"them",
+        text:kiteReplies[index]
+      });
+
+      save();
+      renderChat(name);
+      return;
+    }
+        else if(kiteCount === 2){
+      var kiteChoices = [
+        "木手くんって、意外と面倒見がいいんだね",
+        "いつも冷静だけど、怒ることもある？",
+        "もっと木手くんのことを知りたいな"
+      ];
+
+      var kiteReplies = [
+        "面倒見がいい、ですか。自分ではそう思っていませんが……放っておけない相手というのは、いるものですよ。",
+        "もちろん怒ることもありますよ。私だって聖人君子ではありませんから。ただ、感情のままに振る舞うのは得意ではないですね。",
+        "……そうですか。そこまで言われると、少し照れますね。では、あなたにも私のことをもっと知ってもらわないといけませんね。"
+      ];
+
+      chat.push({
+        from:"me",
+        text:kiteChoices[index]
+      });
+
+      chat.push({
+        from:"them",
+        text:kiteReplies[index]
+      });
+
+      save();
+      renderChat(name);
+      return;
+    }
+       else if(kiteCount === 3){
+      var kiteChoices = [
+        "木手くんと話していると、もっと会いたくなるね",
+        "私の前では無理に冷静でいなくてもいいよ",
+        "今度は二人でゆっくり話してみたいな"
+      ];
+
+      var kiteReplies = [
+        "……随分と大胆なことを言いますね。ですが、私もあなたに会ってみたいと思い始めていましたよ。",
+        "私の前では、ですか。ふふ……あなたには、少し調子を狂わされているのかもしれませんね。",
+        "いいですね。あなたとなら、いつもより時間を忘れて話せそうです。ぜひそうしましょう。"
+      ];
+
+      chat.push({
+        from:"me",
+        text:kiteChoices[index]
+      });
+
+      chat.push({
+        from:"them",
+        text:kiteReplies[index]
+      });
+
+      chat.push({
+        from:"them",
+        text:"次は画面越しではなく、直接お話ししませんか。あなたと会える日を楽しみにしていますよ。",
+        event:"kite_done"
+      });
+
+      save();
+      renderChat(name);
+      return;
+    }
+      }
+  if(name === "フレッド・ウィーズリー"){
     if(chat.some(function(m){
       return m.event === "fred_done";
     })) return;
