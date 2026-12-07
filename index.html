@@ -1332,6 +1332,38 @@ if(name === "ペパー"){
     replyPanel.style.display = "none";
   }
 }
+  if(name === "六道骸"){
+  var mukuroCount = chat.filter(m => m.from === "me" && !m.event).length;
+
+  if(mukuroCount === 0){
+    choices = [
+      "骸くんって、なんだか不思議な雰囲気だね",
+      "どんな人なのか、もっと知りたいな",
+      "少し緊張するけど、お話ししてみたい"
+    ];
+  }else if(mukuroCount === 1){
+    choices = [
+      "人のことを観察するのが好きなの？",
+      "骸くんは、簡単には本心を見せない人？",
+      "私のことも観察しているのかな"
+    ];
+  }else if(mukuroCount === 2){
+    choices = [
+      "骸くんの本音も聞いてみたいな",
+      "私には少しくらい素直になってくれてもいいよ",
+      "そうやってからかわれるのも嫌いじゃないよ"
+    ];
+  }else if(mukuroCount === 3){
+    choices = [
+      "私と話すのを楽しんでくれているんだね",
+      "またこうしてお話ししてもいい？",
+      "骸くんのこと、もっと知りたくなっちゃった"
+    ];
+  }else{
+    replyChoices.innerHTML = "";
+    replyPanel.style.display = "none";
+  }
+}
   var buttonsHtml = "";
   choices.forEach(function(text, index){
     buttonsHtml += '<button class="secondary" onclick="replyDM(\'' + name + '\',' + index + ')">' + text + '</button>';
