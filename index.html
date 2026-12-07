@@ -2893,7 +2893,90 @@ var tegoNextMessages = [
     renderChat(name);
     return;
   }
+  if(name === "桐谷修二"){
+    if(chat.some(function(m){
+      return m.event === "kiriya_done";
+    })) return;
 
+    var kiriyaCount = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    var kiriyaChoices = [];
+    var kiriyaReplies = [];
+
+    if(kiriyaCount === 0){
+      kiriyaChoices = [
+        "桐谷くんって、いつもそんなに明るいの？",
+        "照れてるって聞くと、こっちまで照れるね笑",
+        "私もプロフィール見て気になってたよ！"
+      ];
+      kiriyaReplies = [
+        "どうだろう。友達といるときはこんな感じかな。初対面だと、さすがに少しは緊張するよ。",
+        "あはは、そういう反応されると余計に照れるって！でも本当だよ。",
+        "ありがとう！そう言ってもらえると嬉しいな。俺も、君と話してみたいと思ったんだ。"
+      ];
+    }else if(kiriyaCount === 1){
+      kiriyaChoices = [
+        "友達といるときも、こんな感じ？",
+        "意外と人見知りだったりする？",
+        "桐谷くんの素の部分も知りたいな"
+      ];
+      kiriyaReplies = [
+        "うん、友達とはよくふざけてるよ。でも、相手によって話し方が変わることはあるかな。",
+        "人見知りってほどじゃないけど、誰にでも同じように接してるわけじゃないよ。",
+        "素の部分か。そう言われると、ちょっと困るな。自分でもどこまでが素なのか、分からなくなるときがあるし。"
+      ];
+    }else if(kiriyaCount === 2){
+      kiriyaChoices = [
+        "無理して明るくしなくてもいいんだよ",
+        "そういう話をしてくれて嬉しい",
+        "私の前では気を遣わなくていいからね"
+      ];
+      kiriyaReplies = [
+        "……ありがとう。そう言ってくれるの、なんか新鮮だな。いつも周りの空気を明るくしようとしてるから。",
+        "君には、少し格好悪いところを見せてもいいかなって思ったのかも。",
+        "そっか。じゃあ、少し甘えさせてもらおうかな。君といると、変に頑張らなくていい気がする。"
+      ];
+    }else if(kiriyaCount === 3){
+      kiriyaChoices = [
+        "また桐谷くんと話したいな",
+        "今度はもっとゆっくり話そうよ",
+        "みんなの前とは違う桐谷くんも好きだよ"
+      ];
+      kiriyaReplies = [
+        "もちろん！俺もまた話したい。君とのやり取り、けっこう楽しみにしてるんだ。",
+        "いいね。今度は時間を気にせず話そう。君のことも、もっと知りたいし。",
+        "……それ、かなり嬉しい言葉だよ。みんなに見せてる自分だけじゃなくて、君には俺自身を知ってほしいな。"
+      ];
+    }else{
+      return;
+    }
+
+    if(typeof kiriyaChoices[index] === "undefined") return;
+
+    chat.push({
+      from:"me",
+      text:kiriyaChoices[index]
+    });
+
+    chat.push({
+      from:"them",
+      text:kiriyaReplies[index]
+    });
+
+    if(kiriyaCount === 3){
+      chat.push({
+        from:"them",
+        text:"また連絡してよ。次は俺からも、いろいろ話したいことがあるんだ。君となら、飾らずに話せそうだから。",
+        event:"kiriya_done"
+      });
+    }
+
+    save();
+    renderChat(name);
+    return;
+  }
   var choices = [
     "こちらこそ！マッチングできて嬉しい♡",
     "プロフィールを見て気になってたんだ。",
