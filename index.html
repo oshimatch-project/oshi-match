@@ -1419,6 +1419,57 @@ if(name === "ペパー"){
     });
     return;
   }
+    if(name === "黒崎蘭丸"){
+    var count = chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length;
+
+    var choices = [];
+
+    if(count === 0){
+      choices = [
+        "ロックは好きだよ！蘭丸はどんな音楽を聴くの？",
+        "音楽をやってるんだね。どんな活動をしてるの？",
+        "得意じゃないのに、マッチしてくれてありがとう。笑"
+      ];
+    }else if(count === 1){
+      choices = [
+        "蘭丸にとって、音楽ってどんな存在？",
+        "ライブとかもよくするの？",
+        "好きなことに真剣な人って素敵だと思う。"
+      ];
+    }else if(count === 2){
+      choices = [
+        "蘭丸が音楽をしてるところ、見てみたいな。",
+        "普段はクールなのに、音楽の話になると熱いね。",
+        "蘭丸って、意外と面倒見がよかったりする？"
+      ];
+    }else if(count === 3){
+      choices = [
+        "今度、蘭丸の好きな曲を教えてほしいな。",
+        "もっと蘭丸のことを知りたいと思ってるよ。",
+        "こうして話せるようになって嬉しい。"
+      ];
+    }
+
+    if(count >= 4){
+      replyChoices.innerHTML = "";
+      replyPanel.style.display = "none";
+      return;
+    }
+
+    replyChoices.innerHTML = "";
+    replyPanel.style.display = "block";
+
+    choices.forEach(function(choice, index){
+      var button = document.createElement("button");
+      button.className = "secondary";
+      button.textContent = choice;
+      button.onclick = function(){ replyDM(name, index); };
+      replyChoices.appendChild(button);
+    });
+    return;
+  }
   var buttonsHtml = "";
   choices.forEach(function(text, index){
     buttonsHtml += '<button class="secondary" onclick="replyDM(\'' + name + '\',' + index + ')">' + text + '</button>';
