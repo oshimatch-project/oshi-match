@@ -558,7 +558,9 @@ function getPlayerName(){
   if(!has(state.matches, name))return;
 
   if(!state.chats[name]){
-    var firstMessage = name === "岡平健治"
+    var firstMessage = name === "五月雨空也"
+      ? "五月雨空也です。\n\nマッチありがとう。\nえっと、" + getPlayerName() + "さん、だよね。\n\nこういうの、まだ慣れてないけど……よろしく。"
+      : name === "岡平健治"
       ? "マッチングありがとう！岡平健治です。こうして話せるのも何かの縁だね。普段はどんな音楽を聴くの？"
       : name === "N"
       ? "こうしてキミと話せることを、不思議に思うんだ。人と人が出会うって、素敵なことだね。ボクはN。キミは、誰かと話していて嬉しいと感じるのはどんなとき？"
