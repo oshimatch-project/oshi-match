@@ -602,7 +602,40 @@ function openDM(name){
       chat[0].text = "マッチングありがとう！岡平健治です。こうして話せるのも何かの縁だね。普段はどんな音楽を聴くの？";
     }
   }
+  // プレイヤーのプロフィールをDMに共有する
+  var playerProfile = state.playerProfile || {};
+  var profileParts = [];
 
+  function cleanProfileText(value){
+    return String(value || "").replace(/[<>]/g, "").trim();
+  }
+
+  if(playerProfile.name){
+    profileParts.push("呼ばれたい名前：" + cleanProfileText(playerProfile.name));
+  }
+
+  if(playerProfile.intro){
+    profileParts.push("自己紹介：" + cleanProfileText(playerProfile.intro));
+  }
+
+  if(playerProfile.likes){
+    profileParts.push("好きなもの・趣味：" + cleanProfileText(playerProfile.likes));
+  }
+
+  var currentChat = state.chats[name] || [];
+  var alreadyShared = currentChat.some(function(message){
+    return message.event === "player_profile_shared";
+  });
+
+  if(profileParts.length > 0 && !alreadyShared){
+    currentChat.push({
+      from: "me",
+      text: "そういえば、私のプロフィールも載せておくね。\n\n" + profileParts.join("\n"),
+      event: "player_profile_shared"
+    });
+
+    state.chats[name] = currentChat;
+  }
   save();
   show("dmScreen");
 
