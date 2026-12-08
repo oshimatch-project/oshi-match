@@ -543,7 +543,13 @@ function showMatches(){
   document.getElementById("matchesList").innerHTML =
     html || "まだマッチングしていません。気になる相手にLIKEを送ってみよう♡";
 }
-function openDM(name){
+function getPlayerName(){
+  const profile = state.playerProfile || {};
+  const name = String(profile.name || "").trim();
+
+  return name || "あなた";
+}
+  function openDM(name){
     if(state.retired && state.retired.includes(name)){
     alert(name + "さんは退会したため、メッセージを送信できません。");
     showMatches();
