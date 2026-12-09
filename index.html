@@ -3880,6 +3880,83 @@ try {
 } catch (error) {
   console.error("プロフィール表示エラー:", error);
 }
+// 五月雨空也：最初の返信後にプロフィールを共有する
+(function(){
+  const originalReplyDM = window.replyDM;
+
+  if(typeof originalReplyDM !== "function") return;
+
+  window.replyDM = function(name, index){
+    const beforeChat = state.chats[name] || [];
+    const beforeCount = beforeChat.filter(function(message){
+      return message.from === "me" && !message.event;
+    }).length;
+
+    originalReplyDM(name, index);
+
+    if(name !== "五月雨空也" || beforeCount !== 0) return;
+
+    const chat = state.chats[name] || [];
+    const afterCount = chat.filter(function(message){
+      return message.from === "me" && !message.event;
+    }).length;
+
+    if(afterCount <= beforeCount) return;
+
+    if(chat.some(function(message){
+      return message.event === "player_profile_shared";
+    })) return;
+
+    const profile = state.playerProfile || {};
+
+    function safeText(value){
+      return String(value || "").replace(/[<>]/g, "").trim();
+    }
+
+    const parts = [];
+
+    if(profile.name){
+      parts.push("呼ばれたい名前：" + safeText(profile.name));
+    }
+    if(profile.intro){
+      parts.push("自己紹介：" + safeText(profile.intro));
+    }
+    if(profile.likes){
+      parts.push("好きなもの・趣味：" + safeText(profile.likes));
+    }
+
+    if(parts.length === 0) return;
+
+    chat.push({
+      from: "me",
+      text: "そういえば、私のプロフィールも共有しておくね。\n\n" + parts.join("\n"),
+      event: "player_profile_shared"
+    });
+
+    let response = "プロフィールも読んだよ。";
+
+    if(profile.likes){
+      response += "\n\n「" + safeText(profile.likes).slice(0, 40) +
+        "」が好きなんだね。教えてくれてありがとう。";
+    }
+
+    if(profile.intro){
+      response += "\n\n自己紹介も読んだよ。" +
+        getPlayerName() +
+        "さんのこと、少しずつ知っていけたら嬉しいな。";
+    }
+
+    chat.push({
+      from: "them",
+      text: response,
+      event: "smd_profile_reply"
+    });
+
+    state.chats[name] = chat;
+    save();
+    renderChat(name);
+  };
+})();
 </script>
 
 </body>
