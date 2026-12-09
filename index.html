@@ -644,7 +644,37 @@ function getPlayerName(){
 
     state.chats[name] = currentChat;
   }
-  save();
+    // 五月雨空也がプレイヤーのプロフィールに反応する
+  if(
+    name === "五月雨空也" &&
+    alreadyShared &&
+    !currentChat.some(function(message){
+      return message.event === "smd_profile_reply";
+    })
+  ){
+    var profileReply = "プロフィールも読んだよ。";
+
+    if(playerProfile.likes){
+      profileReply += "\n\n「" +
+        cleanProfileText(playerProfile.likes).slice(0, 40) +
+        "」が好きなんだね。教えてくれてありがとう。";
+    }
+
+    if(playerProfile.intro){
+      profileReply += "\n\n自己紹介も読んだよ。" +
+        getPlayerName() +
+        "さんのこと、少しずつ知っていけたら嬉しいな。";
+    }
+
+    currentChat.push({
+      from: "them",
+      text: profileReply,
+      event: "smd_profile_reply"
+    });
+
+    state.chats[name] = currentChat;
+  }
+    save();
   show("dmScreen");
 
   document.getElementById("dmTitle").textContent =
