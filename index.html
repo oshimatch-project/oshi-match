@@ -645,9 +645,12 @@ function getPlayerName(){
     state.chats[name] = currentChat;
   }
     // 五月雨空也がプレイヤーのプロフィールに反応する
-  if(
+    if(
     name === "五月雨空也" &&
-    alreadyShared &&
+    (alreadyShared || profileParts.length > 0) &&
+    currentChat.some(function(message){
+      return message.event === "player_profile_shared";
+    }) &&
     !currentChat.some(function(message){
       return message.event === "smd_profile_reply";
     })
