@@ -3888,6 +3888,8 @@ try {
 
   window.replyDM = function(name, index){
     const beforeChat = state.chats[name] || [];
+    const beforeLength = beforeChat.length;
+
     const beforeCount = beforeChat.filter(function(message){
       return message.from === "me" && !message.event;
     }).length;
@@ -3897,6 +3899,7 @@ try {
     if(name !== "五月雨空也" || beforeCount !== 0) return;
 
     const chat = state.chats[name] || [];
+
     const afterCount = chat.filter(function(message){
       return message.from === "me" && !message.event;
     }).length;
@@ -3918,25 +3921,49 @@ try {
     if(profile.name){
       parts.push("呼ばれたい名前：" + safeText(profile.name));
     }
+
     if(profile.intro){
       parts.push("自己紹介：" + safeText(profile.intro));
     }
+
     if(profile.likes){
       parts.push("好きなもの・趣味：" + safeText(profile.likes));
     }
 
     if(parts.length === 0) return;
 
+    // 最初の返信に含まれる次の質問を取り出す
+    const newReplies = chat.slice(beforeLength).filter(function(message){
+      return message.from === "them" && !message.event;
+    });
+
+    let nextQuestion = "";
+
+    if(newReplies.length > 0){
+      const replyMessage = newReplies[newReplies.length - 1];
+      const match = replyMessage.text.match(/[^。！？\n]*[？?]\s*$/);
+
+      if(match){
+        nextQuestion = match[0].trim();
+        replyMessage.text = replyMessage.text
+          .slice(0, match.index)
+          .trim();
+      }
+    }
+
+    // プレイヤーがプロフィールを共有
     chat.push({
       from: "me",
       text: "そういえば、私のプロフィールも共有しておくね。\n\n" + parts.join("\n"),
       event: "player_profile_shared"
     });
 
+    // 五月雨がプロフィールに反応
     let response = "プロフィールも読んだよ。";
 
     if(profile.likes){
-      response += "\n\n「" + safeText(profile.likes).slice(0, 40) +
+      response += "\n\n「" +
+        safeText(profile.likes).slice(0, 40) +
         "」が好きなんだね。教えてくれてありがとう。";
     }
 
@@ -3944,6 +3971,11 @@ try {
       response += "\n\n自己紹介も読んだよ。" +
         getPlayerName() +
         "さんのこと、少しずつ知っていけたら嬉しいな。";
+    }
+
+    // 次の質問はプロフィールへの反応の後に続ける
+    if(nextQuestion){
+      response += "\n\n" + nextQuestion;
     }
 
     chat.push({
