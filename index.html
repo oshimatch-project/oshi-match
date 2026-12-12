@@ -543,7 +543,59 @@ function showMatches(){
   document.getElementById("matchesList").innerHTML =
     html || "まだマッチングしていません。気になる相手にLIKEを送ってみよう♡";
 }
-function getPlayerName(){
+
+function getMayamareOpeningMessage(){
+  const profile = state.playerProfile || {};
+  const playerName = getPlayerName();
+
+  const profileText = [
+    profile.intro || "",
+    profile.likes || ""
+  ].join(" ");
+
+  let topic = "";
+
+  // 仕事・忙しさ・疲れ
+  if(/仕事|残業|忙し|疲れ|大変|しんどい/.test(profileText)){
+    topic =
+      "プロフィール見たんだけど、最近仕事忙しいんだって？大丈夫？あんまり無理しないでね。";
+
+  // カフェ・休日・お出かけ
+  }else if(/カフェ|喫茶店|コーヒー|休日|お出かけ|旅行/.test(profileText)){
+    topic =
+      "プロフィール見たんだけど、休日はどんなふうに過ごしてるの？カフェ巡りとか楽しそうだね。";
+
+  // ゲーム
+  }else if(/ゲーム|RPG|配信|オンライン/.test(profileText)){
+    topic =
+      "ゲーム好きなんだね。俺もゲーム配信することあるし、どんなゲームが好きなのか気になるな。";
+
+  // 音楽
+  }else if(/音楽|ライブ|歌|バンド/.test(profileText)){
+    topic =
+      "音楽好きなんだね。普段はどんな曲を聴くの？";
+
+  // 食べ物
+  }else if(/料理|食べ物|食べ歩き|スイーツ|甘いもの/.test(profileText)){
+    topic =
+      "好きな食べ物とかある？そういう話、聞くの結構好きなんだよね。";
+  }
+
+  if(!topic){
+    topic =
+      "こういうの、まだ慣れてないけど……よろしく。";
+  }else{
+    topic =
+      "プロフィール見て、ちょっと気になってたんだ。\n\n" +
+      topic +
+      "\n\nこういうの、まだ慣れてないけど……よろしく。";
+  }
+
+  return "五月雨空也です。\n\nマッチありがとう。\nえっと、" +
+    playerName + "さん、だよね。\n\n" + topic;
+}
+
+  function getPlayerName(){
   const profile = state.playerProfile || {};
   const name = String(profile.name || "").trim();
 
