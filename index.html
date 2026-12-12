@@ -595,6 +595,48 @@ function getMayamareOpeningMessage(){
     playerName + "さん、だよね。\n\n" + topic;
 }
 
+function getSamidareOpeningMessage(){
+  const profile = state.playerProfile || {};
+  const playerName = getPlayerName();
+
+  const profileText = [
+    profile.intro || "",
+    profile.likes || ""
+  ].join(" ");
+
+  let topic = "";
+
+  if(/仕事|残業|忙し|疲れ|大変|しんどい/.test(profileText)){
+    topic =
+      "最近、仕事が忙しいって書いてたけど、大丈夫？あんまり無理しないでね。";
+
+  }else if(/カフェ|喫茶店|コーヒー|休日|お出かけ|旅行/.test(profileText)){
+    topic =
+      "休日はカフェ巡りとかするんだね。いいな、そういう時間。お気に入りのお店とかある？";
+
+  }else if(/ゲーム|RPG|配信|オンライン/.test(profileText)){
+    topic =
+      "ゲーム好きなんだね。俺もゲーム配信をすることがあるし、どんなゲームが好きなのか気になるな。";
+
+  }else if(/音楽|ライブ|歌|バンド/.test(profileText)){
+    topic =
+      "音楽が好きなんだね。普段はどんな曲を聴くの？";
+
+  }else if(/料理|食べ物|食べ歩き|スイーツ|甘いもの/.test(profileText)){
+    topic =
+      "好きな食べ物とかある？そういう話、聞くの結構好きなんだよね。";
+  }
+
+  if(!topic){
+    return "五月雨空也です。\n\nマッチありがとう。\nえっと、" +
+      playerName + "さん、だよね。\n\nこういうの、まだ慣れてないけど……よろしく。";
+  }
+
+  return "五月雨空也です。\n\nマッチありがとう。\nえっと、" +
+    playerName + "さん、だよね。\n\nプロフィールを見て、ちょっと気になってたんだ。\n\n" +
+    topic + "\n\nこれからよろしくね。";
+}
+
   function getPlayerName(){
   const profile = state.playerProfile || {};
   const name = String(profile.name || "").trim();
@@ -611,8 +653,8 @@ function getMayamareOpeningMessage(){
 
   if(!state.chats[name]){
     var firstMessage = name === "五月雨空也"
-      ? "五月雨空也です。\n\nマッチありがとう。\nえっと、" + getPlayerName() + "さん、だよね。\n\nこういうの、まだ慣れてないけど……よろしく。"
-      : name === "岡平健治"
+  ? getSamidareOpeningMessage()
+  : name === "岡平健治"
       ? "マッチングありがとう！岡平健治です。こうして話せるのも何かの縁だね。普段はどんな音楽を聴くの？"
       : name === "N"
       ? "こうしてキミと話せることを、不思議に思うんだ。人と人が出会うって、素敵なことだね。ボクはN。キミは、誰かと話していて嬉しいと感じるのはどんなとき？"
