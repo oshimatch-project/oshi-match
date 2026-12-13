@@ -668,7 +668,25 @@ function getSamidareFollowupMessage(){
 
   return messages[topic];
 }
-function getProfileLinkedOpeningMessage(name){
+function receiveKuyaFollowupDM(name){
+  var chat = state.chats[name] || [];
+
+  if(chat.some(function(m){
+    return m.event === "kuya_followup_received";
+  })){
+    return;
+  }
+
+  chat.push({
+    from: "them",
+    text: getSamidareFollowupMessage(),
+    event: "kuya_followup_received"
+  });
+
+  save();
+  renderChat(name);
+}
+  function getProfileLinkedOpeningMessage(name){
   const profile = state.playerProfile || {};
   const text = [
     profile.intro || "",
