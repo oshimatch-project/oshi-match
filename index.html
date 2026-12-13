@@ -638,16 +638,28 @@ function viewIncoming(name){
     "\n\n気になったら「探す」からLIKEを送ってね♡"
   );
 }
+
 function showMatches(){
   show("matchesScreen");
+
+  var unread = state.unreadDMs || {};
+
   const html = state.matches.map(function(name){
+    var unreadCount = Number(unread[name]) || 0;
+
+    var unreadBadge = unreadCount > 0
+      ? '<span class="dm-badge" style="display:inline-block">' +
+        unreadCount + '件 未読</span>'
+      : "";
+
     if(state.retired && state.retired.includes(name)){
       return '<div class="item"><b>' + name + '</b> ' +
         '<span class="tag">退会済み</span>' +
         '<p class="sub">このマッチングは終了しました。</p></div>';
     }
 
-    return '<div class="item"><b>' + name + '</b><br>' +
+    return '<div class="item"><b>' + name + '</b> ' +
+      unreadBadge + '<br>' +
       '<button class="primary" onclick="openDM(\'' +
       name + '\')">メッセージを開く♡</button></div>';
   }).join("");
