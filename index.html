@@ -473,10 +473,16 @@ function processScheduledDMs(){
       return;
     }
 
-    var chat = state.chats[name] || [];
-    var alreadyReceived = chat.some(function(message){
-      return message.event === item.event;
-    });
+   if(!item.event || !item.text){
+  delete scheduled[name];
+  changed = true;
+  return;
+}
+
+var chat = state.chats[name] || [];
+var alreadyReceived = chat.some(function(message){
+  return message.event === item.event;
+});
 
     if(!alreadyReceived){
       chat.push({
