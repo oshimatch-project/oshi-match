@@ -595,46 +595,53 @@ function getMayamareOpeningMessage(){
     playerName + "さん、だよね。\n\n" + topic;
 }
 
-function getSamidareOpeningMessage(){
+function getSamidareTopic(){
   const profile = state.playerProfile || {};
-  const playerName = getPlayerName();
-
-  const profileText = [
+  const text = [
     profile.intro || "",
     profile.likes || ""
   ].join(" ");
 
-  let topic = "";
-
-  if(/仕事|残業|忙し|疲れ|大変|しんどい/.test(profileText)){
-    topic =
-      "最近、仕事が忙しいって書いてたけど、大丈夫？あんまり無理しないでね。";
-
-  }else if(/カフェ|喫茶店|コーヒー|休日|お出かけ|旅行/.test(profileText)){
-    topic =
-      "休日はカフェ巡りとかするんだね。いいな、そういう時間。お気に入りのお店とかある？";
-
-  }else if(/ゲーム|RPG|配信|オンライン/.test(profileText)){
-    topic =
-      "ゲーム好きなんだね。俺もゲーム配信をすることがあるし、どんなゲームが好きなのか気になるな。";
-
-  }else if(/音楽|ライブ|歌|バンド/.test(profileText)){
-    topic =
-      "音楽が好きなんだね。普段はどんな曲を聴くの？";
-
-  }else if(/料理|食べ物|食べ歩き|スイーツ|甘いもの/.test(profileText)){
-    topic =
-      "好きな食べ物とかある？そういう話、聞くの結構好きなんだよね。";
+  if(/仕事|残業|忙し|疲れ|大変|しんどい/.test(text)){
+    return "work";
   }
-
-  if(!topic){
-    return "五月雨空也です。\n\nマッチありがとう。\nえっと、" +
-      playerName + "さん、だよね。\n\nこういうの、まだ慣れてないけど……よろしく。";
+  if(/カフェ|喫茶店|コーヒー|休日|お出かけ|旅行/.test(text)){
+    return "cafe";
   }
+  if(/ゲーム|RPG|配信|オンライン/.test(text)){
+    return "game";
+  }
+  if(/音楽|ライブ|歌|バンド/.test(text)){
+    return "music";
+  }
+  if(/料理|食べ物|食べ歩き|スイーツ|甘いもの/.test(text)){
+    return "food";
+  }
+  return "other";
+}
+
+function getSamidareOpeningMessage(){
+  const playerName = getPlayerName();
+  const topic = getSamidareTopic();
+
+  const messages = {
+    work:
+      "仕事忙しいんだ？ 大変そうじゃん。\n\nまあ、俺もそれなりに忙しいけどね。こう見えて結構ちゃんとしてるんだよ、俺。",
+    cafe:
+      "休日って何してるの？\n\n俺は結構出かける方かな。カフェとかも行くし。意外とそういうとこ詳しいんだよね。",
+    game:
+      "ゲーム好きなんだ？ へえ、いいじゃん。\n\n俺も結構やるよ。まあ、上手いかどうかは別として、ゲームの話ならそれなりにできると思う。",
+    music:
+      "音楽好きなんだ。俺もよく聴くよ。\n\n移動中とか、何かしてるときも結構音楽かけてる。なんか、そういうのって大事じゃん？",
+    food:
+      "好きな食べ物って何？\n\n俺、結構食べる方なんだよね。おいしい店とか見つけると、誰かに教えたくなるし。",
+    other:
+      "プロフィール見たよ。\n\nなんか結構話合いそうだなって思って。俺、こういうの慣れてる方だし、気軽に話してよ。笑"
+  };
 
   return "五月雨空也です。\n\nマッチありがとう。\nえっと、" +
-    playerName + "さん、だよね。\n\nプロフィールを見て、ちょっと気になってたんだ。\n\n" +
-    topic + "\n\nこれからよろしくね。";
+    playerName + "さん、だよね。\n\n" +
+    messages[topic];
 }
 
 function getProfileLinkedOpeningMessage(name){
