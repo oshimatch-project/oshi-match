@@ -2402,19 +2402,33 @@ function replyDM(name, index){
 
   // 約0.9秒後に相手の返答を表示
   setTimeout(function(){
-    delayedMessages.forEach(function(message){
-      originalPush.call(chat, message);
-    });
+    
+delayedMessages.forEach(function(message){
+  originalPush.call(chat, message);
+});
 
-    delete state.dmReplyPending[name];
+delete state.dmReplyPending[name];
 
-    save();
+var title = document.getElementById("dmTitle");
+var dmScreen = document.getElementById("dmScreen");
 
-    var title = document.getElementById("dmTitle");
+var isViewingThisDM =
+  dmScreen &&
+  !dmScreen.classList.contains("hidden") &&
+  title &&
+  title.textContent === name + "とのメッセージ";
 
-    if(title && title.textContent === name + "とのメッセージ"){
-      renderChat(name);
-    }
+// DM画面を離れていたら未読として記録
+if(!isViewingThisDM){
+  markDMUnread(name, delayedMessages.length);
+}
+
+save();
+
+if(isViewingThisDM){
+  renderChat(name);
+}
+
   }, 900);
 }
 
