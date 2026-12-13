@@ -2173,24 +2173,31 @@ if(name === "ペパー"){
   });
   document.getElementById("replyChoices").innerHTML = buttonsHtml;
 }
+
 function renderChat(name){
   renderChatContent(name);
 
   var chat = state.chats[name] || [];
   var replyPanel = document.getElementById("replyPanel");
   var replyChoices = document.getElementById("replyChoices");
+  var composer = document.getElementById("dmComposer");
 
-  if(!replyPanel || !replyChoices) return;
+  if(!replyPanel || !replyChoices || !composer) return;
 
-  if(replyPanel.style.display === "none") return;
-
-  if(!replyChoices.innerHTML.trim()){
-    replyPanel.style.display = "none";
+  if(replyPanel.style.display === "none"){
+    composer.style.display = "none";
     return;
   }
 
-  // 五月雨の新着DM受信ボタンはそのまま表示する
+  if(!replyChoices.innerHTML.trim()){
+    replyPanel.style.display = "none";
+    composer.style.display = "none";
+    return;
+  }
+
+  // 五月雨の新着DM受信ボタンは従来どおり表示
   if(replyChoices.innerHTML.indexOf("新しいDMを受け取る") !== -1){
+    composer.style.display = "none";
     return;
   }
 
@@ -2203,7 +2210,11 @@ function renderChat(name){
     }
   }
 
-  if(latestIndex < 0) return;
+  if(latestIndex < 0){
+    composer.style.display = "none";
+    replyPanel.style.display = "none";
+    return;
+  }
 
   var revealKey = latestIndex + "|" + chat[latestIndex].text;
 
@@ -2211,29 +2222,43 @@ function renderChat(name){
     state.dmRevealState = {};
   }
 
+  composer.style.display = "flex";
+
   if(state.dmRevealState[name] === revealKey){
     replyPanel.style.display = "block";
-    return;
+  }else{
+    replyPanel.style.display = "none";
+  }
+}
+
+function openDMReplyChoices(){
+  var title = document.getElementById("dmTitle");
+  if(!title) return;
+
+  var name = title.textContent.replace(/とのメッセージ$/, "");
+  var chat = state.chats[name] || [];
+  var latestIndex = -1;
+
+  for(var i = chat.length - 1; i >= 0; i--){
+    if(chat[i].from === "them"){
+      latestIndex = i;
+      break;
+    }
   }
 
-  replyPanel.style.display = "none";
+  if(latestIndex < 0) return;
 
-  var bubbles = document.querySelectorAll("#chatLog .chat.theirs");
-  var target = bubbles.length
-    ? bubbles[bubbles.length - 1]
-    : document.getElementById("chatLog").lastElementChild;
+  if(!state.dmRevealState){
+    state.dmRevealState = {};
+  }
 
-  if(!target) return;
+  state.dmRevealState[name] =
+    latestIndex + "|" + chat[latestIndex].text;
 
-  target.style.cursor = "pointer";
-  target.title = "タップして返信を選ぶ";
-
-  target.onclick = function(){
-    state.dmRevealState[name] = revealKey;
-    save();
-    renderChat(name);
-  };
+  save();
+  renderChat(name);
 }
+
 function replyDM(name, index){
   var chat = state.chats[name] || [];
   state.chats[name] = chat;
