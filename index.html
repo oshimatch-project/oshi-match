@@ -1544,6 +1544,9 @@ if(name === "高杉晋助"){
         });
 
         if(!followupReceived){
+                    if(replyHeading){
+            replyHeading.textContent = "空也くんから新着メッセージ♡";
+          }
           document.getElementById("replyChoices").innerHTML =
             '<button class="primary" onclick="receiveKuyaFollowupDM(\'' + name + '\')">新しいDMを受け取る♡</button>';
           return;
