@@ -758,6 +758,58 @@ function getProfileLinkedOpeningMessage(name){
       message + "\n\nこれからよろしくお願いします。";
   }
 
+  if(name === "小山慶一郎"){
+    if(/仕事|残業|忙し|疲れ/.test(text)){
+      message = "仕事、忙しいこともあるんだね。ちゃんと休めてる？無理しすぎないでね。";
+    }else if(/キャンプ|アウトドア|自然|旅行/.test(text)){
+      message = "キャンプとかアウトドアが好きなんだね！いいなあ。最近どこか出かけたりした？";
+    }else if(/音楽|ゲーム|映画|アニメ/.test(text)){
+      message = "好きなものがあるっていいよね！最近は何にハマってるの？";
+    }else{
+      message = "プロフィールを見て、もっと話してみたいなと思ったよ。普段はどんなふうに過ごしてる？";
+    }
+    return "マッチありがとう！小山慶一郎です。\n\nこうして話せるの嬉しいな！\n\n" + message;
+  }
+
+  if(name === "高杉晋助"){
+    if(/音楽|歌|ライブ|ロック/.test(text)){
+      message = "音楽が好きなのか。どんなものを聴く？";
+    }else if(/仕事|忙し|疲れ/.test(text)){
+      message = "忙しい毎日を送ってるようだな。たまには何も考えずに過ごす時間も必要だろう。";
+    }else if(/家族|友達|人間関係|大切|価値観/.test(text)){
+      message = "大切にしているものがあるようだな。そういうものは、簡単には変わらないんだろう。";
+    }else{
+      message = "お前が普段どんなことに興味を持っているのか、少し気になった。聞かせてみろ。";
+    }
+    return "高杉晋助だ。\n\nマッチしたみたいだな。妙な縁だが、こういう出会いも悪くない。\n\n" + message;
+  }
+
+  if(name === "ジョージ・ウィーズリー"){
+    if(/ゲーム|いたずら|遊び|面白|笑/.test(text)){
+      message = "面白いことが好きなんだね！それなら話が合いそうだ。最近、何か楽しいことはあった？";
+    }else if(/映画|アニメ|漫画|本|作品/.test(text)){
+      message = "好きな作品があるんだね！お気に入りを教えてよ。僕にも楽しめるかな？";
+    }else if(/仕事|忙し|疲れ/.test(text)){
+      message = "毎日お疲れさま。たまには日常を忘れて、思いきり笑う時間も必要だと思わない？";
+    }else{
+      message = "プロフィールを読んで、君と話してみたくなったんだ。普段はどんなことをして過ごしているの？";
+    }
+    return "やあ、マッチありがとう！ジョージ・ウィーズリーだよ。\n\n君のプロフィール、楽しく読ませてもらったよ。\n\n" + message;
+  }
+
+  if(name === "桐谷修二"){
+    if(/友達|人付き合い|人間関係|家族/.test(text)){
+      message = "人とのつながりを大切にしてるんだね。俺もそういうのって大事だと思うよ。友達とは普段どんなことして遊ぶの？";
+    }else if(/仕事|学校|勉強|忙し/.test(text)){
+      message = "毎日いろいろ忙しそうだね。ちゃんと息抜きできてる？";
+    }else if(/音楽|ゲーム|映画|アニメ|漫画/.test(text)){
+      message = "好きなものが似てたら嬉しいな。最近ハマってるものとかある？";
+    }else{
+      message = "プロフィールを見て、話してみたいなって思ったんだ。普段はどんなことをしてるの？";
+    }
+    return "桐谷修二です！\n\nマッチありがとう！こうして話せるの嬉しいよ。\n\n" + message;
+  }
+
   return "";
 }
 
@@ -783,7 +835,7 @@ function getProfileLinkedOpeningMessage(name){
       : name === "N"
       ? getProfileLinkedOpeningMessage(name)
       : name === "小山慶一郎"
-      ? "お、マッチングありがとう！小山慶一郎です。こういうのって、最初何話せばいいか迷うよね（笑）。でも、せっかくだし楽しく話そ！ちなみに、休みの日って何してることが多い？"
+      ? getProfileLinkedOpeningMessage(name)
       : name === "手越祐也"
       ? getProfileLinkedOpeningMessage(name)
       : name === "榊ネス"
@@ -795,11 +847,11 @@ function getProfileLinkedOpeningMessage(name){
           : name === "ひよこあにき"
       ? getProfileLinkedOpeningMessage(name)
          : name === "ジョージ・ウィーズリー"
-      ? "やあ、マッチありがとう！\n\nジョージ・ウィーズリーだよ。\n\nところで、ひとつ聞いてもいいかな？\n\n君は双子を見分けるのって得意？\n\n……いや、別に試してるわけじゃないよ。\n\nちょっと気になっただけさ！\n\nまあ、これからよろしくね！"
+      ? getProfileLinkedOpeningMessage(name)
            : name === "高杉晋助"
-      ? "高杉晋助だ。\n\nマッチしたみたいだな。\nこういう場所で人と知り合うのも、妙な縁だ。\n\nお前は、どうして俺にLIKEを送った？\n\n答えにくければいい。\n少し気になっただけだ。"
+      ? getProfileLinkedOpeningMessage(name)
             : name === "桐谷修二"
-      ? "桐谷修二です！\n\nマッチありがとう！\nこういうのって、実際にマッチするとちょっと照れるね。笑\n\nプロフィール見てくれた？\n俺も見させてもらったけど、話してみたいなって思ったんだ。\n\nこれからよろしく！"
+      ? getProfileLinkedOpeningMessage(name)
          : name === "ペパー"
       ? "よっ！ペパーだぞ！\n\nマッチありがとな！\nこういうのはあまり慣れてないけど、せっかくの縁だし楽しく話そうぜ。\n\nあんた、好きな食べ物とかあるか？\nオレ、料理するのが好きなんだ。うまいもん食べると元気が出るだろ！\n\nこれからよろしくな！"
            : name === "六道骸"
