@@ -281,7 +281,10 @@ if(!state.matches)state.matches=[];
 if(!state.chats)state.chats={};
 if(typeof state.current!=="number")state.current=0;
 if(typeof state.unreadLikes !== "number") state.unreadLikes=0;
-if(!Array.isArray(state.retired)) state.retired=[];
+if(!state.unreadDMs || typeof state.unreadDMs !== "object"){
+  state.unreadDMs = {};
+}
+  if(!Array.isArray(state.retired)) state.retired=[];
   if(!state.playerProfile || typeof state.playerProfile !== "object"){
   state.playerProfile = {
     name: "",
