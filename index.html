@@ -34,17 +34,44 @@ nav button{flex:1;font-size:12px;padding:12px 4px}
   line-height:1.7;
   overflow-wrap:anywhere;
 }
+
 .mine{
   background:#ffe5ee;
   margin-left:auto;
-  border-bottom-right-radius:5px;
+  border-radius:18px 18px 5px 18px;
+  position:relative;
 }
+
+.mine::after{
+  content:"";
+  position:absolute;
+  right:-7px;
+  bottom:3px;
+  width:14px;
+  height:14px;
+  background:#ffe5ee;
+  clip-path:polygon(0 0,100% 100%,0 75%);
+}
+
 .theirs{
   background:#fff;
   margin-right:auto;
-  border-bottom-left-radius:5px;
+  border-radius:18px 18px 18px 5px;
+  position:relative;
   box-shadow:0 2px 6px #e9cbd533;
 }
+
+.theirs::after{
+  content:"";
+  position:absolute;
+  left:-7px;
+  bottom:3px;
+  width:14px;
+  height:14px;
+  background:#fff;
+  clip-path:polygon(100% 0,0 100%,100% 75%);
+}
+
 .dm-composer{
   display:flex;
   justify-content:space-between;
