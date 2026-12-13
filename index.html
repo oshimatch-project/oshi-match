@@ -643,7 +643,31 @@ function getSamidareOpeningMessage(){
     playerName + "さん、だよね。\n\n" +
     messages[topic];
 }
+function getSamidareFollowupMessage(){
+  var topic = getSamidareTopic();
 
+  var messages = {
+    work:
+      "そういえば、仕事の話してたけど、休みの日はちゃんと息抜きできてる？俺は今日はちょっと一息ついてるとこ。",
+
+    cafe:
+      "そういえば、カフェの話もっと聞きたいな。休みの日って、よく出かけたりする？",
+
+    game:
+      "さっきのゲームの話、もうちょっと聞きたいんだけど。普段はどんなジャンルをやることが多い？",
+
+    music:
+      "そういえば、最近よく聴いてる曲とかある？俺も新しい曲を探してるんだよね。",
+
+    food:
+      "そういえば、最近おいしいもの食べた？俺、うまい店を見つけると誰かに教えたくなるんだよね。",
+
+    other:
+      "そういえば、もう少し君のこと知りたいんだけど、休みの日って何してることが多い？"
+  };
+
+  return messages[topic];
+}
 function getProfileLinkedOpeningMessage(name){
   const profile = state.playerProfile || {};
   const text = [
