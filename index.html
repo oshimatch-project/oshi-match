@@ -2443,6 +2443,7 @@ function replyDM(name, index){
   state.dmReplyPending[name] = true;
 
   var delayedMessages = [];
+  var delayedFinalMessage = null;
   var originalPush = chat.push;
   var originalSave = save;
 
@@ -2465,24 +2466,22 @@ function replyDM(name, index){
     save = originalSave;
   }
 
-  // 岡平健治：最初の返信後、1分で新着DMを予約
-  if(
-    name === "岡平健治" &&
-    chat.filter(function(m){
-      return m.from === "me" && !m.event;
-    }).length === 1 &&
-    delayedMessages.length > 0
-  ){
-    if(!state.scheduledDMs){
-      state.scheduledDMs = {};
+  // 岡平健治：既存の締めメッセージだけ取り分ける
+  if(name === "岡平健治"){
+    for(var i = delayedMessages.length - 1; i >= 0; i--){
+      if(delayedMessages[i].event === "okahira_done"){
+        delayedFinalMessage = delayedMessages.splice(i, 1)[0];
+        break;
+      }
     }
 
-    if(!state.scheduledDMs[name]){
-      state.scheduledDMs[name] = {
-        at: Date.now() + 60000,
-        event: "okahira_time_followup_1",
-        text: "そういえば、さっき話してた曲を久しぶりに聴き返してみたよ。やっぱり音楽って、そのときのことまで思い出すね。君は昔よく聴いていた曲ってある？"
-      };
+    // 以前のテスト用予約が残っていたら取り消す
+    if(
+      state.scheduledDMs &&
+      state.scheduledDMs[name] &&
+      state.scheduledDMs[name].event === "okahira_time_followup_1"
+    ){
+      delete state.scheduledDMs[name];
     }
   }
 
@@ -2501,34 +2500,47 @@ function replyDM(name, index){
   if(replyPanel) replyPanel.style.display = "none";
   if(composer) composer.style.display = "none";
 
-  // 約0.9秒後に相手の返答を表示
+  // 約0.9秒後に通常の返答を表示
   setTimeout(function(){
-    
-delayedMessages.forEach(function(message){
-  originalPush.call(chat, message);
-});
 
-delete state.dmReplyPending[name];
+    delayedMessages.forEach(function(message){
+      originalPush.call(chat, message);
+    });
 
-var title = document.getElementById("dmTitle");
-var dmScreen = document.getElementById("dmScreen");
+    // 岡平健治：通常の返答が届いてから1分後に締めの言葉を予約
+    if(delayedFinalMessage){
+      if(!state.scheduledDMs){
+        state.scheduledDMs = {};
+      }
 
-var isViewingThisDM =
-  dmScreen &&
-  !dmScreen.classList.contains("hidden") &&
-  title &&
-  title.textContent === name + "とのメッセージ";
+      state.scheduledDMs[name] = {
+        at: Date.now() + 60000,
+        event: delayedFinalMessage.event,
+        text: delayedFinalMessage.text
+      };
+    }
 
-// DM画面を離れていたら未読として記録
-if(!isViewingThisDM){
-  markDMUnread(name, delayedMessages.length);
-}
+    delete state.dmReplyPending[name];
 
-save();
+    var title = document.getElementById("dmTitle");
+    var dmScreen = document.getElementById("dmScreen");
 
-if(isViewingThisDM){
-  renderChat(name);
-}
+    var isViewingThisDM =
+      dmScreen &&
+      !dmScreen.classList.contains("hidden") &&
+      title &&
+      title.textContent === name + "とのメッセージ";
+
+    // DM画面を離れていたら未読として記録
+    if(!isViewingThisDM){
+      markDMUnread(name, delayedMessages.length);
+    }
+
+    save();
+
+    if(isViewingThisDM){
+      renderChat(name);
+    }
 
   }, 900);
 }
