@@ -2465,6 +2465,27 @@ function replyDM(name, index){
     save = originalSave;
   }
 
+  // 岡平健治：最初の返信後、1分で新着DMを予約
+  if(
+    name === "岡平健治" &&
+    chat.filter(function(m){
+      return m.from === "me" && !m.event;
+    }).length === 1 &&
+    delayedMessages.length > 0
+  ){
+    if(!state.scheduledDMs){
+      state.scheduledDMs = {};
+    }
+
+    if(!state.scheduledDMs[name]){
+      state.scheduledDMs[name] = {
+        at: Date.now() + 60000,
+        event: "okahira_time_followup_1",
+        text: "そういえば、さっき話してた曲を久しぶりに聴き返してみたよ。やっぱり音楽って、そのときのことまで思い出すね。君は昔よく聴いていた曲ってある？"
+      };
+    }
+  }
+
   // 相手の返答がない特殊イベントはそのまま処理
   if(delayedMessages.length === 0){
     delete state.dmReplyPending[name];
