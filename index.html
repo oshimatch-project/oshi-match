@@ -1040,6 +1040,10 @@ function receiveKuyaFollowupDM(name){
 }
 
 function renderChat(name){
+    var replyHeading = document.getElementById("replyHeading");
+  if(replyHeading){
+    replyHeading.textContent = "返信を選んでね。";
+  }
   var chat = state.chats[name] || [];
   var chatHtml = "";
   var replyPanel = document.getElementById("replyPanel");
