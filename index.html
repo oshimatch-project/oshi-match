@@ -115,8 +115,8 @@ nav button{flex:1;font-size:12px;padding:12px 4px}
     <p class="sub">ここから始まる、20人との恋の予感。</p>
    <button class="primary" data-screen="discover">はじめる♡</button>
    <button class="secondary" onclick="openPlayerProfile()">プロフィールを登録♡</button>
-    <button class="secondary" onclick="showLikes()">LIKEを見る♡</button>
-    <button class="secondary" onclick="showMatches()">マッチ・DMを見る♡</button>
+    <button class="secondary" onclick="showLikes()">LIKEを見る♡ <span id="homeLikeBadge" class="dm-badge"></span></button>
+<button class="secondary" onclick="showMatches()">マッチ・DMを見る♡ <span id="homeDmBadge" class="dm-badge"></span></button>
   </div>
   <p class="small" style="text-align:center">あなたの恋の進行状況は、この端末に保存されます。</p>
 </section>
@@ -198,7 +198,7 @@ nav button{flex:1;font-size:12px;padding:12px 4px}
   <button class="secondary" onclick="show('home')">HOME</button>
   <button class="secondary" onclick="show('discover')">探す</button>
   <button class="secondary" onclick="showLikes()">
-    LIKE <span id="likeBadge"></span>
+    LIKE <span id="likeBadge" class="dm-badge"></span>
   </button>
  <button class="secondary" onclick="showMatches()">DM <span id="dmBadge" class="dm-badge"></span></button>
 </nav>
