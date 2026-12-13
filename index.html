@@ -399,18 +399,29 @@ function updateMatches(){
  save();
 }
 
+function setNoticeBadge(id, count){
+  var badge = document.getElementById(id);
+  if(!badge) return;
+
+  badge.textContent = count > 0 ? count : "";
+  badge.style.display = count > 0 ? "inline-block" : "none";
+}
+
 function renderLikeBadge(){
   var count = Number(state.unreadLikes) || 0;
 
-  document.querySelectorAll('button[onclick="showLikes()"]').forEach(function(button){
-    var badge = button.querySelector("#likeBadge");
+  setNoticeBadge("homeLikeBadge", count);
+  setNoticeBadge("likeBadge", count);
+}
 
-    if(badge){
-      badge.textContent = count > 0 ? count : "";
-    }else{
-      button.textContent = "LIKEを見る♡" + (count > 0 ? " (" + count + ")" : "");
-    }
-  });
+function renderDMBadge(){
+  var unread = state.unreadDMs || {};
+  var count = Object.keys(unread).reduce(function(total, name){
+    return total + (Number(unread[name]) || 0);
+  }, 0);
+
+  setNoticeBadge("homeDmBadge", count);
+  setNoticeBadge("dmBadge", count);
 }
 
 function showLikeNotice(count){
