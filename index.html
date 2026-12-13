@@ -450,6 +450,80 @@ function markDMRead(name){
   renderDMBadge();
 }
 
+function processScheduledDMs(){
+  var scheduled = state.scheduledDMs || {};
+  var now = Date.now();
+  var changed = false;
+  var openedName = "";
+
+  Object.keys(scheduled).forEach(function(name){
+    var item = scheduled[name];
+
+    if(!item || item.at > now) return;
+
+    if(!has(state.matches, name)){
+      delete scheduled[name];
+      changed = true;
+      return;
+    }
+
+    if(state.retired && state.retired.includes(name)){
+      delete scheduled[name];
+      changed = true;
+      return;
+    }
+
+    var chat = state.chats[name] || [];
+    var alreadyReceived = chat.some(function(message){
+      return message.event === item.event;
+    });
+
+    if(!alreadyReceived){
+      chat.push({
+        from:"them",
+        text:item.text,
+        event:item.event
+      });
+
+      state.chats[name] = chat;
+
+      state.unreadDMs[name] =
+        (Number(state.unreadDMs[name]) || 0) + 1;
+
+      openedName = name;
+    }
+
+    delete scheduled[name];
+    changed = true;
+  });
+
+  if(changed){
+    save();
+    renderDMBadge();
+
+    var title = document.getElementById("dmTitle");
+    var dmScreen = document.getElementById("dmScreen");
+
+    if(
+      openedName &&
+      dmScreen &&
+      !dmScreen.classList.contains("hidden") &&
+      title &&
+      title.textContent === openedName + "とのメッセージ"
+    ){
+      markDMRead(openedName);
+      renderChat(openedName);
+    }
+  }
+}
+
+setInterval(processScheduledDMs, 5000);
+document.addEventListener("visibilitychange", function(){
+  if(!document.hidden){
+    processScheduledDMs();
+  }
+});
+
 function showLikeNotice(count){
   var notice = document.getElementById("likeNotice");
   if(!notice) return;
