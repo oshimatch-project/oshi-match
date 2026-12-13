@@ -1419,7 +1419,6 @@ if(name === "高杉晋助"){
       ];
     }
   }
-
   if(name === "五月雨空也"){
     var normalReplyCount = chat.filter(function(m){
       return m.from === "me" && !m.event;
@@ -1451,12 +1450,48 @@ if(name === "高杉晋助"){
       if(replyPanel) replyPanel.style.display = "none";
       return;
     }else if(!inviteExists){
+
       if(normalReplyCount === 0){
-        choices = [
-          "こちらこそ！マッチングできて嬉しい♡",
-          "プロフィールを見て気になってたんだ。",
-          "空也くんとお話ししてみたかったの！"
-        ];
+        var topic = getSamidareTopic();
+
+        if(topic === "work"){
+          choices = [
+            "ちょっと忙しいけど、まあ何とかね！",
+            "疲れたときは甘いもの食べてる。笑",
+            "空也くんも忙しいんだ？"
+          ];
+        }else if(topic === "cafe"){
+          choices = [
+            "カフェは好きだけど、詳しいわけじゃないよ。",
+            "家でのんびりしてることも多いかな。",
+            "おすすめあるなら教えてよ！"
+          ];
+        }else if(topic === "game"){
+          choices = [
+            "RPGとかストーリー重視のゲームが好き！",
+            "対戦ゲームも結構好きだよ。",
+            "最近はあんまりできてないんだよね。"
+          ];
+        }else if(topic === "music"){
+          choices = [
+            "好きなアーティストをよく聴いてるよ！",
+            "そのときの気分でいろいろ聴くかな。",
+            "空也くんは何を聴くの？"
+          ];
+        }else if(topic === "food"){
+          choices = [
+            "甘いものが好き！ケーキとか。",
+            "ラーメンとか、がっつりしたものも好き！",
+            "おいしいものなら何でも好きかな。"
+          ];
+        }else{
+          choices = [
+            "私も空也くんと話してみたかった！",
+            "こういうの慣れてるんだ？笑",
+            "ちょっと緊張してる？笑"
+          ];
+        }
+
       }else if(normalReplyCount === 1){
         choices = [
           "趣味の時間を楽しんでるよ！",
@@ -1478,7 +1513,6 @@ if(name === "高杉晋助"){
       }
     }
   }
-
   if(name === "風真玲太"){
     var reitaReplyCount = chat.filter(function(m){
       return m.from === "me" && !m.event;
