@@ -2289,6 +2289,74 @@ function openDMReplyChoices(){
 function replyDM(name, index){
   var chat = state.chats[name] || [];
   state.chats[name] = chat;
+
+  if(!state.dmReplyPending){
+    state.dmReplyPending = {};
+  }
+
+  if(state.dmReplyPending[name]) return;
+
+  state.dmReplyPending[name] = true;
+
+  var delayedMessages = [];
+  var originalPush = chat.push;
+  var originalSave = save;
+
+  // 相手からの返答だけ一時的に預かる
+  chat.push = function(message){
+    if(message && message.from === "them"){
+      delayedMessages.push(message);
+      return chat.length + delayedMessages.length;
+    }
+    return originalPush.call(chat, message);
+  };
+
+  // 返答が届くまでは保存を待つ
+  save = function(){};
+
+  try{
+    replyDMImmediate(name, index);
+  }finally{
+    chat.push = originalPush;
+    save = originalSave;
+  }
+
+  // 相手の返答がない特殊イベントはそのまま処理
+  if(delayedMessages.length === 0){
+    delete state.dmReplyPending[name];
+    save();
+    renderChat(name);
+    return;
+  }
+
+  // 返信待ちの間は入力欄と選択肢を隠す
+  var replyPanel = document.getElementById("replyPanel");
+  var composer = document.getElementById("dmComposer");
+
+  if(replyPanel) replyPanel.style.display = "none";
+  if(composer) composer.style.display = "none";
+
+  // 約0.9秒後に相手の返答を表示
+  setTimeout(function(){
+    delayedMessages.forEach(function(message){
+      originalPush.call(chat, message);
+    });
+
+    delete state.dmReplyPending[name];
+
+    save();
+
+    var title = document.getElementById("dmTitle");
+
+    if(title && title.textContent === name + "とのメッセージ"){
+      renderChat(name);
+    }
+  }, 900);
+}
+
+function replyDMImmediate(name, index){
+  var chat = state.chats[name] || [];
+  state.chats[name] = chat;
     var choices = [
     "家でのんびり過ごすことが多いよ",
     "友達と出かけたりするかな",
