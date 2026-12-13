@@ -637,6 +637,74 @@ function getSamidareOpeningMessage(){
     topic + "\n\nこれからよろしくね。";
 }
 
+function getProfileLinkedOpeningMessage(name){
+  const profile = state.playerProfile || {};
+  const text = [
+    profile.intro || "",
+    profile.likes || ""
+  ].join(" ");
+
+  let message = "";
+
+  if(name === "榊ネス"){
+    if(/仕事|残業|忙し|疲れ/.test(text)){
+      message = "お仕事で忙しいこともあるんですね。普段はちゃんと休めていますか？";
+    }else if(/音楽|歌|ライブ|曲/.test(text)){
+      message = "音楽がお好きなんですね。普段はどんな曲を聴くんですか？";
+    }else if(/ゲーム|アニメ|漫画|映画/.test(text)){
+      message = "好きなものがいろいろあるんですね。最近は何にハマっているんですか？";
+    }else{
+      message = "プロフィールを見て、普段どんなふうに過ごしているのか気になりました。休日は何をすることが多いですか？";
+    }
+
+    return "マッチングありがとうございます。榊ネスです。\n\nこうしてお話しできるの、嬉しいですね。\n\n" +
+      message + "\n\n改めてよろしくお願いします！";
+  }
+
+  if(name === "岡平健治"){
+    if(/音楽|歌|ライブ|バンド|作曲|楽器/.test(text)){
+      message = "音楽が好きなんだね。普段はどんな曲を聴くの？最近よく聴いている曲があったら教えてほしいな。";
+    }else if(/休日|カフェ|旅行|お出かけ|散歩/.test(text)){
+      message = "休日の過ごし方、いいね。そういう何気ない時間も大切だよね。お気に入りの場所とかある？";
+    }else{
+      message = "普段はどんな音楽を聴くことが多い？音楽の話って、いくらでもできそうだよね。";
+    }
+
+    return "マッチングありがとう！岡平健治です。\n\nこうして話せるのも何かの縁だね。\n\n" +
+      message;
+  }
+
+  if(name === "N"){
+    if(/大切|価値観|考え|幸せ|自分らし|人間関係|友達|家族/.test(text)){
+      message = "キミが大切にしていることについて、もっと聞いてみたいな。そう思うようになったきっかけはある？";
+    }else if(/ゲーム|ポケモン|アニメ|漫画|本|読書/.test(text)){
+      message = "好きなものがあるというのは素敵なことだね。どうしてそれが好きなのか、キミの話を聞いてみたいな。";
+    }else{
+      message = "キミは、日々の中でどんなときに幸せを感じる？ボクはそういう話を聞くのが好きなんだ。";
+    }
+
+    return "こうしてキミと話せることを、不思議に思うんだ。\n\nボクはN。\n\n" +
+      message;
+  }
+
+  if(name === "ななもり。"){
+    if(/ゲーム|アニメ|漫画|映画|作品|配信/.test(text)){
+      message = "好きな作品があるんだね！最近ハマってるものとかある？おすすめも聞いてみたいな！";
+    }else if(/音楽|歌|ライブ/.test(text)){
+      message = "音楽が好きなんだね！普段はどんな曲を聴くの？好きなものの話って、つい盛り上がっちゃうよね笑";
+    }else if(/仕事|残業|忙し|疲れ/.test(text)){
+      message = "毎日忙しそうだね。ちゃんと息抜きできてる？無理せず、自分の時間も大切にしてね！";
+    }else{
+      message = "普段はどんなことをして過ごしてるの？最近ハマってることとかあったら聞きたいな！";
+    }
+
+    return "マッチありがとう！ななもり。です！\n\nこうして話せるの嬉しいな！\n\n" +
+      message;
+  }
+
+  return "";
+}
+
   function getPlayerName(){
   const profile = state.playerProfile || {};
   const name = String(profile.name || "").trim();
