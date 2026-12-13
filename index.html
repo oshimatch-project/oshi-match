@@ -427,6 +427,29 @@ function renderDMBadge(){
   setNoticeBadge("dmBadge", count);
 }
 
+function markDMUnread(name, amount){
+  if(!state.unreadDMs || typeof state.unreadDMs !== "object"){
+    state.unreadDMs = {};
+  }
+
+  var add = Number(amount) || 1;
+
+  state.unreadDMs[name] =
+    (Number(state.unreadDMs[name]) || 0) + add;
+
+  save();
+  renderDMBadge();
+}
+
+function markDMRead(name){
+  if(!state.unreadDMs || !state.unreadDMs[name]) return;
+
+  delete state.unreadDMs[name];
+
+  save();
+  renderDMBadge();
+}
+
 function showLikeNotice(count){
   var notice = document.getElementById("likeNotice");
   if(!notice) return;
