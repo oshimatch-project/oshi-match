@@ -2140,7 +2140,67 @@ if(name === "ペパー"){
   });
   document.getElementById("replyChoices").innerHTML = buttonsHtml;
 }
+function renderChat(name){
+  renderChatContent(name);
 
+  var chat = state.chats[name] || [];
+  var replyPanel = document.getElementById("replyPanel");
+  var replyChoices = document.getElementById("replyChoices");
+
+  if(!replyPanel || !replyChoices) return;
+
+  if(replyPanel.style.display === "none") return;
+
+  if(!replyChoices.innerHTML.trim()){
+    replyPanel.style.display = "none";
+    return;
+  }
+
+  // 五月雨の新着DM受信ボタンはそのまま表示する
+  if(replyChoices.innerHTML.indexOf("新しいDMを受け取る") !== -1){
+    return;
+  }
+
+  var latestIndex = -1;
+
+  for(var i = chat.length - 1; i >= 0; i--){
+    if(chat[i].from === "them"){
+      latestIndex = i;
+      break;
+    }
+  }
+
+  if(latestIndex < 0) return;
+
+  var revealKey = latestIndex + "|" + chat[latestIndex].text;
+
+  if(!state.dmRevealState){
+    state.dmRevealState = {};
+  }
+
+  if(state.dmRevealState[name] === revealKey){
+    replyPanel.style.display = "block";
+    return;
+  }
+
+  replyPanel.style.display = "none";
+
+  var bubbles = document.querySelectorAll("#chatLog .chat.theirs");
+  var target = bubbles.length
+    ? bubbles[bubbles.length - 1]
+    : document.getElementById("chatLog").lastElementChild;
+
+  if(!target) return;
+
+  target.style.cursor = "pointer";
+  target.title = "タップして返信を選ぶ";
+
+  target.onclick = function(){
+    state.dmRevealState[name] = revealKey;
+    save();
+    renderChat(name);
+  };
+}
 function replyDM(name, index){
   var chat = state.chats[name] || [];
   state.chats[name] = chat;
