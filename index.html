@@ -26,9 +26,38 @@ nav button{flex:1;font-size:12px;padding:12px 4px}
 .hidden{display:none!important}
 .item{border-bottom:1px solid #f4e5eb;padding:13px 3px}
 .item:last-child{border:0}
-.chat{background:#fff;border-radius:16px;padding:12px;margin:10px 0;line-height:1.6}
-.mine{background:#ffe5ee;margin-left:35px}
-.theirs{margin-right:35px}
+.chat{
+  max-width:82%;
+  padding:12px 15px;
+  margin:10px 0;
+  border-radius:18px;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+.mine{
+  background:#ffe5ee;
+  margin-left:auto;
+  border-bottom-right-radius:5px;
+}
+.theirs{
+  background:#fff;
+  margin-right:auto;
+  border-bottom-left-radius:5px;
+  box-shadow:0 2px 6px #e9cbd533;
+}
+.dm-composer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#fff;
+  border:1px solid #edcbd8;
+  border-radius:28px;
+  padding:13px 18px;
+  margin:14px 0;
+  color:#987d89;
+  cursor:pointer;
+  box-shadow:0 2px 8px #e9cbd533;
+}
 input{width:100%;padding:13px;border:1px solid #e9ccd7;border-radius:14px;font-size:15px}
 .actions{display:flex;justify-content:center;gap:12px;margin:20px 0}
 .small{font-size:12px;color:#9c8490}
