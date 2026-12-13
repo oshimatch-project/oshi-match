@@ -1534,11 +1534,21 @@ if(name === "高杉晋助"){
           ];
         }
 
-      }else if(normalReplyCount === 1){
+            }else if(normalReplyCount === 1){
+        var followupReceived = chat.some(function(m){
+          return m.event === "kuya_followup_received";
+        });
+
+        if(!followupReceived){
+          document.getElementById("replyChoices").innerHTML =
+            '<button class="primary" onclick="receiveKuyaFollowupDM(\'' + name + '\')">新しいDMを受け取る♡</button>';
+          return;
+        }
+
         choices = [
-          "趣味の時間を楽しんでるよ！",
-          "空也くんのことも知りたいな。",
-          "最近はちょっと忙しいかな。"
+          "休みの日はのんびりしてるよ。",
+          "好きなことをして気分転換してる！",
+          "空也くんはちゃんと休めてる？"
         ];
       }else if(normalReplyCount === 2){
         choices = [
