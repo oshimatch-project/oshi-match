@@ -1084,7 +1084,7 @@ function receiveKuyaFollowupDM(name){
     return;
   }
   if(!has(state.matches, name))return;
-
+markDMRead(name);
   if(!state.chats[name]){
     var firstMessage = name === "五月雨空也"
   ? getSamidareOpeningMessage()
