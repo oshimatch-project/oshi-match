@@ -3912,14 +3912,11 @@ function replyDMImmediate(name, index){
         from:"them",
         text:koyamaReplies[koyamaCount][index]
       });
-
-      if(koyamaCount === 1){
-        if(index !== 0){
-          chat.push({
-            from:"them",
-            text:"ところで、疲れたときって誰かに話を聞いてほしいタイプ？ それとも一人でゆっくりしたい？"
-          });
-        }
+ if(koyamaCount === 1){
+        chat.push({
+          from:"them",
+          text:"ところで、疲れたときって誰かに話を聞いてほしいタイプ？ それとも一人でゆっくりしたい？"
+        });
       }else if(koyamaCount === 2){
         chat.push({
           from:"them",
