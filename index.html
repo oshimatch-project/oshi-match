@@ -4879,21 +4879,98 @@ function startTegoshiCall(name){
 　 save();
   renderChat(name);
 }
+
 function startKuyaDate(name){
   if(name !== "五月雨空也") return;
 
   var chat = state.chats[name] || [];
-  var accepted = chat.some(function(m){ return m.event === "kuya_invite_answer"; });
-  var alreadyStarted = chat.some(function(m){ return m.event === "kuya_date_started"; });
+  var accepted = chat.some(function(m){
+    return m.event === "kuya_invite_answer";
+  });
+  var alreadyStarted = chat.some(function(m){
+    return m.event === "kuya_date_started";
+  });
+
   if(!accepted || alreadyStarted) return;
 
-  chat.push({from:"them", text:"待った？ ……いや、俺も今来たところ。", event:"kuya_date_started"});
-  chat.push({from:"them", text:"サイゼリヤって落ち着くよね。こういうところで、ゆっくり話すのもいいと思って。"});
-  chat.push({from:"them", text:"……別に緊張してるわけじゃないけど。"});
+  if(!state.dmReplyPending){
+    state.dmReplyPending = {};
+  }
+  if(state.dmReplyPending[name]) return;
 
-  state.chats[name] = chat;
-  save();
-  renderChat(name);
+  state.dmReplyPending[name] = true;
+
+  var messages = [
+    {
+      from:"them",
+      text:"待った？ ……いや、俺も今来たところ。",
+      event:"kuya_date_started"
+    },
+    {
+      from:"them",
+      text:"サイゼリヤって落ち着くよね。こういうところで、ゆっくり話すのもいいと思って。"
+    },
+    {
+      from:"them",
+      text:"……別に緊張してるわけじゃないけど。"
+    }
+  ];
+
+  var messageIndex = 0;
+  var replyPanel = document.getElementById("replyPanel");
+  var composer = document.getElementById("dmComposer");
+
+  if(replyPanel) replyPanel.style.display = "none";
+  if(composer) composer.style.display = "none";
+
+  function deliverNextDateMessage(){
+    if(messageIndex >= messages.length){
+      delete state.dmReplyPending[name];
+      save();
+
+      var title = document.getElementById("dmTitle");
+      var dmScreen = document.getElementById("dmScreen");
+      var isViewingThisDM =
+        dmScreen &&
+        !dmScreen.classList.contains("hidden") &&
+        title &&
+        title.textContent === name + "とのメッセージ";
+
+      if(isViewingThisDM){
+        renderChat(name);
+      }
+      return;
+    }
+
+    chat.push(messages[messageIndex]);
+    messageIndex++;
+
+    var title = document.getElementById("dmTitle");
+    var dmScreen = document.getElementById("dmScreen");
+    var isViewingThisDM =
+      dmScreen &&
+      !dmScreen.classList.contains("hidden") &&
+      title &&
+      title.textContent === name + "とのメッセージ";
+
+    if(!isViewingThisDM){
+      markDMUnread(name, 1);
+    }
+
+    save();
+
+    if(isViewingThisDM){
+      renderChat(name);
+    }
+
+    if(messageIndex < messages.length){
+      setTimeout(deliverNextDateMessage, 1000);
+    }else{
+      deliverNextDateMessage();
+    }
+  }
+
+  setTimeout(deliverNextDateMessage, 900);
 }
 
 function startReitaDate(name){
