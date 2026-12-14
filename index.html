@@ -1981,13 +1981,16 @@ choices = followupChoices[topic] || followupChoices.other;
     var koyamaDone = chat.some(function(m){
       return m.event === "koyama_date_epilogue";
     });
+    var koyamaClosingPending =
+      state.scheduledDMs &&
+      state.scheduledDMs[name] &&
+      state.scheduledDMs[name].event === "koyama_date_epilogue";
 
-    if(koyamaDone){
+    if(koyamaDone || koyamaClosingPending){
       document.getElementById("replyChoices").innerHTML = "";
       if(replyPanel) replyPanel.style.display = "none";
       return;
     }
-
     var koyamaReplyCount = chat.filter(function(m){
       return m.from === "me" && !m.event;
     }).length;
