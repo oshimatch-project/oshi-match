@@ -2370,7 +2370,11 @@ function renderChat(name){
   var composer = document.getElementById("dmComposer");
 
   if(!replyPanel || !replyChoices || !composer) return;
-
+  if(state.dmReplyPending && state.dmReplyPending[name]){
+    replyPanel.style.display = "none";
+    composer.style.display = "none";
+    return;
+  }
   if(replyPanel.style.display === "none"){
     composer.style.display = "none";
     return;
