@@ -2539,41 +2539,57 @@ function replyDM(name, index){
 
   if(replyPanel) replyPanel.style.display = "none";
   if(composer) composer.style.display = "none";
+  // 相手の返答を1通ずつ約1秒間隔で表示
+  var messageIndex = 0;
 
-  // 約0.9秒後に通常の返答を表示
-  setTimeout(function(){
+  function deliverNextMessage(){
+    if(messageIndex >= delayedMessages.length){
+      // 最後の通常メッセージから1分後のエピローグを予約
+      if(delayedFinalMessage){
+        if(!state.scheduledDMs){
+          state.scheduledDMs = {};
+        }
 
-    delayedMessages.forEach(function(message){
-      originalPush.call(chat, message);
-    });
-
-    // 岡平健治：通常の返答が届いてから1分後に締めの言葉を予約
-    if(delayedFinalMessage){
-      if(!state.scheduledDMs){
-        state.scheduledDMs = {};
+        state.scheduledDMs[name] = {
+          at: Date.now() + 60000,
+          event: delayedFinalMessage.event,
+          text: delayedFinalMessage.text
+        };
       }
 
-      state.scheduledDMs[name] = {
-        at: Date.now() + 60000,
-        event: delayedFinalMessage.event,
-        text: delayedFinalMessage.text
-      };
+      delete state.dmReplyPending[name];
+
+      save();
+
+      var title = document.getElementById("dmTitle");
+      var dmScreen = document.getElementById("dmScreen");
+      var isViewingThisDM =
+        dmScreen &&
+        !dmScreen.classList.contains("hidden") &&
+        title &&
+        title.textContent === name + "とのメッセージ";
+
+      if(isViewingThisDM){
+        renderChat(name);
+      }
+
+      return;
     }
 
-    delete state.dmReplyPending[name];
+    var message = delayedMessages[messageIndex];
+    originalPush.call(chat, message);
+    messageIndex++;
 
     var title = document.getElementById("dmTitle");
     var dmScreen = document.getElementById("dmScreen");
-
     var isViewingThisDM =
       dmScreen &&
       !dmScreen.classList.contains("hidden") &&
       title &&
       title.textContent === name + "とのメッセージ";
 
-    // DM画面を離れていたら未読として記録
     if(!isViewingThisDM){
-      markDMUnread(name, delayedMessages.length);
+      markDMUnread(name, 1);
     }
 
     save();
@@ -2582,7 +2598,14 @@ function replyDM(name, index){
       renderChat(name);
     }
 
-  }, 900);
+    if(messageIndex < delayedMessages.length){
+      setTimeout(deliverNextMessage, 1000);
+    }else{
+      deliverNextMessage();
+    }
+  }
+
+  setTimeout(deliverNextMessage, 900);
 }
 
 function replyDMImmediate(name, index){
