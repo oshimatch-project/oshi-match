@@ -1639,7 +1639,12 @@ if(name === "高杉晋助"){
       return m.event === "okahira_done";
     });
 
-    if(okahiraDone){
+    var okahiraClosingPending =
+      state.scheduledDMs &&
+      state.scheduledDMs[name] &&
+      state.scheduledDMs[name].event === "okahira_done";
+
+    if(okahiraDone || okahiraClosingPending){
       document.getElementById("replyChoices").innerHTML = "";
       if(replyPanel) replyPanel.style.display = "none";
       return;
