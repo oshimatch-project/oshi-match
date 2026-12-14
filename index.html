@@ -2508,6 +2508,16 @@ function replyDM(name, index){
     }
   }
 
+  // 小山慶一郎：既存のエピローグだけ時間差で届ける
+  if(name === "小山慶一郎"){
+    for(var i = delayedMessages.length - 1; i >= 0; i--){
+      if(delayedMessages[i].event === "koyama_date_epilogue"){
+        delayedFinalMessage = delayedMessages.splice(i, 1)[0];
+        break;
+      }
+    }
+  }
+
   // 相手の返答がない特殊イベントはそのまま処理
   if(delayedMessages.length === 0){
     delete state.dmReplyPending[name];
