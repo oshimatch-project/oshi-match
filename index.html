@@ -1930,10 +1930,18 @@ choices = followupChoices[topic] || followupChoices.other;
     }
   }
   if(name === "N"){
+    
     var nDone = chat.some(function(m){
-  return m.event === "n_date_epilogue";
-});
-    if(nDone){
+      return m.event === "n_date_epilogue";
+    });
+
+    var nClosingPending =
+      state.scheduledDMs &&
+      state.scheduledDMs[name] &&
+      state.scheduledDMs[name].event === "n_date_epilogue";
+
+    if(nDone || nClosingPending){
+
       document.getElementById("replyChoices").innerHTML = "";
       if(replyPanel) replyPanel.style.display = "none";
       return;
