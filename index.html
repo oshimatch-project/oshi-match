@@ -3576,6 +3576,8 @@ function replyDMImmediate(name, index){
           "……俺もそうしたい。君と直接話せたら、もっと楽しいだろうな。"
         ];
       }
+            chat.push({from:"me", text:stageChoices[index]});
+      chat.push({from:"them", text:stageReplies[index]});
       if(normalReplyCount === 0){
         chat.push({
           from:"them",
