@@ -377,22 +377,21 @@ function show(id){
 
   window.scrollTo(0, 0);
 }
-
 function bindScreenButtons(){
   document.querySelectorAll("[data-screen]").forEach(button => {
     button.addEventListener("click", () => {
-      show(button.dataset.screen);
+      if(
+        button.dataset.screen === "discover" &&
+        !String(state.playerProfile.name || "").trim()
+      ){
+        openPlayerProfile(true);
+      }else{
+        show(button.dataset.screen);
+      }
     });
   });
 }
-
-if(document.readyState === "loading"){
-  document.addEventListener("DOMContentLoaded", bindScreenButtons);
-}else{
-  bindScreenButtons();
-}
-
-function getProfile(name){return profiles.find(p=>p.name===name)}
+  function getProfile(name){return profiles.find(p=>p.name===name)}
 function has(list,name){return list.includes(name)}
 function addUnique(list,name){if(!has(list,name))list.push(name)}
 function updateMatches(){
