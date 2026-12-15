@@ -1175,6 +1175,35 @@ function receiveKuyaFollowupDM(name){
 
   return name || "あなた";
 }
+  function getPlayerCallName(character){
+  const playerName = getPlayerName();
+
+  const suffix = {
+    "榊ネス":"さん",
+    "岡平健治":"ちゃん",
+    "N":"",
+    "ななもり。":"ちゃん",
+    "ひよこあにき":"",
+    "フレッド・ウィーズリー":"",
+    "手越祐也":"ちゃん",
+    "木手永四郎":"さん",
+    "小山慶一郎":"ちゃん",
+    "高杉晋助":"",
+    "ジョージ・ウィーズリー":"",
+    "桐谷修二":"ちゃん",
+    "不破湊":"ちゃん",
+    "ペパー":"ちゃん",
+    "六道骸":"さん",
+    "佐藤成樹":"ちゃん",
+    "黒崎蘭丸":""
+  };
+
+  if(character === "黒崎蘭丸" || character === "トラファルガー・ロー"){
+    return "あんた";
+  }
+
+  return playerName + (suffix[character] !== undefined ? suffix[character] : "さん");
+}
   function openDM(name){
     if(state.retired && state.retired.includes(name)){
     alert(name + "さんは退会したため、メッセージを送信できません。");
