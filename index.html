@@ -1197,11 +1197,9 @@ function receiveKuyaFollowupDM(name){
     "佐藤成樹":"ちゃん",
     "黒崎蘭丸":""
   };
-
   if(character === "黒崎蘭丸" || character === "トラファルガー・ロー"){
-    return "あんた";
+    return "";
   }
-
   return playerName + (suffix[character] !== undefined ? suffix[character] : "さん");
 }
   function openDM(name){
