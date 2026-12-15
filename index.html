@@ -3066,7 +3066,7 @@ function replyDMImmediate(name, index){
         "いいね！そういう関係って素敵だよね。俺も、気を遣いすぎずに自然体でいられる相手がいいなって思うよ！",
         "いいね！そういう関係って素敵だよね。俺も、気を遣いすぎずに自然体でいられる相手がいいなって思うよ！"
       ];
-    }else if(nanaCount === 2){
+        }else if(nanaCount === 2){
       chat.push({
         from:"me",
         text:"ところで、既婚者なのは知ってるよ。"
@@ -3076,13 +3076,13 @@ function replyDMImmediate(name, index){
         text:"…………。えっ。あっ……。そっか、知ってたんだね。"
       });
       chat.push({
-        from:"them",
-        text:"うん……。それなら、ここでお話しするのはやめておくね。ごめんね。マッチングしてくれてありがとう！"
+        from:"me",
+        text:"うん。おつかれさま。",
+        event:"nanamori_final_reply"
       });
       chat.push({
-        from:"me",
-        text:"うん。お疲れさま。",
-        event:"nanamori_final_reply"
+        from:"them",
+        text:"うん……。それなら、ここでお話しするのはやめておくね。ごめんね。マッチングしてくれてありがとう！"
       });
       chat.push({
         from:"them",
@@ -3097,8 +3097,7 @@ function replyDMImmediate(name, index){
       save();
       renderChat(name);
       return;
-    }
-
+       }
     chat.push({
       from:"me",
       text:nanaChoices[index]
