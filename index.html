@@ -2474,16 +2474,28 @@ function replyDM(name, index){
   var delayedFinalMessage = null;
   var originalPush = chat.push;
   var originalSave = save;
-
   // 相手からの返答だけ一時的に預かる
+  // ななもり。の退会イベントでは自分の発言も順番に届ける
+  var nanaCountBeforeReply = chat.filter(function(m){
+    return m.from === "me" && !m.event;
+  }).length;
+
+  var captureAllNanaMessages =
+    name === "ななもり。" && nanaCountBeforeReply === 2;
+
   chat.push = function(message){
-    if(message && message.from === "them"){
+    if(
+      message &&
+      (
+        message.from === "them" ||
+        captureAllNanaMessages
+      )
+    ){
       delayedMessages.push(message);
       return chat.length + delayedMessages.length;
     }
     return originalPush.call(chat, message);
   };
-
   // 返答が届くまでは保存を待つ
   save = function(){};
 
