@@ -3054,6 +3054,7 @@ function replyDMImmediate(name, index){
     renderChat(name);
     return;
   }
+
   if(name === "ななもり。"){
     if(chat.some(function(m){
       return m.event === "nanamori_retired";
@@ -3084,7 +3085,7 @@ function replyDMImmediate(name, index){
         "いいね！そういう関係って素敵だよね。俺も、気を遣いすぎずに自然体でいられる相手がいいなって思うよ！",
         "いいね！そういう関係って素敵だよね。俺も、気を遣いすぎずに自然体でいられる相手がいいなって思うよ！"
       ];
-        }else if(nanaCount === 2){
+    }else if(nanaCount === 2){
       chat.push({
         from:"me",
         text:"ところで、既婚者なのは知ってるよ。"
@@ -3093,15 +3094,29 @@ function replyDMImmediate(name, index){
         from:"them",
         text:"…………。えっ。あっ……。そっか、知ってたんだね。"
       });
+
+      save();
+      renderChat(name);
+      return;
+
+    }else if(nanaCount === 3){
+      var nanaFinalChoices = [
+        "うん。おつかれさま。",
+        "大丈夫だよ。こちらこそありがとう。",
+        "事情は分かったよ。もう気にしないでね。"
+      ];
+
       chat.push({
         from:"me",
-        text:"うん。おつかれさま。",
+        text:nanaFinalChoices[index],
         event:"nanamori_final_reply"
       });
+
       chat.push({
         from:"them",
         text:"うん……。それなら、ここでお話しするのはやめておくね。ごめんね。マッチングしてくれてありがとう！"
       });
+
       chat.push({
         from:"them",
         text:"ななもり。さんが退会しました。\nこのユーザーは退会したため、メッセージを送信できません。\nこのマッチングは終了しました。",
@@ -3115,7 +3130,23 @@ function replyDMImmediate(name, index){
       save();
       renderChat(name);
       return;
-       }
+    }
+
+    chat.push({
+      from:"me",
+      text:nanaChoices[index]
+    });
+
+    chat.push({
+      from:"them",
+      text:nanaReplies[index]
+    });
+
+    save();
+    renderChat(name);
+    return;
+  }
+
     chat.push({
       from:"me",
       text:nanaChoices[index]
