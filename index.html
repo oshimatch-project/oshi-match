@@ -295,7 +295,8 @@ if(!state.unreadDMs || typeof state.unreadDMs !== "object"){
   function save(){
  localStorage.setItem("oshiMatchSave",JSON.stringify(state));
 }
-function openPlayerProfile(){
+function openPlayerProfile(startAfterSave){
+  window.startAfterProfileSave = startAfterSave === true;
   const profile = state.playerProfile || {
     name: "",
     intro: "",
