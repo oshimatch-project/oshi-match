@@ -2363,7 +2363,15 @@ if(name === "ペパー"){
 
 function renderChat(name){
   renderChatContent(name);
-
+  setTimeout(function(){
+    var dmScreen = document.getElementById("dmScreen");
+    if(dmScreen && !dmScreen.classList.contains("hidden")){
+      window.scrollTo({
+        top: document.documentElement.scrollHeight,
+        behavior: "smooth"
+      });
+    }
+  }, 100);
   var chat = state.chats[name] || [];
   var replyPanel = document.getElementById("replyPanel");
   var replyChoices = document.getElementById("replyChoices");
