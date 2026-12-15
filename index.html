@@ -3131,23 +3131,7 @@ function replyDMImmediate(name, index){
       renderChat(name);
       return;
     }
-
-    chat.push({
-      from:"me",
-      text:nanaChoices[index]
-    });
-
-    chat.push({
-      from:"them",
-      text:nanaReplies[index]
-    });
-
-    save();
-    renderChat(name);
-    return;
-  }
-
-    chat.push({
+ chat.push({
       from:"me",
       text:nanaChoices[index]
     });
