@@ -354,9 +354,15 @@ function savePlayerProfile(){
       : 0
   };
 
-  save();
+    save();
   alert("プロフィールを保存したよ♡");
-  show("home");
+
+  if(window.startAfterProfileSave){
+    window.startAfterProfileSave = false;
+    show("discover");
+  }else{
+    show("home");
+  }
 }
 function show(id){
   const target = document.getElementById(id);
