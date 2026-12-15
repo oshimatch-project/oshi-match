@@ -1253,10 +1253,15 @@ markDMRead(name);
        ? getProfileLinkedOpeningMessage(name)
       : "マッチングありがとう！ " + name +
         "です。こうしてお話しできて嬉しいです。";
-     if(name !== "五月雨空也"){
-       firstMessage =
-         getPlayerCallName(name) + "！\n\n" + firstMessage;
-     }
+        if(
+        name !== "五月雨空也" &&
+        name !== "N" &&
+        name !== "黒崎蘭丸" &&
+        name !== "トラファルガー・ロー"
+      ){
+        firstMessage =
+          getPlayerCallName(name) + "！\n\n" + firstMessage;
+      }
     state.chats[name] = [{
       from:"them",
       text:firstMessage
