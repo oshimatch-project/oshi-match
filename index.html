@@ -1990,11 +1990,24 @@ choices = followupChoices[topic] || followupChoices.other;
       return;
     }else if(!fuwaInviteExists){
       if(fuwaReplyCount === 0){
-        choices = [
-          "こちらこそ！よろしくね♡",
-          "湊くんとお話ししてみたかったの！",
-          "なんだか緊張しちゃうな。"
-        ];
+        var fuwaProfileText = [
+          state.playerProfile.intro || "",
+          state.playerProfile.likes || ""
+        ].join(" ");
+
+        if(/ゲーム|配信|アニメ|漫画|RPG/.test(fuwaProfileText)){
+          choices = [
+            "RPGが好き！ストーリーを楽しむのが好きなんだ。",
+            "対戦ゲームも好き！湊くんはどんなゲームするの？",
+            "最近は忙しくてあまりできてないけど、ゲームの話は好き！"
+          ];
+        }else{
+          choices = [
+            "こちらこそ！よろしくね♡",
+            "湊くんとお話ししてみたかったの！",
+            "なんだか緊張しちゃうな。"
+          ];
+        }
       }else if(fuwaReplyCount === 1){
         choices = [
           "ちょっと疲れちゃったかも。",
