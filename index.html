@@ -2392,12 +2392,58 @@ if(name === "ペパー"){
 
     var choices = [];
 
+
     if(count === 0){
-      choices = [
-        "ロックは好きだよ！蘭丸はどんな音楽を聴くの？",
-        "音楽をやってるんだね。どんな活動をしてるの？",
-        "得意じゃないのに、マッチしてくれてありがとう。笑"
-      ];
+      var ranmaruProfileText =
+        String((state.playerProfile && state.playerProfile.intro) || "") + " " +
+        String((state.playerProfile && state.playerProfile.likes) || "");
+
+      var ranmaruTopics = [];
+      if(/音楽|歌|ライブ|バンド|ベース/.test(ranmaruProfileText)) ranmaruTopics.push("music");
+      if(/昼寝|睡眠|寝る|休み|休日|のんびり/.test(ranmaruProfileText)) ranmaruTopics.push("rest");
+      if(/仕事|残業|忙し|疲れ|大変/.test(ranmaruProfileText)) ranmaruTopics.push("work");
+      if(/ゲーム|アニメ|漫画|映画|作品/.test(ranmaruProfileText)) ranmaruTopics.push("game");
+      if(/旅行|お出かけ|カフェ|散歩/.test(ranmaruProfileText)) ranmaruTopics.push("outing");
+
+      var ranmaruFirstReplyTopic =
+        ranmaruTopics.slice(0, 2).pop() || "other";
+
+      var ranmaruFirstChoices = {
+        music: [
+          "ロックは好きだよ！蘭丸はどんな音楽を聴くの？",
+          "音楽をやってるんだね。どんな活動をしてるの？",
+          "好きなことに本気で向き合ってるの、素敵だと思う。"
+        ],
+        rest: [
+          "私も昼寝好き！休みの日はつい寝ちゃう。",
+          "ちゃんと休むのって大事だよね。蘭丸は休日何してる？",
+          "蘭丸も休みの日はのんびり過ごすことが多い？"
+        ],
+        work: [
+          "最近ちょっと忙しくて。蘭丸はどうやって息抜きしてる？",
+          "心配してくれてありがとう。蘭丸も無理しないでね。",
+          "休めるときはちゃんと休むようにするね。"
+        ],
+        game: [
+          "最近はRPGにハマってるよ！蘭丸はゲームする？",
+          "好きな作品の話ならいくらでもできるよ。蘭丸のおすすめは？",
+          "音楽以外だと、どんなことに興味ある？"
+        ],
+        outing: [
+          "カフェに行くのが好き！蘭丸は出かけたりする？",
+          "自然の多い場所でのんびりするのも好きだよ。",
+          "最近行ってよかった場所ってある？"
+        ],
+        other: [
+          "蘭丸のことも、少しずつ知っていきたいな。",
+          "好きなものには本気ってところ、いいなと思ったよ。",
+          "まずは気軽に話してみたいな。"
+        ]
+      };
+
+      choices = ranmaruFirstChoices[ranmaruFirstReplyTopic];
+    }
+
     }else if(count === 1){
       choices = [
         "蘭丸にとって、音楽ってどんな存在？",
