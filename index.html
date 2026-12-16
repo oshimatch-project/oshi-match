@@ -1137,6 +1137,52 @@ function receiveKuyaFollowupDM(name){
     return "よっ！ペパーだぞ！\n\nマッチありがとな！\n\n" + message;
   }
 
+  if(name === "黒崎蘭丸"){
+    const ranmaruTopics = [];
+
+    if(/音楽|歌|ライブ|バンド|ベース/.test(text)){
+      ranmaruTopics.push("music");
+    }
+    if(/昼寝|睡眠|寝る|休み|休日|のんびり/.test(text)){
+      ranmaruTopics.push("rest");
+    }
+    if(/仕事|残業|忙し|疲れ|大変/.test(text)){
+      ranmaruTopics.push("work");
+    }
+    if(/ゲーム|アニメ|漫画|映画|作品/.test(text)){
+      ranmaruTopics.push("game");
+    }
+    if(/旅行|お出かけ|カフェ|散歩/.test(text)){
+      ranmaruTopics.push("outing");
+    }
+
+    const ranmaruMessages = {
+      music:
+        "ベースを弾くのが好きなのか。普段はどんな音楽を聴く？",
+      rest:
+        "昼寝が好きなのか。休めるときに休むのは大事だな。あんたは休みの日もよく寝る方か？",
+      work:
+        "仕事で忙しいのか。ちゃんと休めてるか？無理して体を壊すなよ。",
+      game:
+        "好きな作品があるんだな。最近ハマってるものはあるのか？",
+      outing:
+        "出かけるのが好きなのか。どんな場所に行くことが多い？",
+      other:
+        "あんたの好きなものや、普段のことを聞かせてくれ。"
+    };
+
+    if(ranmaruTopics.length === 0){
+      ranmaruTopics.push("other");
+    }
+
+    const ranmaruOpening = ranmaruTopics.slice(0, 2).map(function(topic){
+      return ranmaruMessages[topic];
+    }).join("\n\n");
+
+    return "黒崎蘭丸だ。\n\nマッチしたみたいだな。あんたのこと、少しずつ知っていけたらと思ってる。\n\n" +
+      ranmaruOpening;
+  }
+
   if(name === "六道骸"){
     if(/読書|本|映画|音楽|芸術|作品/.test(text)){
       message = "興味深いですね。特にお気に入りの作品はありますか？その理由も聞いてみたいものです。";
@@ -1161,19 +1207,6 @@ function receiveKuyaFollowupDM(name){
       message = "プロフィール見て、ちょっと話してみたいなと思ったんや。普段は何して過ごすことが多いん？";
     }
     return "佐藤成樹や。シゲって呼んでくれたらええよ。\n\nマッチありがとう！\n\n" + message;
-  }
-
-  if(name === "黒崎蘭丸"){
-    if(/音楽|歌|ライブ|バンド|ベース/.test(text)){
-      message = "音楽が好きなのか。どんな曲を聴く？好きなアーティストとかいるのか。";
-    }else if(/仕事|忙し|疲れ|大変/.test(text)){
-      message = "毎日忙しいみてぇだな。無理はするなよ。息抜きくらいはちゃんとしておけ。";
-    }else if(/ゲーム|アニメ|漫画|映画|作品/.test(text)){
-      message = "好きな作品があるんだな。そういう話なら聞いてみたい。何がお気に入りなんだ？";
-    }else{
-      message = "プロフィールを見て、少し気になった。あんたの好きなものや、普段のことを聞かせてくれ。";
-    }
-    return "黒崎蘭丸だ。\n\nマッチしたみたいだな。あんたのこと、少しずつ知っていけたらと思ってる。\n\n" + message;
   }
 
   if(name === "風真玲太"){
