@@ -1083,18 +1083,45 @@ function receiveKuyaFollowupDM(name){
   }
 
   if(name === "不破湊"){
-    if(/カフェ|喫茶店|コーヒー|休日|お出かけ|旅行/.test(text)){
-      message = "休日は出かけたりするんだね。いいね〜。お気に入りの場所とかある？";
-    }else if(/ゲーム|配信|アニメ|漫画/.test(text)){
-      message = "好きなものの話って楽しいよね。最近は何にハマってるん？";
-    }else if(/音楽|歌|ライブ/.test(text)){
-      message = "音楽好きなんだ！普段どんな曲聴くの？";
-    }else if(/仕事|残業|忙し|疲れ/.test(text)){
-      message = "毎日お疲れさま〜。ちゃんと息抜きできてる？";
-    }else{
-      message = "プロフィール見て気になったんよね。普段はどんな感じで過ごしてるん？";
+    const fuwaTopics = [];
+
+    if(/仕事|残業|忙し|疲れ|大変/.test(text)){
+      fuwaTopics.push("work");
     }
-    return "不破湊です〜。マッチありがとう！\n\nこういう出会いも面白いね。\n\n" + message;
+    if(/カフェ|喫茶店|コーヒー|休日|お出かけ|旅行/.test(text)){
+      fuwaTopics.push("cafe");
+    }
+    if(/ゲーム|配信|アニメ|漫画|RPG/.test(text)){
+      fuwaTopics.push("game");
+    }
+    if(/音楽|歌|ライブ|曲/.test(text)){
+      fuwaTopics.push("music");
+    }
+
+    if(fuwaTopics.length === 0){
+      fuwaTopics.push("other");
+    }
+
+    const fuwaMessages = {
+      work:
+        "毎日お疲れさま〜。ちゃんと息抜きできてる？無理せんといてな。",
+      cafe:
+        "休日は出かけたりするんやね。ええな〜。お気に入りの場所とかある？",
+      game:
+        "ゲーム好きなんやね。俺も好きやで〜。最近はどんなゲームしてるん？",
+      music:
+        "音楽好きなんや！普段どんな曲聴くの？俺も歌うの好きやから、気になるな〜。",
+      other:
+        "プロフィール見て気になったんよね。普段はどんな感じで過ごしてるん？"
+    };
+
+    message = fuwaTopics.slice(0, 2).map(function(topic){
+      return fuwaMessages[topic];
+    }).join("\n\n");
+
+    return "不破湊です〜。マッチありがとう！\n\n" +
+      "こういう出会いも面白いね。\n\n" +
+      message;
   }
 
   if(name === "ペパー"){
