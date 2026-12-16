@@ -804,35 +804,48 @@ function getMayamareOpeningMessage(){
   return "五月雨空也です。\n\nマッチありがとう。\nえっと、" +
     playerName + "さん、だよね。\n\n" + topic;
 }
-
-function getSamidareTopic(){
+function getSamidareTopics(){
   const profile = state.playerProfile || {};
   const text = [
     profile.intro || "",
     profile.likes || ""
   ].join(" ");
 
+  const topics = [];
+
   if(/仕事|残業|忙し|疲れ|大変|しんどい/.test(text)){
-    return "work";
+    topics.push("work");
   }
   if(/カフェ|喫茶店|コーヒー|休日|お出かけ|旅行/.test(text)){
-    return "cafe";
+    topics.push("cafe");
   }
   if(/ゲーム|RPG|配信|オンライン/.test(text)){
-    return "game";
+    topics.push("game");
   }
   if(/音楽|ライブ|歌|バンド/.test(text)){
-    return "music";
+    topics.push("music");
   }
   if(/料理|食べ物|食べ歩き|スイーツ|甘いもの/.test(text)){
-    return "food";
+    topics.push("food");
   }
-  return "other";
+
+  return topics.length ? topics : ["other"];
+}
+
+function getSamidareTopic(){
+  const topics = getSamidareTopics();
+  const chat = state.chats["五月雨空也"] || [];
+
+  const replyCount = chat.filter(function(m){
+    return m.from === "me" && !m.event;
+  }).length;
+
+  return topics[Math.min(replyCount, topics.length - 1)] || "other";
 }
 
 function getSamidareOpeningMessage(){
   const playerName = getPlayerName();
-  const topic = getSamidareTopic();
+  const topics = getSamidareTopics().slice(0, 2);
 
   const messages = {
     work:
@@ -849,34 +862,34 @@ function getSamidareOpeningMessage(){
       "プロフィール見たよ。\n\nなんか結構話合いそうだなって思って。俺、こういうの慣れてる方だし、気軽に話してよ。笑"
   };
 
+  const topicMessages = topics.map(function(topic){
+    return messages[topic];
+  }).join("\n\n");
+
   return "五月雨空也です。\n\nマッチありがとう。\nえっと、" +
     playerName + "さん、だよね。\n\n" +
-    messages[topic];
+    topicMessages;
 }
-function getSamidareFollowupMessage(){
-  var topic = getSamidareTopic();
 
-  var messages = {
+function getSamidareFollowupMessage(){
+  const topic = getSamidareTopic();
+
+  const messages = {
     work:
       "そういえば、仕事の話してたけど、休みの日はちゃんと息抜きできてる？俺は今日はちょっと一息ついてるとこ。",
-
     cafe:
       "そういえば、カフェの話もっと聞きたいな。休みの日って、よく出かけたりする？",
-
     game:
       "さっきのゲームの話、もうちょっと聞きたいんだけど。普段はどんなジャンルをやることが多い？",
-
     music:
       "そういえば、最近よく聴いてる曲とかある？俺も新しい曲を探してるんだよね。",
-
     food:
       "そういえば、最近おいしいもの食べた？俺、うまい店を見つけると誰かに教えたくなるんだよね。",
-
     other:
       "そういえば、もう少し君のこと知りたいんだけど、休みの日って何してることが多い？"
   };
 
-  return messages[topic];
+  return messages[topic] || messages.other;
 }
 function receiveKuyaFollowupDM(name){
   var chat = state.chats[name] || [];
