@@ -3274,104 +3274,51 @@ function replyDMImmediate(name, index){
   }
 
   if(name === "フレッド・ウィーズリー"){
-    if(chat.some(function(m){
+    var fredDone = chat.some(function(m){
       return m.event === "fred_done";
-    })) return;
+    });
+
+    if(fredDone){
+      document.getElementById("replyChoices").innerHTML = "";
+      if(replyPanel) replyPanel.style.display = "none";
+      return;
+    }
 
     var fredCount = chat.filter(function(m){
       return m.from === "me" && !m.event;
     }).length;
 
-    var fredChoices = [];
-    var fredReplies = [];
-
     if(fredCount === 0){
-      fredChoices = [
+      choices = [
         "仕掛ける方かな！成功すると楽しいよね",
         "見て笑う方が好き！",
         "いたずらの内容によるかな（笑）"
       ];
-      fredReplies = [
-        "おっ、いいね！成功したときの達成感は最高だよ。君もなかなか筋がいいね！",
-        "それもいいね！笑ってくれる人がいると、仕掛けた方も嬉しくなるんだ。",
-        "なるほど！じゃあ君が笑って楽しめるような作戦を考えないとね！"
-      ];
-
     }else if(fredCount === 1){
-      fredChoices = [
+      choices = [
         "フレッドくんはどんないたずらをするの？",
         "誰かを驚かせるのが好き？",
         "失敗したこともある？（笑）"
       ];
-      fredReplies = [
-        "例えば、相手が気づかないうちに仕掛けをして、最後にびっくりさせるようなものかな！ジョージと一緒に考えることも多いよ。",
-        "もちろん！予想外のことが起きて、最後にはみんなで笑える。そんな瞬間が大好きなんだ。",
-        "あるとも！ジョージと完璧な計画を立てたはずなのに、なぜか僕たちまで巻き込まれたこともあるよ。あれは傑作だったなあ！"
-      ];
-
     }else if(fredCount === 2){
-      fredChoices = [
+      choices = [
         "ジョージくんとはいつも一緒にいたずらするの？",
         "双子ならではの息の合った作戦がありそう！",
         "二人のいたずらって、どっちが考えることが多いの？"
       ];
-      fredReplies = [
-        "もちろん！ジョージは最高の相棒さ。長い付き合いだから、目を合わせるだけで考えていることが分かるんだ。",
-        "そうだろう？二人で組めば百人力さ！片方が仕掛けて、もう片方がさりげなく手伝う。なかなか見事な連携なんだよ。",
-        "どっちもかな！僕が思いついたことにジョージが工夫を加えたり、その逆だったり。二人で考えるから面白いんだ。"
-      ];
-
     }else if(fredCount === 3){
-      fredChoices = [
+      choices = [
         "その計画、私も参加したい！",
         "二人の作戦を間近で見てみたいな！",
         "私にも何か役割をくれる？"
       ];
-      fredReplies = [
-        "おや、それは嬉しい申し出だね！君が加われば、いつもとは違う面白い作戦になりそうだ。",
-        "それなら特等席を用意しよう！……いや、せっかくだから見ているだけじゃなく、一緒にやってみないかい？",
-        "もちろん！君には重要な役を任せたいな。ジョージにも紹介しないとね。きっと気に入ると思うよ！"
-      ];
-
     }else if(fredCount === 4){
-      fredChoices = [
+      choices = [
         "フレッドくんと一緒なら毎日楽しそう！",
         "いたずらだけじゃなく、普通の時間も一緒に過ごしたいな",
         "私、フレッドくんのことが好きだよ"
       ];
-      fredReplies = [
-        "保証するよ！君となら、何でもない一日だって楽しくなりそうだ。これからも一緒に笑っていたいな。",
-        "それもいいね。いたずらを考えていないときだって、君と過ごす時間はきっと楽しいと思うよ。",
-        "……参ったな。いつもなら気の利いた返事ができるのに。僕も君が好きだよ。"
-      ];
-
-    }else{
-      return;
     }
-
-    if(typeof fredChoices[index] === "undefined") return;
-
-    chat.push({
-      from:"me",
-      text:fredChoices[index]
-    });
-
-    chat.push({
-      from:"them",
-      text:fredReplies[index]
-    });
-
-    if(fredCount === 4){
-      chat.push({
-        from:"them",
-        text:"ねえ、今度は君と僕だけの秘密の計画を立てない？いたずらの作戦会議でも、何でもないおしゃべりでもいい。これからも、僕の隣にいてほしいんだ。",
-        event:"fred_done"
-      });
-    }
-
-    save();
-    renderChat(name);
-    return;
   }
 
   if(name === "ななもり。"){
