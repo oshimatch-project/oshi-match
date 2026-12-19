@@ -4093,6 +4093,29 @@ function replyDMImmediate(name, index){
       return m.from === "me" && !m.event;
     }).length;
 
+    if(nCount === 0){
+      var nProfileSet = getNProfileFirstReplySet();
+
+      chat.push({
+        from:"me",
+        text:nProfileSet.choices[index]
+      });
+
+      chat.push({
+        from:"them",
+        text:nProfileSet.replies[index]
+      });
+
+      chat.push({
+        from:"them",
+        text:"ボクは、人間のことをもっと知りたいと思っているんだ。でも、知れば知るほど不思議になる。みんな同じ人間なのに、考えることも、大切にしているものも違う。キミは、自分と違う考えを持つ人と出会ったとき、どう思う？"
+      });
+
+      save();
+      renderChat(name);
+      return;
+    }
+
     var nChoices = [
       [
         "自分のことを知ろうとしてくれたときかな。",
