@@ -2232,13 +2232,11 @@ choices = followupChoices[topic] || followupChoices.other;
       return m.from === "me" && !m.event;
     }).length;
 
-    if(nReplyCount === 0){
-      choices = [
-        "自分のことを知ろうとしてくれたときかな。",
-        "何気ない話で一緒に笑えたとき！",
-        "相手の考え方を知れたときかな。"
-      ];
-    }else if(nReplyCount === 1){
+if(nReplyCount === 0){
+  choices = getNProfileFirstReplySet().choices;
+}
+
+else if(nReplyCount === 1){
       choices = [
         "自分にはない考え方を知れるのって面白いよ！",
         "最初は戸惑うけど、話してみたいと思うかな",
