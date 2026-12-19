@@ -975,6 +975,56 @@ function getNessProfileFirstReplySet(){
   };
 }
 
+function getOkahiraProfileFirstReplySet(){
+  var profile = state.playerProfile || {};
+  var profileText =
+    String(profile.intro || "") + " " +
+    String(profile.likes || "");
+
+  if(/音楽|歌|ライブ|バンド|作曲|楽器/.test(profileText)){
+    return {
+      choices: [
+        "J-POPをよく聴くよ！",
+        "そのときの気分でいろいろ聴くかな",
+        "昔の曲も好きだよ！"
+      ],
+      replies: [
+        "いいね！J-POPって、その時代ごとの空気も感じられて面白いよね。最近はどんな曲を聴いてる？",
+        "わかるなぁ。音楽って、その日の気分で聴きたいものが変わるよね。思いがけない曲に出会えるのも楽しいし！",
+        "おお、昔の曲も聴くんだね！時代が変わっても、いい曲はずっと残っていくんだなぁって思うよ。"
+      ]
+    };
+  }
+
+  if(/休日|カフェ|旅行|お出かけ|散歩/.test(profileText)){
+    return {
+      choices: [
+        "カフェに行ったり、街を散歩したりするよ",
+        "旅行に出かけるのが好き！",
+        "家でのんびり過ごすのも好きだよ"
+      ],
+      replies: [
+        "いいね！気になるお店を見つけたり、何気なく歩いたりするのも楽しいよね。",
+        "旅行いいね！知らない場所に行くと、普段と違う景色や音楽にも出会えそうだね。",
+        "わかるなぁ。家でゆっくりする時間も大切だよね。"
+      ]
+    };
+  }
+
+  return {
+    choices: [
+      "J-POPをよく聴くよ！",
+      "そのときの気分でいろいろ聴くかな",
+      "昔の曲も好きだよ！"
+    ],
+    replies: [
+      "いいね！J-POPって、その時代ごとの空気も感じられて面白いよね。最近はどんな曲を聴いてる？",
+      "わかるなぁ。音楽って、その日の気分で聴きたいものが変わるよね。思いがけない曲に出会えるのも楽しいし！",
+      "おお、昔の曲も聴くんだね！時代が変わっても、いい曲はずっと残っていくんだなぁって思うよ。"
+    ]
+  };
+}
+
   function getProfileLinkedOpeningMessage(name){
   const profile = state.playerProfile || {};
   const text = [
