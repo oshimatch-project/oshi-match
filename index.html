@@ -4905,16 +4905,99 @@ var tegoNextMessages = [
     var ranmaruReplies = [];
 
     if(ranmaruCount === 0){
+      var ranmaruProfileText =
+        String((state.playerProfile && state.playerProfile.intro) || "") + " " +
+        String((state.playerProfile && state.playerProfile.likes) || "");
+
+      var ranmaruFirstReplyTopic = "other";
+
+      if(/音楽|歌|ライブ|バンド|ベース/.test(ranmaruProfileText)){
+        ranmaruFirstReplyTopic = "music";
+      }else if(/昼寝|睡眠|寝る|休み|休日|のんびり/.test(ranmaruProfileText)){
+        ranmaruFirstReplyTopic = "rest";
+      }else if(/仕事|残業|忙し|疲れ|大変/.test(ranmaruProfileText)){
+        ranmaruFirstReplyTopic = "work";
+      }else if(/ゲーム|アニメ|漫画|映画|作品/.test(ranmaruProfileText)){
+        ranmaruFirstReplyTopic = "game";
+      }else if(/旅行|お出かけ|カフェ|散歩/.test(ranmaruProfileText)){
+        ranmaruFirstReplyTopic = "outing";
+      }
+
+      var ranmaruFirstReplies = {
+        music: [
+          "ロックなら、ジャンルはあまり問わねぇ。自分の信じた音を鳴らしてる奴らが好きだな。",
+          "いくつかあるな。あんたは最近、どんな曲を聴いてる？",
+          "ああ、好きな音楽の話なら歓迎だ。俺もいろいろ聞かせてもらいたい。"
+        ],
+        rest: [
+          "予定を詰め込むより、のんびり過ごす方が好きだな。そういえば俺は音楽をやってるんだが、あんたは音楽を聴くか？",
+          "ベースを弾いたり、音楽を聴いたりするな。そういう時間がいい息抜きになる。",
+          "ああ、休めるときは休んでる。無理しても仕方ねぇしな。"
+        ],
+        work: [
+          "音楽に触れてると、余計なことを考えずに済む。あんたにもそういう時間はあるか？",
+          "ベースを弾いたり、好きな音楽を聴いたりしてるな。",
+          "ああ。頑張るのはいいが、休むことも忘れるなよ。"
+        ],
+        game: [
+          "音楽に触れてることが多いな。面白い作品があれば、俺にも教えてくれ。",
+          "最近は特にねぇな。あんたのおすすめがあれば聞いてみたい。",
+          "ああ。好きなものの話をするのは悪くねぇ。"
+        ],
+        outing: [
+          "人の多い場所より、落ち着けるところがいいな。あんたはどんな場所が好きなんだ？",
+          "最近は特に出かけてねぇな。気が向いたときに、ふらっと出るくらいだ。",
+          "落ち着ける場所ならいくつか知ってる。気が向いたら教えてやる。"
+        ],
+        other: [
+          "ああ。急ぐ必要はねぇし、少しずつ知っていければいい。",
+          "好きなものに手を抜くつもりはねぇ。それだけだ。",
+          "ああ。気負わず話せばいい。俺もその方が楽だ。"
+        ]
+      };
+
       ranmaruChoices = [
-        "ロックは好きだよ！蘭丸はどんな音楽を聴くの？",
-        "音楽をやってるんだね。どんな活動をしてるの？",
-        "得意じゃないのに、マッチしてくれてありがとう。笑"
+        "音楽はよく聴くよ。蘭丸はどんな曲が好き？",
+        "蘭丸のことも、少しずつ知っていきたいな。",
+        "まずは気軽に話してみたいな。"
       ];
-      ranmaruReplies = [
-        "ロックなら、ジャンルはあまり問わねぇ。自分の信じた音を鳴らしてる奴らが好きだな。",
-        "歌ったり、演奏したりだな。音楽のことなら、いくらでも話せる。",
-        "礼を言われるようなことじゃねぇよ。俺も少し話してみようと思った。それだけだ。"
-      ];
+
+      var ranmaruFirstChoices = {
+        music: [
+          "音楽はよく聴くよ。蘭丸はどんな曲が好き？",
+          "最近おすすめの曲ってある？",
+          "蘭丸の好きな音楽、もっと聞いてみたいな。"
+        ],
+        rest: [
+          "蘭丸は休みの日、どんなふうに過ごしてるの？",
+          "蘭丸は疲れたとき、どうやって息抜きしてる？",
+          "ちゃんと休める時間もあるといいよね。"
+        ],
+        work: [
+          "蘭丸はどうやって仕事と気持ちを切り替えてる？",
+          "忙しいときって、何をして息抜きするの？",
+          "頑張るのも大事だけど、休むことも大切だよね。"
+        ],
+        game: [
+          "蘭丸はゲームや映画を見たりする？",
+          "最近何か気になってる作品はある？",
+          "好きな作品の話、もっと聞いてみたいな。"
+        ],
+        outing: [
+          "蘭丸はどんな場所に出かけるのが好き？",
+          "最近どこか出かけたりした？",
+          "蘭丸のおすすめの場所があったら教えてほしいな。"
+        ],
+        other: [
+          "蘭丸のことも、少しずつ知っていきたいな。",
+          "好きなものには本気ってところ、いいなと思ったよ。",
+          "まずは気軽に話してみたいな。"
+        ]
+      };
+
+      ranmaruChoices = ranmaruFirstChoices[ranmaruFirstReplyTopic];
+      ranmaruReplies = ranmaruFirstReplies[ranmaruFirstReplyTopic];
+
     }else if(ranmaruCount === 1){
       ranmaruChoices = [
         "蘭丸にとって、音楽ってどんな存在？",
