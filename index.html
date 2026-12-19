@@ -1645,7 +1645,8 @@ function renderChatContent(name){
       ];
     }
   }
-    if(name === "フレッド・ウィーズリー"){
+
+  if(name === "フレッド・ウィーズリー"){
     var fredDone = chat.some(function(m){
       return m.event === "fred_done";
     });
@@ -1674,24 +1675,25 @@ function renderChatContent(name){
       ];
     }else if(fredCount === 2){
       choices = [
-        "いつも明るいけど、悩むこともある？",
-        "フレッドくんにもそんな一面があるんだね",
-        "無理して笑わせなくてもいいんだよ"
+        "ジョージくんとはいつも一緒にいたずらするの？",
+        "双子ならではの息の合った作戦がありそう！",
+        "二人のいたずらって、どっちが考えることが多いの？"
       ];
     }else if(fredCount === 3){
       choices = [
-        "双子なの！？知らなかった！",
-        "ジョージくんとは仲がいいの？",
-        "二人でいたずらをすることもある？"
+        "その計画、私も参加したい！",
+        "二人の作戦を間近で見てみたいな！",
+        "私にも何か役割をくれる？"
       ];
     }else if(fredCount === 4){
       choices = [
-        "その計画、私も参加したい！",
-        "フレッドくんと一緒なら楽しそう！",
-        "今度は二人で私を驚かせてね（笑）"
+        "フレッドくんと一緒なら毎日楽しそう！",
+        "いたずらだけじゃなく、普通の時間も一緒に過ごしたいな",
+        "私、フレッドくんのことが好きだよ"
       ];
     }
   }
+
     if(name === "木手永四郎"){
     var kiteDone = chat.some(function(m){
       return m.event === "kite_done";
