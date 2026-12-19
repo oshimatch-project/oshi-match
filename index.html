@@ -1719,12 +1719,30 @@ function renderChatContent(name){
         "なんだか面接みたいで緊張しちゃう（笑）"
       ];
     }
-      else if(kiteCount === 1){
-      choices = [
-        "テニスって、どんなところが好き？",
-        "忙しいのに、こうして話してくれてありがとう",
-        "休みの日はゆっくりできてる？"
-      ];
+    else if(kiteCount === 1){
+      var kiteFirstChoice = chat.filter(function(m){
+        return m.from === "me" && !m.event;
+      })[0].text;
+
+      if(kiteFirstChoice === "好きなものは色々あるよ！木手くんは？"){
+        choices = [
+          "テニスって、どんなところが好き？",
+          "試合の駆け引きって、奥が深そうだね",
+          "練習を重ねるところが木手くんらしいね"
+        ];
+      }else if(kiteFirstChoice === "木手くんって、普段はどんなことをしてるの？"){
+        choices = [
+          "テニスの指導もしてるんだね。大変そう！",
+          "忙しい中でも、テニスは欠かせないんだね",
+          "予定を立てるのが得意なの？"
+        ];
+      }else{
+        choices = [
+          "ごめんね（笑）でも木手くんのこと知りたいんだ",
+          "じゃあ、好きなことから聞いてもいい？",
+          "少しずつ仲良くなれたら嬉しいな"
+        ];
+      }
     }
       else if(kiteCount === 2){
       choices = [
