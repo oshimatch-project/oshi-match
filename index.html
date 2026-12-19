@@ -1780,14 +1780,11 @@ if(name === "高杉晋助"){
     var nessReplyCount = chat.filter(function(m){
       return m.from === "me" && !m.event;
     }).length;
-
-    if(nessReplyCount === 0){
-      choices = [
-        "家でのんびり過ごすことが多いよ",
-        "友達と出かけたりするかな",
-        "趣味に没頭してることが多い！"
-      ];
-    }else if(nessReplyCount === 1){
+if(nessReplyCount === 0){
+  var nessProfileSet = getNessProfileFirstReplySet();
+  choices = nessProfileSet.choices;
+}
+else if(nessReplyCount === 1){
       choices = [
         "ネスくんにも息抜きは必要だよね",
         "仕事中と普段って、やっぱり違う？",
