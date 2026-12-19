@@ -1138,49 +1138,37 @@ function receiveKuyaFollowupDM(name){
   }
 
   if(name === "黒崎蘭丸"){
-    const ranmaruTopics = [];
+    let topic = "other";
 
     if(/音楽|歌|ライブ|バンド|ベース/.test(text)){
-      ranmaruTopics.push("music");
-    }
-    if(/昼寝|睡眠|寝る|休み|休日|のんびり/.test(text)){
-      ranmaruTopics.push("rest");
-    }
-    if(/仕事|残業|忙し|疲れ|大変/.test(text)){
-      ranmaruTopics.push("work");
-    }
-    if(/ゲーム|アニメ|漫画|映画|作品/.test(text)){
-      ranmaruTopics.push("game");
-    }
-    if(/旅行|お出かけ|カフェ|散歩/.test(text)){
-      ranmaruTopics.push("outing");
+      topic = "music";
+    }else if(/昼寝|睡眠|寝る|休み|休日|のんびり/.test(text)){
+      topic = "rest";
+    }else if(/仕事|残業|忙し|疲れ|大変/.test(text)){
+      topic = "work";
+    }else if(/ゲーム|アニメ|漫画|映画|作品/.test(text)){
+      topic = "game";
+    }else if(/旅行|お出かけ|カフェ|散歩/.test(text)){
+      topic = "outing";
     }
 
     const ranmaruMessages = {
       music:
-        "ベースを弾くのが好きなのか。普段はどんな音楽を聴く？",
+        "音楽が好きなんだな。普段はどんな曲を聴く？",
       rest:
-        "昼寝が好きなのか。休めるときに休むのは大事だな。あんたは休みの日もよく寝る方か？",
+        "昼寝が好きなのか。俺も休めるときは休むようにしてる。あんたは休みの日、どう過ごしてる？",
       work:
-        "仕事で忙しいのか。ちゃんと休めてるか？無理して体を壊すなよ。",
+        "仕事もいろいろ大変そうだな。ちゃんと息抜きはできてるか？",
       game:
-        "好きな作品があるんだな。最近ハマってるものはあるのか？",
+        "好きな作品があるんだな。最近気になってるものはあるのか？",
       outing:
         "出かけるのが好きなのか。どんな場所に行くことが多い？",
       other:
         "あんたの好きなものや、普段のことを聞かせてくれ。"
     };
 
-    if(ranmaruTopics.length === 0){
-      ranmaruTopics.push("other");
-    }
-
-    const ranmaruOpening = ranmaruTopics.slice(0, 2).map(function(topic){
-      return ranmaruMessages[topic];
-    }).join("\n\n");
-
     return "黒崎蘭丸だ。\n\nマッチしたみたいだな。あんたのこと、少しずつ知っていけたらと思ってる。\n\n" +
-      ranmaruOpening;
+      ranmaruMessages[topic];
   }
 
   if(name === "六道骸"){
