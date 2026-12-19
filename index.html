@@ -4299,10 +4299,40 @@ function replyDMImmediate(name, index){
       "キミと話してると、まだまだ話したいことが出てくるんだよね"
     ];
 
-    chat.push({from:"me", text:nessChoiceSets[nessReplyCount][index]});
-    chat.push({from:"them", text:nessReplies[nessReplyCount][index]});
-    chat.push({from:"them", text:continuations[nessReplyCount]});
+if(nessReplyCount === 0){
+  var nessProfileSet = getNessProfileFirstReplySet();
 
+  chat.push({
+    from:"me",
+    text:nessProfileSet.choices[index]
+  });
+
+  chat.push({
+    from:"them",
+    text:nessProfileSet.replies[index]
+  });
+
+  chat.push({
+    from:"them",
+    text:"プロフィールのことをもう少し聞けて嬉しいな。こうして話してると、キミのことをもっと知りたくなるよ。"
+  });
+
+}else{
+  chat.push({
+    from:"me",
+    text:nessChoiceSets[nessReplyCount][index]
+  });
+
+  chat.push({
+    from:"them",
+    text:nessReplies[nessReplyCount][index]
+  });
+
+  chat.push({
+    from:"them",
+    text:continuations[nessReplyCount]
+  });
+}
     if(nessReplyCount === 1){
       chat.push({
         from:"them",
