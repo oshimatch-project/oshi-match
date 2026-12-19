@@ -1855,7 +1855,7 @@ else if(nessReplyCount === 1){
     }
   }
 
-  if(name === "岡平健治"){
+if(name === "岡平健治"){
     var okahiraDone = chat.some(function(m){
       return m.event === "okahira_done";
     });
@@ -1876,11 +1876,7 @@ else if(nessReplyCount === 1){
     }).length;
 
     if(okahiraReplyCount === 0){
-      choices = [
-        "J-POPをよく聴くよ！",
-        "そのときの気分でいろいろ聴くかな",
-        "昔の曲も好きだよ！"
-      ];
+      choices = getOkahiraProfileFirstReplySet().choices;
     }else if(okahiraReplyCount === 1){
       choices = [
         "自分の曲が誰かの思い出になるって素敵だね",
@@ -1895,6 +1891,7 @@ else if(nessReplyCount === 1){
       ];
     }
   }
+
   if(name === "五月雨空也"){
     var normalReplyCount = chat.filter(function(m){
       return m.from === "me" && !m.event;
