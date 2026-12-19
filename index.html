@@ -3947,6 +3947,29 @@ function replyDMImmediate(name, index){
       return m.from === "me" && !m.event;
     }).length;
 
+    if(okahiraCount === 0){
+      var okahiraProfileSet = getOkahiraProfileFirstReplySet();
+
+      chat.push({
+        from:"me",
+        text:okahiraProfileSet.choices[index]
+      });
+
+      chat.push({
+        from:"them",
+        text:okahiraProfileSet.replies[index]
+      });
+
+      chat.push({
+        from:"them",
+        text:"俺はやっぱり、歌うことも曲を作ることも好きなんだよね。自分の作った曲を誰かが聴いてくれて、その人の思い出の一部になってたりすると、すごく嬉しいんだ。"
+      });
+
+      save();
+      renderChat(name);
+      return;
+    }
+
     var okahiraChoices = [
       [
         "J-POPをよく聴くよ！",
