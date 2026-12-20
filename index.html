@@ -4470,16 +4470,29 @@ else if(kiteCount === 3){
   stageChoices = getSamidareSecondTopicFollowupChoices(topic);
   stageReplies = getSamidareSecondTopicFollowupReplies(topic);
      }else if(normalReplyCount === relationshipStart){
-  stageChoices = [
-    "私も空也くんのこと気になる！",
-    "もっといろいろ話したいな。",
-    "実際に会ったら楽しそうだね。"
-  ];
-  stageReplies = [
-    "……本当？ それ、ちょっと嬉しいな。俺も君のこと、もっと知りたいと思ってた。",
-    "うん。俺もまだ聞きたいことがあるし、ゆっくり話していこうよ。",
-    "実際に？ ……そうだね。会って話したら、今よりもっと楽しいかもしれない。"
-  ];
+  if(topicCount === 1 && topicList[0] === "work"){
+    stageChoices = [
+      "たぶんって、自信ないんだ？笑",
+      "ちゃんと休めてるならよかった！",
+      "無理しすぎないでね。"
+    ];
+    stageReplies = [
+      "いや、そこは自信持っていいところでしょ。……たぶんね。笑",
+      "まあね。君に心配されると、ちゃんとしなきゃって思うよ。",
+      "ありがとう。君も忙しいときはちゃんと休んでよ。"
+    ];
+  }else{
+    stageChoices = [
+      "私も空也くんのこと気になる！",
+      "もっといろいろ話したいな。",
+      "実際に会ったら楽しそうだね。"
+    ];
+    stageReplies = [
+      "……本当？ それ、ちょっと嬉しいな。俺も君のこと、もっと知りたいと思ってた。",
+      "うん。俺もまだ聞きたいことがあるし、ゆっくり話していこうよ。",
+      "実際に？ ……そうだね。会って話したら、今よりもっと楽しいかもしれない。"
+    ];
+  }
 }else{
     stageChoices = [
       "私も空也くんのこと気になる！",
