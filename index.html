@@ -4329,10 +4329,15 @@ else if(kiteCount === 3){
         stageChoices = getSamidareFollowupChoices(topic);
         stageReplies = getSamidareFollowupReplies(topic);
 
-      }else if(normalReplyCount === 2 && topicCount > 1){
+            }else if(normalReplyCount === 2 && topicCount > 1){
         var topic = topicList[1] || "other";
         stageChoices = getSamidareFollowupChoices(topic);
         stageReplies = getSamidareFollowupReplies(topic);
+
+      }else if(normalReplyCount === 3 && topicCount > 1){
+        var topic = topicList[1] || "other";
+        stageChoices = getSamidareSecondTopicChoices(topic);
+        stageReplies = getSamidareSecondTopicReplies(topic);
 
       }else if(normalReplyCount === relationshipStart){
         stageChoices = [
