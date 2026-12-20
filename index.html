@@ -911,6 +911,25 @@ function receiveKuyaFollowupDM(name, topicIndex){
   renderChat(name);
 }
 
+function receiveKuyaSecondTopicDM(name){
+  var chat = state.chats[name] || [];
+
+  if(chat.some(function(m){
+    return m.event === "kuya_second_topic_extra_received";
+  })){
+    return;
+  }
+
+  chat.push({
+    from: "them",
+    text: getSamidareSecondTopicMessage(),
+    event: "kuya_second_topic_extra_received"
+  });
+
+  save();
+  renderChat(name);
+}
+
 function getSamidareFollowupChoices(topic){
   const choices = {
     work: [
