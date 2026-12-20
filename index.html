@@ -2476,13 +2476,21 @@ if(name === "岡平健治"){
   choices = getSamidareSecondTopicFollowupChoices(topicList[1] || "other");
       }else if(normalReplyCount === relationshipStart){
 
-        choices = [
-          "私も空也くんのこと気になる！",
-          "もっといろいろ話したいな。",
-          "実際に会ったら楽しそうだね。"
-        ];
+  if(topicList[0] === "work"){
+    choices = [
+      "たぶんって、自信ないんだ？笑",
+      "ちゃんと休めてるならよかった！",
+      "無理しすぎないでね。"
+    ];
+  }else{
+    choices = [
+      "私も空也くんのこと気になる！",
+      "もっといろいろ話したいな。",
+      "実際に会ったら楽しそうだね。"
+    ];
+  }
 
-      }else{
+}else{
         choices = [
           "私も話してると楽しいよ。",
           "それって脈ありってこと？",
