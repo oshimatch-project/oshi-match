@@ -4367,7 +4367,7 @@ else if(kiteCount === 3){
 
       var topicList = getSamidareTopics().slice(0, 2);
       var topicCount = topicList.length;
-      var relationshipStart = topicCount > 1 ? 1 + topicCount + 1 : 1 + topicCount;
+      var relationshipStart = topicCount > 1 ? 1 + topicCount + 2 : 1 + topicCount;
 
       var stageChoices = [];
       var stageReplies = [];
@@ -4457,7 +4457,10 @@ else if(kiteCount === 3){
         var topic = topicList[1] || "other";
         stageChoices = getSamidareSecondTopicChoices(topic);
         stageReplies = getSamidareSecondTopicReplies(topic);
-
+}else if(normalReplyCount === 4 && topicCount > 1){
+  var topic = topicList[1] || "other";
+  stageChoices = getSamidareSecondTopicFollowupChoices(topic);
+  stageReplies = getSamidareSecondTopicFollowupReplies(topic);
       }else if(normalReplyCount === relationshipStart){
         stageChoices = [
           "私も空也くんのこと気になる！",
