@@ -2263,7 +2263,7 @@ if(name === "岡平健治"){
     }else if(!inviteExists){
       var topicList = getSamidareTopics().slice(0, 2);
       var topicCount = topicList.length;
-      var relationshipStart = 1 + topicCount;
+      var relationshipStart = topicCount > 1 ? 1 + topicCount + 1 : 1 + topicCount;
 
       if(normalReplyCount === 0){
         var topic = topicList[0] || "other";
@@ -2336,9 +2336,27 @@ if(name === "岡平健治"){
           return;
         }
 
+        
         choices = getSamidareFollowupChoices(topicList[1] || "other");
 
+      }else if(normalReplyCount === 3 && topicCount > 1){
+        var secondTopicExtraReceived = chat.some(function(m){
+          return m.event === "kuya_second_topic_extra_received";
+        });
+
+        if(!secondTopicExtraReceived){
+          if(replyHeading){
+            replyHeading.textContent = "空也くんから新着メッセージ♡";
+          }
+          document.getElementById("replyChoices").innerHTML =
+            '<button class="primary" onclick="receiveKuyaSecondTopicDM(\'' + name + '\')">新しいDMを受け取る♡</button>';
+          return;
+        }
+
+        choices = getSamidareSecondTopicChoices(topicList[1] || "other");
+
       }else if(normalReplyCount === relationshipStart){
+
         choices = [
           "私も空也くんのこと気になる！",
           "もっといろいろ話したいな。",
