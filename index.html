@@ -831,21 +831,20 @@ function getSamidareTopics(){
 
   return topics.length ? topics : ["other"];
 }
-
 function getSamidareTopic(){
-  const topics = getSamidareTopics();
+  const topics = getSamidareTopics().slice(0, 2);
   const chat = state.chats["五月雨空也"] || [];
 
   const replyCount = chat.filter(function(m){
     return m.from === "me" && !m.event;
   }).length;
 
-  return topics[Math.min(replyCount, topics.length - 1)] || "other";
+  return topics[Math.min(Math.floor(replyCount / 2), topics.length - 1)] || "other";
 }
 
 function getSamidareOpeningMessage(){
   const playerName = getPlayerName();
-  const topics = getSamidareTopics().slice(0, 2);
+  const topic = getSamidareTopics()[0] || "other";
 
   const messages = {
     work:
@@ -862,25 +861,22 @@ function getSamidareOpeningMessage(){
       "プロフィール見たよ。\n\nなんか結構話合いそうだなって思って。俺、こういうの慣れてる方だし、気軽に話してよ。笑"
   };
 
-  const topicMessages = topics.map(function(topic){
-    return messages[topic];
-  }).join("\n\n");
-
   return "五月雨空也です。\n\nマッチありがとう。\nえっと、" +
     playerName + "さん、だよね。\n\n" +
-    topicMessages;
+    (messages[topic] || messages.other);
 }
 
-function getSamidareFollowupMessage(){
-  const topic = getSamidareTopic();
+function getSamidareFollowupMessage(topicIndex){
+  const topics = getSamidareTopics().slice(0, 2);
+  const topic = topics[topicIndex || 0] || "other";
 
   const messages = {
     work:
-      "そういえば、仕事の話してたけど、休みの日はちゃんと息抜きできてる？俺は今日はちょっと一息ついてるとこ。",
+      "そういえば、仕事忙しいって言ってたけど、休みの日はちゃんと息抜きできてる？俺は今日はちょっと一息ついてるとこ。",
     cafe:
       "そういえば、カフェの話もっと聞きたいな。休みの日って、よく出かけたりする？",
     game:
-      "さっきのゲームの話、もうちょっと聞きたいんだけど。普段はどんなジャンルをやることが多い？",
+      "そういえば、プロフィールにゲーム好きって書いてたよね。俺も配信で触ったゲームをちょこちょこやるんだけど、普段はどんなジャンルをやる？",
     music:
       "そういえば、最近よく聴いてる曲とかある？俺も新しい曲を探してるんだよね。",
     food:
@@ -891,25 +887,103 @@ function getSamidareFollowupMessage(){
 
   return messages[topic] || messages.other;
 }
-function receiveKuyaFollowupDM(name){
+
+function receiveKuyaFollowupDM(name, topicIndex){
   var chat = state.chats[name] || [];
+  var index = topicIndex === 1 ? 1 : 0;
+  var eventName = index === 1
+    ? "kuya_second_followup_received"
+    : "kuya_followup_received";
 
   if(chat.some(function(m){
-    return m.event === "kuya_followup_received";
+    return m.event === eventName;
   })){
     return;
   }
 
   chat.push({
     from: "them",
-    text: getSamidareFollowupMessage(),
-    event: "kuya_followup_received"
+    text: getSamidareFollowupMessage(index),
+    event: eventName
   });
 
   save();
   renderChat(name);
 }
-  
+
+function getSamidareFollowupChoices(topic){
+  const choices = {
+    work: [
+      "休みの日はのんびりしてるよ。",
+      "好きなことをして気分転換してる！",
+      "空也くんはちゃんと休めてる？"
+    ],
+    cafe: [
+      "気になるカフェがあったら行くかな！",
+      "家で過ごすことの方が多いよ。",
+      "空也くんは最近どこか行った？"
+    ],
+    game: [
+      "RPGとかストーリー重視のゲームが多いかな！",
+      "対戦ゲームも好きだよ。",
+      "空也くんは最近何のゲームしてる？"
+    ],
+    music: [
+      "最近は好きなアーティストの曲をよく聴いてるよ！",
+      "そのときの気分でいろいろ聴くかな。",
+      "空也くんは最近何を聴いてるの？"
+    ],
+    food: [
+      "最近ケーキを食べたよ！",
+      "ラーメンがおいしかった！",
+      "空也くんは最近何かおいしいもの食べた？"
+    ],
+    other: [
+      "家でのんびり過ごすことが多いかな。",
+      "趣味に時間を使うことが多いよ！",
+      "空也くんは休みの日何してるの？"
+    ]
+  };
+
+  return choices[topic] || choices.other;
+}
+
+function getSamidareFollowupReplies(topic){
+  const replies = {
+    work: [
+      "いいじゃん。休むときはちゃんと休まないとね。俺も今日はゆっくりしてる。",
+      "へえ、何して気分転換するの？俺も参考にしたいんだけど。……いや、別に疲れてるわけじゃないよ。",
+      "俺？ まあ、休むのも大事だしね。こう見えて自己管理はできる方だから。……たぶん。"
+    ],
+    cafe: [
+      "いいね。そういう店見つけるの得意なんだよね。今度、俺のおすすめも教えてあげる。",
+      "そっか。家でのんびりするのもいいよね。俺も出かけるって言ったけど、家でゲームしてる日もあるし。",
+      "この前ちょっと気になってた店に行ったよ。……まあ、一人だったけど。今度は誰かと行くのもいいかもね。"
+    ],
+    game: [
+      "いいね。ストーリーが面白いと続きが気になって止まらなくなるよね。俺もそういうの好き。",
+      "対戦好きなんだ？ じゃあ今度勝負してみる？ まあ、手加減するかは分かんないけど。笑",
+      "最近は配信で触ったゲームをちょこちょこやってるよ。俺のおすすめも今度教える。"
+    ],
+    music: [
+      "へえ、いいね。好きなものをずっと聴けるのっていいよね。どんな曲が好きなのか気になる。",
+      "分かる。気分で変えるのも楽しいよね。俺もその日のテンションで結構変わるし。",
+      "俺？ 最近はテンポいい曲を聴くことが多いかな。移動中とかに聴くと気分上がるんだよね。"
+    ],
+    food: [
+      "いいね。ケーキって店によって全然違うよね。俺も甘いもの好きだし、ちょっと気になる。",
+      "ラーメンか！いいな。俺も好きなんだよね。どこの店か聞いてもいい？",
+      "この前、気になってた店に行ったよ。結構当たりだった。今度おすすめ教え合おうよ。"
+    ],
+    other: [
+      "いいね。ゆっくりできる時間って大事だよね。俺もたまにはそういう日作ってる。",
+      "へえ、何に時間使ってるの？そういう話、もっと聞いてみたい。",
+      "俺？ ゲームしたり、出かけたりかな。まあ、結構充実してる方だと思う。笑"
+    ]
+  };
+
+  return replies[topic] || replies.other;
+}
 function getNessProfileFirstReplySet(){
   var profile = state.playerProfile || {};
   var profileText =
