@@ -1806,14 +1806,45 @@ else if(kiteCount === 2){
     ];
   }
 }
-      else if(kiteCount === 3){
-      choices = [
-        "木手くんと話していると、もっと会いたくなるね",
-        "私の前では無理に冷静でいなくてもいいよ",
-        "今度は二人でゆっくり話してみたいな"
-      ];
-    }
-    }
+else if(kiteCount === 3){
+  var kitePlayerMessages = chat.filter(function(m){
+    return m.from === "me" && !m.event;
+  });
+  var kiteThirdChoice = kitePlayerMessages[2].text;
+
+  if(
+    kiteThirdChoice === "木手くんが大切にしていること、もっと知りたいな" ||
+    kiteThirdChoice === "木手くんの考え方、もっと聞いてみたいな" ||
+    kiteThirdChoice === "木手くんのこと、もっと知りたくなったよ"
+  ){
+    choices = [
+      "木手くんの考え方、素敵だと思う",
+      "私のことも少しずつ知ってほしいな",
+      "今度は二人でゆっくり話してみたいな"
+    ];
+  }else if(
+    kiteThirdChoice === "試合中も周りの様子を見ているの？" ||
+    kiteThirdChoice === "相手のことをよく観察しているんだね" ||
+    kiteThirdChoice === "木手くんも厳しい練習をするの？" ||
+    kiteThirdChoice === "相手によって教え方も変えるの？" ||
+    kiteThirdChoice === "予定が崩れると気になっちゃうタイプ？" ||
+    kiteThirdChoice === "木手くんは、どんな人といると落ち着く？" ||
+    kiteThirdChoice === "普段はどんな話をすることが多いの？" ||
+    kiteThirdChoice === "テニス以外にも好きなことはある？"
+  ){
+    choices = [
+      "そういう話、もっと聞いていたいな",
+      "木手くんの意外な一面も知りたいよ",
+      "今度は直接会って話してみたいな"
+    ];
+  }else{
+    choices = [
+      "木手くんと話せて嬉しいよ",
+      "これからもいろんな話をしようね",
+      "今度は二人でゆっくり話してみたいな"
+    ];
+  }
+}
       if(name === "ジョージ・ウィーズリー"){
     var georgeDone = chat.some(function(m){
       return m.event === "george_done";
