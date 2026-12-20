@@ -4248,7 +4248,7 @@ else if(kiteCount === 3){
 
       var topicList = getSamidareTopics().slice(0, 2);
       var topicCount = topicList.length;
-      var relationshipStart = 1 + topicCount;
+      var relationshipStart = topicCount > 1 ? 1 + topicCount + 1 : 1 + topicCount;
 
       var stageChoices = [];
       var stageReplies = [];
