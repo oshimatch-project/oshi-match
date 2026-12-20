@@ -4469,7 +4469,7 @@ else if(kiteCount === 3){
   var topic = topicList[1] || "other";
   stageChoices = getSamidareSecondTopicFollowupChoices(topic);
   stageReplies = getSamidareSecondTopicFollowupReplies(topic);
-     }else if(normalReplyCount === relationshipStart){
+    }else if(normalReplyCount === relationshipStart){
   if(topicCount === 1 && topicList[0] === "work"){
     stageChoices = [
       "たぶんって、自信ないんだ？笑",
@@ -4494,29 +4494,17 @@ else if(kiteCount === 3){
     ];
   }
 }else{
-    stageChoices = [
-      "私も空也くんのこと気になる！",
-      "もっといろいろ話したいな。",
-      "実際に会ったら楽しそうだね。"
-    ];
-    stageReplies = [
-      "……本当？ それ、ちょっと嬉しいな。俺も君のこと、もっと知りたいと思ってた。",
-      "うん。俺もまだ聞きたいことがあるし、ゆっくり話していこうよ。",
-      "実際に？ ……そうだね。会って話したら、今よりもっと楽しいかもしれない。"
-    ];
-  }
-}else{
-        stageChoices = [
-          "私も話してると楽しいよ。",
-          "それって脈ありってこと？",
-          "今度は直接お話ししたいな。"
-        ];
-        stageReplies = [
-          "……よかった。俺も、君と話してると時間が経つのが早いんだよね。",
-          "えっ。そ、そういう意味で言ったんだけど……気づいてた？",
-          "……俺もそうしたい。君と直接話せたら、もっと楽しいだろうな。"
-        ];
-      }
+  stageChoices = [
+    "私も話してると楽しいよ。",
+    "それって脈ありってこと？",
+    "今度は直接お話ししたいな。"
+  ];
+  stageReplies = [
+    "……よかった。俺も、君と話してると時間が経つのが早いんだよね。",
+    "えっ。そ、そういう意味で言ったんだけど……気づいてた？",
+    "……俺もそうしたい。君と直接話せたら、もっと楽しいだろうな。"
+  ];
+}
 
       chat.push({from:"me", text:stageChoices[index]});
       chat.push({from:"them", text:stageReplies[index]});
