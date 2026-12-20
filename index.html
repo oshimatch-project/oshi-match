@@ -2368,7 +2368,7 @@ if(name === "岡平健治"){
     }else if(!inviteExists){
       var topicList = getSamidareTopics().slice(0, 2);
       var topicCount = topicList.length;
-      var relationshipStart = topicCount > 1 ? 1 + topicCount + 1 : 1 + topicCount;
+      var relationshipStart = topicCount > 1 ? 1 + topicCount + 2 : 1 + topicCount;
 
       if(normalReplyCount === 0){
         var topic = topicList[0] || "other";
@@ -2459,7 +2459,21 @@ if(name === "岡平健治"){
         }
 
         choices = getSamidareSecondTopicChoices(topicList[1] || "other");
+}else if(normalReplyCount === 4 && topicCount > 1){
+  var secondTopicFollowupReceived = chat.some(function(m){
+    return m.event === "kuya_second_topic_followup_received";
+  });
 
+  if(!secondTopicFollowupReceived){
+    if(replyHeading){
+      replyHeading.textContent = "空也くんから新着メッセージ♡";
+    }
+    document.getElementById("replyChoices").innerHTML =
+      '<button class="primary" onclick="receiveKuyaSecondTopicFollowupDM(\'' + name + '\')">新しいDMを受け取る♡</button>';
+    return;
+  }
+
+  choices = getSamidareSecondTopicFollowupChoices(topicList[1] || "other");
       }else if(normalReplyCount === relationshipStart){
 
         choices = [
