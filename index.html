@@ -4382,7 +4382,13 @@ else if(kiteCount === 3){
           event:"kuya_second_followup_received"
         });
       }
-
+      if(normalReplyCount === 2 && topicCount > 1){
+        chat.push({
+          from:"them",
+          text:getSamidareSecondTopicMessage(),
+          event:"kuya_second_topic_extra_received"
+        });
+      }
       var updatedCount = chat.filter(function(m){
         return m.from === "me" && !m.event;
       }).length;
