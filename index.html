@@ -4483,7 +4483,7 @@ else if(kiteCount === 3){
     ];
   }else{
     stageChoices = [
-      topicCount === 1 && topicList[0] === "game" ? "私も空也くんのこと、もっと知りたい！" : "私も空也くんのこと気になる！",
+      topicList.indexOf("game") !== -1 ? "私も空也くんのこと、もっと知りたい！" : "私も空也くんのこと気になる！",
       "もっといろいろ話したいな。",
       "実際に会ったら楽しそうだね。"
     ];
