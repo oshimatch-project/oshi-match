@@ -929,7 +929,26 @@ function receiveKuyaSecondTopicDM(name){
   save();
   renderChat(name);
 }
+function receiveKuyaSecondTopicFollowupDM(name){
+  var chat = state.chats[name] || [];
 
+  if(chat.some(function(m){
+    return m.event === "kuya_second_topic_followup_received";
+  })){
+    return;
+  }
+
+  chat.push({
+    from: "them",
+    text: getSamidareSecondTopicFollowupMessage(
+      getSamidareTopics().slice(0, 2)[1] || "other"
+    ),
+    event: "kuya_second_topic_followup_received"
+  });
+
+  save();
+  renderChat(name);
+}
 function getSamidareFollowupChoices(topic){
   const choices = {
     work: [
