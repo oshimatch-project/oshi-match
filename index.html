@@ -2944,12 +2944,36 @@ if(name === "桐谷修二"){
 if(name === "ペパー"){
   var pepperCount = chat.filter(m => m.from === "me" && !m.event).length;
 
-  if(pepperCount === 0){
-    choices = [
-      "料理が好きなんだね！得意料理はある？",
-      "おいしいものを食べると幸せになるよね",
-      "好きな食べ物かあ。ペパーは何が好き？"
-    ];
+    if(pepperCount === 0){
+    var pepperProfileText =
+      String((state.playerProfile && state.playerProfile.intro) || "") + " " +
+      String((state.playerProfile && state.playerProfile.likes) || "");
+
+    if(/料理|自炊|食べ物|食べ歩き|スイーツ|甘いもの/.test(pepperProfileText)){
+      choices = [
+        "料理が好きなんだね！得意料理はある？",
+        "おいしいものを食べると幸せになるよね",
+        "好きな食べ物かあ。ペパーは何が好き？"
+      ];
+    }else if(/犬|猫|動物|ポケモン/.test(pepperProfileText)){
+      choices = [
+        "ペパーはどんな動物が好き？",
+        "好きなポケモンっている？",
+        "動物と一緒にいると癒やされるよね"
+      ];
+    }else if(/旅行|休日|お出かけ|自然/.test(pepperProfileText)){
+      choices = [
+        "自然が多い場所だと、どこに行ってみたい？",
+        "休日は遠出することもあるの？",
+        "旅行先ではどんなことをするのが好き？"
+      ];
+    }else{
+      choices = [
+        "ペパーは普段どんなことをしてるの？",
+        "最近、何か夢中になってることはある？",
+        "ペパーの好きなものをもっと知りたいな"
+      ];
+    }
   }else if(pepperCount === 1){
     choices = [
       "料理を好きになったきっかけは？",
