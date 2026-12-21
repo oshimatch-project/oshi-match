@@ -1634,49 +1634,31 @@ function getKoyamaProfileFirstReplyChoices(){
     message = "プロフィールを読んで、もっと話してみたいなって思ったんだ。休みの日って、どんなふうに過ごすことが多い？";
     return "桐谷修二です！\n\nマッチありがとう！こうして話せるの嬉しいよ。\n\n" + message;
   }
-
   if(name === "不破湊"){
-    const fuwaTopics = [];
+    let topic = "other";
 
     if(/仕事|残業|忙し|疲れ|大変/.test(text)){
-      fuwaTopics.push("work");
-    }
-    if(/カフェ|喫茶店|コーヒー|休日|お出かけ|旅行/.test(text)){
-      fuwaTopics.push("cafe");
-    }
-    if(/ゲーム|配信|アニメ|漫画|RPG/.test(text)){
-      fuwaTopics.push("game");
-    }
-    if(/音楽|歌|ライブ|曲/.test(text)){
-      fuwaTopics.push("music");
-    }
-
-    if(fuwaTopics.length === 0){
-      fuwaTopics.push("other");
+      topic = "work";
+    }else if(/カフェ|喫茶店|コーヒー|休日|お出かけ|旅行/.test(text)){
+      topic = "cafe";
+    }else if(/ゲーム|配信|アニメ|漫画|RPG/.test(text)){
+      topic = "game";
+    }else if(/音楽|歌|ライブ|曲/.test(text)){
+      topic = "music";
     }
 
     const fuwaMessages = {
-      work:
-        "毎日お疲れさま〜。ちゃんと息抜きできてる？無理せんといてな。",
-      cafe:
-        "休日は出かけたりするんやね。ええな〜。お気に入りの場所とかある？",
-      game:
-        "ゲーム好きなんやね。俺も好きやで〜。最近はどんなゲームしてるん？",
-      music:
-        "音楽好きなんや！普段どんな曲聴くの？俺も歌うの好きやから、気になるな〜。",
-      other:
-        "プロフィール見て気になったんよね。普段はどんな感じで過ごしてるん？"
+      work: "毎日お疲れさま〜。ちゃんと息抜きできてる？無理せんといてな。",
+      cafe: "休日は出かけたりするんやね。ええな〜。お気に入りの場所とかある？",
+      game: "ゲーム好きなんやね。俺も好きやで〜。最近はどんなゲームしてるん？",
+      music: "音楽好きなんや！普段どんな曲聴くの？俺も歌うの好きやから、気になるな〜。",
+      other: "プロフィール見て気になったんよね。普段はどんな感じで過ごしてるん？"
     };
-
-    message = fuwaTopics.slice(0, 2).map(function(topic){
-      return fuwaMessages[topic];
-    }).join("\n\n");
 
     return "不破湊です〜。マッチありがとう！\n\n" +
       "こういう出会いも面白いね。\n\n" +
-      message;
+      fuwaMessages[topic];
   }
-
   if(name === "ペパー"){
     if(/料理|自炊|食べ物|食べ歩き|スイーツ|甘いもの/.test(text)){
       message = "おっ、食べることが好きなのか！どんな料理が好きなんだ？オレ、料理するのも好きなんだ。";
