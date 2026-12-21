@@ -1360,7 +1360,66 @@ function getNProfileFirstReplySet(){
     ]
   };
 }
+function getKoyamaProfileFirstReplyChoices(){
+  var profileText = [
+    (state.playerProfile && state.playerProfile.intro) || "",
+    (state.playerProfile && state.playerProfile.likes) || ""
+  ].join(" ");
 
+  if(/仕事|残業|忙し|疲れ/.test(profileText)){
+    return [
+      "忙しいけど、休めるときはちゃんと休んでるよ！",
+      "疲れたときは好きなことをして気分転換してるかな",
+      "小山くんは忙しいとき、どうやって息抜きしてる？"
+    ];
+  }
+
+  if(/キャンプ|アウトドア|自然|旅行/.test(profileText)){
+    return [
+      "自然の中でのんびり過ごすのって好きだな！",
+      "最近はまだ行けてないけど、また出かけたいな",
+      "小山くんは最近どこか行った？"
+    ];
+  }
+
+  if(/音楽|歌|ライブ|曲|カラオケ/.test(profileText)){
+    return [
+      "最近は好きな曲を繰り返し聴いてるよ！",
+      "気分に合わせていろんな曲を聴くかな",
+      "小山くんは最近どんな音楽を聴いてる？"
+    ];
+  }
+
+  if(/ゲーム/.test(profileText)){
+    return [
+      "最近はゲームをする時間が楽しみなんだ！",
+      "好きなゲームをゆっくり進めてるよ",
+      "小山くんはどんなゲームが好き？"
+    ];
+  }
+
+  if(/映画/.test(profileText)){
+    return [
+      "最近は映画を観るのにハマってるよ！",
+      "気になる映画を見つけると、つい観ちゃうかな",
+      "小山くんは最近何か映画を観た？"
+    ];
+  }
+
+  if(/アニメ/.test(profileText)){
+    return [
+      "最近はアニメを観るのにハマってるよ！",
+      "好きな作品を見返すことも多いかな",
+      "小山くんはアニメも観る？"
+    ];
+  }
+
+  return [
+    "家でのんびり過ごすことが多いかな！",
+    "出かけるのが好き！いろんなところに行きたいな",
+    "そのときの気分次第かな〜。小山くんは？"
+  ];
+}
   function getProfileLinkedOpeningMessage(name){
   const profile = state.playerProfile || {};
   const text = [
