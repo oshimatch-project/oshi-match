@@ -3018,13 +3018,39 @@ if(name === "ペパー"){
     return;
   }
 
+  
   if(count === 0){
-    choices = [
-      "シゲって、手芸もするんだね。どんなものを作るの？",
-      "助っ人稼業って、どんなことをするの？",
-      "もんじゃ焼きとコーラが好きなんだね！"
-    ];
+    var shigekiProfileText =
+      String((state.playerProfile && state.playerProfile.intro) || "") + " " +
+      String((state.playerProfile && state.playerProfile.likes) || "");
+
+    if(/手芸|裁縫|編み物|ハンドメイド|ものづくり/.test(shigekiProfileText)){
+      choices = [
+        "シゲはどんなものを作ることが多いの？",
+        "手芸はいつ頃から好きなの？",
+        "作ったものは自分で使うことが多い？"
+      ];
+    }else if(/料理|食べ物|もんじゃ|コーラ|グルメ/.test(shigekiProfileText)){
+      choices = [
+        "シゲはどんな食べ物が好き？",
+        "最近食べておいしかったものってある？",
+        "シゲは料理をすることもあるの？"
+      ];
+    }else if(/旅行|休日|お出かけ|趣味/.test(shigekiProfileText)){
+      choices = [
+        "最近、新しく挑戦してみたことってある？",
+        "興味を持ったらすぐ行動するタイプ？",
+        "今いちばんやってみたいことは？"
+      ];
+    }else{
+      choices = [
+        "シゲは普段どんなことをして過ごしてるの？",
+        "休みの日は何をしてることが多い？",
+        "シゲの好きなもの、もっと聞いてみたいな。"
+      ];
+    }
   }else if(count === 1){
+
     choices = [
       "好きなことには、とことん夢中になるタイプ？",
       "興味を持ったことに挑戦するのって楽しそうだね。",
