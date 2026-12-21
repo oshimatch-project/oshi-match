@@ -2743,12 +2743,8 @@ else if(nReplyCount === 1){
     }).length;
 
     if(koyamaReplyCount === 0){
-      choices = [
-        "家でのんびり過ごすことが多いかな！",
-        "出かけるのが好き！いろんなところに行きたいな",
-        "そのときの気分次第かな〜。小山くんは？"
-      ];
-    }else if(koyamaReplyCount === 1){
+  choices = getKoyamaProfileFirstReplyChoices();
+}else if(koyamaReplyCount === 1){
       choices = [
         "シゲくんにもよろしく伝えてね（笑）",
         "小山くん、すごく楽しそうだね！",
