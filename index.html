@@ -2671,22 +2671,40 @@ if(name === "岡平健治"){
       return;
     }else if(!fuwaInviteExists){
       if(fuwaReplyCount === 0){
-        var fuwaProfileText = [
+                var fuwaProfileText = [
           state.playerProfile.intro || "",
           state.playerProfile.likes || ""
         ].join(" ");
 
-        if(/ゲーム|配信|アニメ|漫画|RPG/.test(fuwaProfileText)){
+        if(/仕事|残業|忙し|疲れ|大変/.test(fuwaProfileText)){
+          choices = [
+            "ちゃんと休めてるよ！湊くんは？",
+            "つい頑張りすぎちゃうかも。",
+            "湊くんも無理しないでね。"
+          ];
+        }else if(/カフェ|喫茶店|コーヒー|休日|お出かけ|旅行/.test(fuwaProfileText)){
+          choices = [
+            "お気に入りのカフェがあるよ！",
+            "休日はのんびり出かけることが多いかな。",
+            "湊くんはどんなお店が好き？"
+          ];
+        }else if(/ゲーム|配信|アニメ|漫画|RPG/.test(fuwaProfileText)){
           choices = [
             "RPGが好き！ストーリーを楽しむのが好きなんだ。",
             "対戦ゲームも好き！湊くんはどんなゲームするの？",
             "最近は忙しくてあまりできてないけど、ゲームの話は好き！"
           ];
+        }else if(/音楽|歌|ライブ|曲/.test(fuwaProfileText)){
+          choices = [
+            "いろんなジャンルを聴くよ！",
+            "お気に入りの曲があるんだ。",
+            "湊くんの歌も聴いてみたいな！"
+          ];
         }else{
           choices = [
-            "こちらこそ！よろしくね♡",
-            "湊くんとお話ししてみたかったの！",
-            "なんだか緊張しちゃうな。"
+            "普段は仕事したり、好きなことをして過ごしてるよ！",
+            "休みの日はのんびりしてることが多いかな。",
+            "湊くんは普段どんな感じで過ごしてるの？"
           ];
         }
       }else if(fuwaReplyCount === 1){
