@@ -3160,62 +3160,23 @@ if(name === "桐谷修二"){
     replyPanel.style.display = "none";
   }
 }
+
 if(name === "ペパー"){
-  var pepperCount = chat.filter(m => m.from === "me" && !m.event).length;
+  var pepperCount = chat.filter(function(m){
+    return m.from === "me" && !m.event;
+  }).length;
 
-    if(pepperCount === 0){
-    var pepperProfileText =
-      String((state.playerProfile && state.playerProfile.intro) || "") + " " +
-      String((state.playerProfile && state.playerProfile.likes) || "");
+  var pepperStep = getPepperConversation(pepperCount);
 
-    if(/料理|自炊|食べ物|食べ歩き|スイーツ|甘いもの/.test(pepperProfileText)){
-      choices = [
-        "料理が好きなんだね！得意料理はある？",
-        "おいしいものを食べると幸せになるよね",
-        "好きな食べ物かあ。ペパーは何が好き？"
-      ];
-    }else if(/犬|猫|動物|ポケモン/.test(pepperProfileText)){
-      choices = [
-        "ペパーはどんな動物が好き？",
-        "好きなポケモンっている？",
-        "動物と一緒にいると癒やされるよね"
-      ];
-    }else if(/旅行|休日|お出かけ|自然/.test(pepperProfileText)){
-      choices = [
-        "自然が多い場所だと、どこに行ってみたい？",
-        "休日は遠出することもあるの？",
-        "旅行先ではどんなことをするのが好き？"
-      ];
-    }else{
-      choices = [
-        "ペパーは普段どんなことをしてるの？",
-        "最近、何か夢中になってることはある？",
-        "ペパーの好きなものをもっと知りたいな"
-      ];
-    }
-  }else if(pepperCount === 1){
-    choices = [
-      "料理を好きになったきっかけは？",
-      "誰かに食べてもらうのも好き？",
-      "ペパーの手料理、食べてみたいな"
-    ];
-  }else if(pepperCount === 2){
-    choices = [
-      "いつも誰かのために頑張ってるんだね",
-      "ペパー自身のことも大切にしてね",
-      "たまには誰かに甘えてもいいんだよ"
-    ];
-  }else if(pepperCount === 3){
-    choices = [
-      "今度、一緒に料理してみたいな",
-      "ペパーとなら何を作っても楽しそう！",
-      "これからもいろんな話を聞かせてね"
-    ];
+  if(pepperStep){
+    choices = pepperStep.choices;
   }else{
+    choices = [];
     replyChoices.innerHTML = "";
     replyPanel.style.display = "none";
   }
 }
+
   if(name === "六道骸"){
   var mukuroCount = chat.filter(m => m.from === "me" && !m.event).length;
 
