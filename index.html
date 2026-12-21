@@ -4987,8 +4987,11 @@ koyamaChoices[0] = getKoyamaProfileFirstReplyChoices();
       from:"me",
       text:koyamaChoices[koyamaCount][index]
     });
-
     if(koyamaCount === 0){
+      chat.push({
+        from:"them",
+        text:getKoyamaProfileFirstReplyMessages()[index]
+      });
       chat.push({
         from:"them",
         text:"小山、まだスマホ見てんの？（笑）",
