@@ -2901,31 +2901,42 @@ else if(nReplyCount === 1){
 if(name === "桐谷修二"){
   var kiriyaCount = chat.filter(m => m.from === "me" && !m.event).length;
 
-  if(kiriyaCount === 0){
+  if(chat.some(m => m.event === "kiriya_done")){
+    choices = [];
+    replyChoices.innerHTML = "";
+    replyPanel.style.display = "none";
+  }else if(kiriyaCount === 0){
     choices = [
-      "桐谷くんって、いつもそんなに明るいの？",
-      "照れてるって聞くと、こっちまで照れるね笑",
-      "私もプロフィール見て気になってたよ！"
+      "家でのんびり過ごすことが多いかな",
+      "友達と出かけることが多いよ",
+      "好きなことをして過ごすのが好き！"
     ];
   }else if(kiriyaCount === 1){
     choices = [
-      "友達といるときも、こんな感じ？",
-      "意外と人見知りだったりする？",
-      "桐谷くんの素の部分も知りたいな"
+      "友達といるときは、やっぱり明るいタイプ？",
+      "みんなを楽しませるのが好きそうだね",
+      "仲のいい人にはどんな一面を見せるの？"
     ];
   }else if(kiriyaCount === 2){
     choices = [
-      "無理して明るくしなくてもいいんだよ",
-      "そういう話をしてくれて嬉しい",
-      "私の前では気を遣わなくていいからね"
+      "周りのことをよく見てるんだね",
+      "みんなに気を配るのって疲れない？",
+      "桐谷くん自身はどうしたいの？"
     ];
   }else if(kiriyaCount === 3){
     choices = [
-      "また桐谷くんと話したいな",
-      "今度はもっとゆっくり話そうよ",
-      "みんなの前とは違う桐谷くんも好きだよ"
+      "私の前では、そんなに気を回さなくてもいいよ",
+      "桐谷くんが楽しめることも一緒にしたいな",
+      "もっと気楽に話してくれたら嬉しい"
+    ];
+  }else if(kiriyaCount === 4){
+    choices = [
+      "今度は二人でゆっくり話してみたいな",
+      "桐谷くんのこと、もっと知りたいよ",
+      "今度は私が桐谷くんを楽しませたいな"
     ];
   }else{
+    choices = [];
     replyChoices.innerHTML = "";
     replyPanel.style.display = "none";
   }
