@@ -196,6 +196,35 @@ nav button{flex:1;font-size:12px;padding:12px 4px}
 </div>
   <button class="dark" onclick="showMatches()">マッチ一覧へ戻る</button>
 </section>
+<section id="finalChoiceScreen" class="hidden">
+  <h2>最後に選ぶ、たったひとりの人。</h2>
+  <p class="sub">20人との出会いを経て、あなたの心に残ったのは誰？</p>
+  <div class="card">
+    <button class="primary" onclick="chooseFinalOshi('五月雨空也')">五月雨空也を選ぶ♡</button>
+    <button class="primary" onclick="chooseFinalOshi('風真玲太')">風真玲太を選ぶ♡</button>
+    <button class="primary" onclick="chooseFinalOshi('不破湊')">不破湊を選ぶ♡</button>
+  </div>
+  <button class="dark" onclick="show('home')">ホームへ戻る</button>
+</section>
+
+<section id="endingScreen" class="hidden">
+  <h2 id="endingTitle"></h2>
+  <div class="card">
+    <p id="endingText" style="white-space:pre-line;line-height:1.9"></p>
+  </div>
+  <button class="primary" onclick="showReplayScreen()">次へ♡</button>
+</section>
+
+<section id="replayScreen" class="hidden">
+  <h2>もう一度、恋をする？♡</h2>
+  <p class="sub">あなたが出会った恋の記録。</p>
+  <div class="card">
+    <h3>エンディング回収記録</h3>
+    <p id="endingRecords" style="white-space:pre-line;line-height:1.9"></p>
+  </div>
+  <button class="primary" onclick="continueFromCheckpoint()">あの日の続きから♡</button>
+  <button class="secondary" onclick="startNewLove()">新しい恋を始める♡</button>
+</section>
 </main>
 <nav>
   <button class="secondary" onclick="show('home')">HOME</button>
