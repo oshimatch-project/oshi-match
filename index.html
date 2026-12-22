@@ -559,7 +559,26 @@ function showLikeNotice(count){
     notice.style.display = "none";
   }, 5000);
 }
+function showDMNotice(name){
+  var notice = document.getElementById("dmNotice");
+  if(!notice) return;
 
+  notice.innerHTML =
+    '<strong>新着DMが届きました♡</strong><br>' +
+    name + 'さんからメッセージが届いています。<br>' +
+    '<button class="secondary" onclick="openDM(\'' +
+    name + '\')">DMを見る♡</button>';
+
+  notice.style.display = "block";
+
+  if(window.dmNoticeTimer){
+    clearTimeout(window.dmNoticeTimer);
+  }
+
+  window.dmNoticeTimer = setTimeout(function(){
+    notice.style.display = "none";
+  }, 5000);
+}
 function unlockIncoming(showNotice){
   var stages = [
     {count:2, amount:1},
