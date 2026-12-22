@@ -465,7 +465,7 @@ function processScheduledDMs(){
   var scheduled = state.scheduledDMs || {};
   var now = Date.now();
   var changed = false;
-  var openedName = "";
+  var receivedNames = [];
 
   Object.keys(scheduled).forEach(function(name){
     var item = scheduled[name];
@@ -484,16 +484,16 @@ function processScheduledDMs(){
       return;
     }
 
-   if(!item.event || !item.text){
-  delete scheduled[name];
-  changed = true;
-  return;
-}
+    if(!item.event || !item.text){
+      delete scheduled[name];
+      changed = true;
+      return;
+    }
 
-var chat = state.chats[name] || [];
-var alreadyReceived = chat.some(function(message){
-  return message.event === item.event;
-});
+    var chat = state.chats[name] || [];
+    var alreadyReceived = chat.some(function(message){
+      return message.event === item.event;
+    });
 
     if(!alreadyReceived){
       chat.push({
@@ -504,10 +504,17 @@ var alreadyReceived = chat.some(function(message){
 
       state.chats[name] = chat;
 
+      if(!state.unreadDMs ||
+         typeof state.unreadDMs !== "object"){
+        state.unreadDMs = {};
+      }
+
       state.unreadDMs[name] =
         (Number(state.unreadDMs[name]) || 0) + 1;
 
-      openedName = name;
+      if(receivedNames.indexOf(name) === -1){
+        receivedNames.push(name);
+      }
     }
 
     delete scheduled[name];
@@ -521,25 +528,22 @@ var alreadyReceived = chat.some(function(message){
     var title = document.getElementById("dmTitle");
     var dmScreen = document.getElementById("dmScreen");
 
-    if(
-      openedName &&
-      dmScreen &&
-      !dmScreen.classList.contains("hidden") &&
-      title &&
-      title.textContent === openedName + "とのメッセージ"
-    ){
-      markDMRead(openedName);
-      renderChat(openedName);
-    }
+    receivedNames.forEach(function(name){
+      var isViewingThisDM =
+        dmScreen &&
+        !dmScreen.classList.contains("hidden") &&
+        title &&
+        title.textContent === name + "とのメッセージ";
+
+      if(isViewingThisDM){
+        markDMRead(name);
+        renderChat(name);
+      }else{
+        showDMNotice(name);
+      }
+    });
   }
 }
-
-setInterval(processScheduledDMs, 5000);
-document.addEventListener("visibilitychange", function(){
-  if(!document.hidden){
-    processScheduledDMs();
-  }
-});
 
 function showLikeNotice(count){
   var notice = document.getElementById("likeNotice");
