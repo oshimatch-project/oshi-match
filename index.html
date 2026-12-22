@@ -6964,6 +6964,11 @@ try {
   console.error("プロフィール表示エラー:", error);
 }
   bindScreenButtons();
+updateFinalChoiceButton();
+
+if(localStorage.getItem("oshiMatchCurrentEnding")){
+  showReplayScreen();
+}
 </script>
 
 </body>
