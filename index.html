@@ -330,7 +330,258 @@ if(!state.unreadDMs || typeof state.unreadDMs !== "object"){
   };
 }
   function save(){
- localStorage.setItem("oshiMatchSave",JSON.stringify(state));
+  localStorage.setItem("oshiMatchSave", JSON.stringify(state));
+  maybeCreateFinalChoiceSave();
+  updateFinalChoiceButton();
+}
+
+var finalOshiNames = [
+  "五月雨空也",
+  "榊ネス",
+  "岡平健治",
+  "不破湊",
+  "黒崎蘭丸",
+  "ひよこあにき",
+  "ななもり。",
+  "小山慶一郎",
+  "木手永四郎",
+  "手越祐也",
+  "フレッド・ウィーズリー",
+  "N",
+  "ジョージ・ウィーズリー",
+  "高杉晋助",
+  "桐谷修二",
+  "六道骸",
+  "佐藤成樹",
+  "ペパー",
+  "風真玲太",
+  "トラファルガー・ロー"
+];
+
+var finalOshiEvents = {
+  "五月雨空也": "kuya_date_epilogue",
+  "榊ネス": "ness_date_epilogue",
+  "岡平健治": "okahira_done",
+  "不破湊": "fuwa_date_epilogue",
+  "黒崎蘭丸": "ranmaru_done",
+  "ひよこあにき": "hiyoko_done",
+  "ななもり。": "nanamori_retired",
+  "小山慶一郎": "koyama_date_epilogue",
+  "木手永四郎": "kite_done",
+  "手越祐也": "tego_date_epilogue",
+  "フレッド・ウィーズリー": "fred_done",
+  "N": "n_date_epilogue",
+  "ジョージ・ウィーズリー": "george_done",
+  "高杉晋助": "takasugi_done",
+  "桐谷修二": "kiriya_done",
+  "六道骸": "mukuro_done",
+  "佐藤成樹": "shigeki_done",
+  "ペパー": "pepper_done",
+  "風真玲太": "reita_date_epilogue",
+  "トラファルガー・ロー": "law_done"
+};
+
+function hasCompletedAllExchanges(){
+  return finalOshiNames.every(function(name){
+    var chat = state.chats[name] || [];
+    var requiredEvent = finalOshiEvents[name];
+
+    return chat.some(function(message){
+      return message.event === requiredEvent;
+    });
+  });
+}
+
+function maybeCreateFinalChoiceSave(){
+  if(localStorage.getItem("oshiMatchFinalChoiceSave")) return;
+  if(!hasCompletedAllExchanges()) return;
+
+  localStorage.setItem(
+    "oshiMatchFinalChoiceSave",
+    JSON.stringify(state)
+  );
+}
+
+function updateFinalChoiceButton(){
+  var button = document.getElementById("finalChoiceHomeButton");
+  if(!button) return;
+
+  button.style.display =
+    localStorage.getItem("oshiMatchFinalChoiceSave")
+      ? "block"
+      : "none";
+}
+
+var finalOshiEndings = {
+  "五月雨空也": {
+    title: "五月雨空也 END",
+    text:
+      "最初は、こんなに長く話すことになるなんて思ってなかった。\n\n" +
+      "軽い気持ちで始めたやり取りが、いつの間にか毎日の楽しみになっていた。\n\n" +
+      "君といると、格好つけたいのに素直になってしまう。そんな自分も悪くないと思えるんだ。\n\n" +
+      "「これからも、俺の隣にいてよ。今度はアプリの中じゃなくて、ちゃんと隣でさ」\n\n" +
+      "少し照れた顔で笑う空也の手を、あなたはそっと握った。"
+  },
+
+  "風真玲太": {
+    title: "風真玲太 END",
+    text:
+      "誰にでも優しくしたい。そう思って過ごしてきた玲太が、あなたの前では少し違う顔を見せるようになった。\n\n" +
+      "一緒に過ごす時間が増えるほど、あなたに伝えたいことも増えていく。\n\n" +
+      "「これからは、誰にでも向ける笑顔じゃなくて、君だけに見せる顔も大切にしたい」\n\n" +
+      "そう言って差し出された手を取ると、玲太はほっとしたように笑った。\n\n" +
+      "二人の新しい毎日が、ここから始まる。"
+  },
+
+  "不破湊": {
+    title: "不破湊 END",
+    text:
+      "気楽に話せたら、それでええと思ってた。\n\n" +
+      "けど、気づいたら君からの連絡を待ってるし、何かあったら一番に話したくなってた。\n\n" +
+      "「なんやろな。君とおると、ほんま自然体でいられるんよ」\n\n" +
+      "少し照れくさそうに笑って、湊はあなたの手を取る。\n\n" +
+      "「これからも一緒におってな。楽しいこと、いっぱいしよ」\n\n" +
+      "その声に、あなたも笑顔でうなずいた。"
+  }
+};
+
+function showFinalChoice(){
+  if(!localStorage.getItem("oshiMatchFinalChoiceSave")){
+    alert("まだ最終推し選択は解放されていないよ。");
+    return;
+  }
+
+  show("finalChoiceScreen");
+}
+
+function chooseFinalOshi(name){
+  if(!finalOshiEndings[name]) return;
+
+  if(!localStorage.getItem("oshiMatchFinalChoiceSave")){
+    alert("セーブデータが見つからないよ。");
+    return;
+  }
+
+  var records = [];
+
+  try{
+    records = JSON.parse(
+      localStorage.getItem("oshiMatchEndingRecords")
+    ) || [];
+  }catch(e){
+    records = [];
+  }
+
+  if(!records.includes(name)){
+    records.push(name);
+  }
+
+  localStorage.setItem(
+    "oshiMatchEndingRecords",
+    JSON.stringify(records)
+  );
+
+  localStorage.setItem("oshiMatchCurrentEnding", name);
+
+  document.getElementById("endingTitle").textContent =
+    finalOshiEndings[name].title;
+
+  document.getElementById("endingText").textContent =
+    finalOshiEndings[name].text;
+
+  show("endingScreen");
+}
+
+function renderEndingRecords(){
+  var records = [];
+
+  try{
+    records = JSON.parse(
+      localStorage.getItem("oshiMatchEndingRecords")
+    ) || [];
+  }catch(e){
+    records = [];
+  }
+
+  var text = [
+    "五月雨空也",
+    "風真玲太",
+    "不破湊"
+  ].map(function(name){
+    return (records.includes(name) ? "♡ 回収済み　" : "□ 未回収　") + name;
+  });
+
+  var target = document.getElementById("endingRecords");
+  if(target) target.textContent = text.join("\n");
+}
+
+function showReplayScreen(){
+  renderEndingRecords();
+  show("replayScreen");
+}
+
+function continueFromCheckpoint(){
+  var checkpoint;
+
+  try{
+    checkpoint = JSON.parse(
+      localStorage.getItem("oshiMatchFinalChoiceSave")
+    );
+  }catch(e){
+    checkpoint = null;
+  }
+
+  if(!checkpoint || !checkpoint.chats){
+    alert("続きから再開できるセーブデータが見つからないよ。");
+    return;
+  }
+
+  state = checkpoint;
+
+  localStorage.setItem(
+    "oshiMatchSave",
+    JSON.stringify(state)
+  );
+
+  localStorage.removeItem("oshiMatchCurrentEnding");
+
+  showFinalChoice();
+}
+
+function createFreshLoveState(){
+  return {
+    sent: [],
+    incoming: incomingOrder.slice(0, 3),
+    matches: [],
+    chats: {},
+    current: 0,
+    unreadLikes: 0,
+    unreadDMs: {},
+    retired: [],
+    scheduledDMs: {},
+    playerProfile: {
+      name: "",
+      intro: "",
+      likes: "",
+      avatar: 0
+    }
+  };
+}
+
+function startNewLove(){
+  if(!confirm(
+    "プロフィールと恋愛の進行状況をリセットして、新しい恋を始める？\nエンディング回収記録は残るよ♡"
+  )){
+    return;
+  }
+
+  localStorage.removeItem("oshiMatchFinalChoiceSave");
+  localStorage.removeItem("oshiMatchCurrentEnding");
+
+  state = createFreshLoveState();
+
+  save();
+  openPlayerProfile(true);
 }
 function openPlayerProfile(startAfterSave){
   window.startAfterProfileSave = startAfterSave === true;
