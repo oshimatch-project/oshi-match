@@ -3867,8 +3867,9 @@ function replyDM(name, index){
       title.textContent === name + "とのメッセージ";
 
     if(!isViewingThisDM){
-      markDMUnread(name, 1);
-    }
+  markDMUnread(name, 1);
+  showDMNotice(name);
+}
 
     save();
 
