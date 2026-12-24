@@ -157,6 +157,32 @@ nav button{flex:1;font-size:12px;padding:12px 4px}
   <button class="primary" onclick="savePlayerProfile()">プロフィールを保存♡</button>
   <button class="dark" onclick="show('home')">ホームへ戻る</button>
 </section>
+  <section id="gettingStartedScreen" class="hidden">
+  <div class="card" style="text-align:center;padding:28px 20px">
+    <div style="font-size:36px">♡</div>
+    <h2>OSHI MATCH</h2>
+    <h2 style="font-size:19px">新しい出会いを、ここから。</h2>
+    <p class="sub">OSHI MATCHの使い方をご案内します。</p>
+  </div>
+
+  <div class="card">
+    <h3 style="color:#d66e91">♡ LIKEを送る</h3>
+    <p>気になる相手を見つけたら、LIKEを送ってみましょう。</p>
+
+    <h3 style="color:#d66e91">♡ マッチ成立</h3>
+    <p>お互いにLIKEを送ると、マッチ成立です。</p>
+
+    <h3 style="color:#d66e91">♡ メッセージを楽しむ</h3>
+    <p>マッチした相手との会話を楽しみましょう。</p>
+  </div>
+
+  <p style="text-align:center;line-height:1.8">
+    素敵な出会いがありますように♡
+  </p>
+
+  <button class="primary" style="width:100%"
+    onclick="finishGettingStarted()">はじめる♡</button>
+</section>
 <section id="discover" class="hidden">
   <h2>お相手を探す</h2>
   <p class="sub" id="progress"></p>
@@ -305,7 +331,28 @@ const profiles = [
 {name:"トラファルガー・ロー",tag:"静かな時間を大切に",desc:"トラファルガー・ローだ。医者をしている。大勢で騒ぐより、落ち着いて話せる方が性に合ってる。気が合うかどうかは、話してみてから判断させてもらう。",hobby:"医術・外科手術"}
 ];
 
-const incomingOrder = ["五月雨空也","風真玲太","不破湊","手越祐也","黒崎蘭丸","六道骸","N","ペパー","榊ネス","フレッド・ウィーズリー","桐谷修二","岡平健治","木手永四郎","ジョージ・ウィーズリー","小山慶一郎","高杉晋助","佐藤成樹","ひよこあにき","ななもり。","トラファルガー・ロー"];
+const incomingOrder = [
+  "手越祐也",
+  "黒崎蘭丸",
+  "六道骸",
+  "N",
+  "ペパー",
+  "榊ネス",
+  "フレッド・ウィーズリー",
+  "桐谷修二",
+  "岡平健治",
+  "五月雨空也",
+  "木手永四郎",
+  "風真玲太",
+  "不破湊",
+  "ジョージ・ウィーズリー",
+  "小山慶一郎",
+  "高杉晋助",
+  "佐藤成樹",
+  "ひよこあにき",
+  "ななもり。",
+  "トラファルガー・ロー"
+];
 
 let state;
 try{
@@ -329,6 +376,11 @@ if(!state.unreadDMs || typeof state.unreadDMs !== "object"){
     likes: ""
   };
 }
+  
+if(typeof state.onboardingPending !== "boolean"){
+  state.onboardingPending = false;
+}
+
   function save(){
   localStorage.setItem("oshiMatchSave", JSON.stringify(state));
   maybeCreateFinalChoiceSave();
@@ -555,6 +607,8 @@ function createFreshLoveState(){
     matches: [],
     chats: {},
     current: 0,
+    onboardingPending: true,
+    onboardingComplete: false,
     unreadLikes: 0,
     unreadDMs: {},
     retired: [],
@@ -583,8 +637,9 @@ function startNewLove(){
   state = createFreshLoveState();
 
   save();
-  openPlayerProfile(true);
+  openPlayerProfile();
 }
+
 function openPlayerProfile(startAfterSave){
   window.startAfterProfileSave = startAfterSave === true;
   const profile = state.playerProfile || {
@@ -644,16 +699,47 @@ function savePlayerProfile(){
       : 0
   };
 
-    save();
+  save();
   alert("プロフィールを保存したよ♡");
 
-  if(window.startAfterProfileSave){
-    window.startAfterProfileSave = false;
-    show("discover");
+  if(state.onboardingPending){
+    state.onboardingComplete = false;
+    save();
+    show("gettingStartedScreen");
   }else{
     show("home");
   }
 }
+
+  function showInitialLikeNotice(){
+  var notice = document.getElementById("likeNotice");
+  if(!notice) return;
+
+  notice.innerHTML =
+    '<strong>あなたにLIKEが届いています♡</strong><br>' +
+    '<p>あなたにLIKEを送った人が3人います♡</p>' +
+    '<button class="secondary" onclick="showLikes()">LIKEを見る♡</button>';
+
+  notice.style.display = "block";
+
+  if(window.likeNoticeTimer){
+    clearTimeout(window.likeNoticeTimer);
+  }
+
+  window.likeNoticeTimer = setTimeout(function(){
+    notice.style.display = "none";
+  }, 8000);
+}
+
+function finishGettingStarted(){
+  state.onboardingPending = false;
+  state.onboardingComplete = true;
+  save();
+
+  show("home");
+  showInitialLikeNotice();
+}
+
 function show(id){
   const target = document.getElementById(id);
 
@@ -869,7 +955,7 @@ function showDMNotice(name){
   }, 5000);
 }
 function unlockIncoming(showNotice){
-  var stages = [
+    var stages = [
     {count:2, amount:1},
     {count:4, amount:1},
     {count:6, amount:2},
@@ -6970,7 +7056,14 @@ updateFinalChoiceButton();
 
 if(localStorage.getItem("oshiMatchCurrentEnding")){
   showReplayScreen();
+}else if(state.onboardingPending){
+  if(String(state.playerProfile.name || "").trim()){
+    show("gettingStartedScreen");
+  }else{
+    openPlayerProfile();
+  }
 }
+
 </script>
 
 </body>
