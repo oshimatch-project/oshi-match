@@ -376,6 +376,11 @@ if(!state.unreadDMs || typeof state.unreadDMs !== "object"){
     likes: ""
   };
 }
+  
+if(typeof state.onboardingPending !== "boolean"){
+  state.onboardingPending = false;
+}
+
   function save(){
   localStorage.setItem("oshiMatchSave", JSON.stringify(state));
   maybeCreateFinalChoiceSave();
