@@ -7047,6 +7047,11 @@ updateFinalChoiceButton();
 
 if(localStorage.getItem("oshiMatchCurrentEnding")){
   showReplayScreen();
+}else if(
+  state.onboardingComplete === false &&
+  String(state.playerProfile.name || "").trim()
+){
+  show("gettingStartedScreen");
 }
 </script>
 
