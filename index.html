@@ -702,8 +702,7 @@ function savePlayerProfile(){
   save();
   alert("プロフィールを保存したよ♡");
 
-  if(window.startAfterProfileSave){
-    window.startAfterProfileSave = false;
+  if(state.onboardingPending){
     state.onboardingComplete = false;
     save();
     show("gettingStartedScreen");
@@ -711,6 +710,7 @@ function savePlayerProfile(){
     show("home");
   }
 }
+
   function showInitialLikeNotice(){
   var notice = document.getElementById("likeNotice");
   if(!notice) return;
