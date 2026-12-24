@@ -703,6 +703,33 @@ function savePlayerProfile(){
     show("home");
   }
 }
+  function showInitialLikeNotice(){
+  var notice = document.getElementById("likeNotice");
+  if(!notice) return;
+
+  notice.innerHTML =
+    '<strong>あなたにLIKEが届いています♡</strong><br>' +
+    '<p>あなたにLIKEを送った人が3人います♡</p>' +
+    '<button class="secondary" onclick="showLikes()">LIKEを見る♡</button>';
+
+  notice.style.display = "block";
+
+  if(window.likeNoticeTimer){
+    clearTimeout(window.likeNoticeTimer);
+  }
+
+  window.likeNoticeTimer = setTimeout(function(){
+    notice.style.display = "none";
+  }, 8000);
+}
+
+function finishGettingStarted(){
+  state.onboardingComplete = true;
+  save();
+
+  show("home");
+  showInitialLikeNotice();
+}
 function show(id){
   const target = document.getElementById(id);
 
