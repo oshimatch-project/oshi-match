@@ -359,7 +359,15 @@ try{
  state=JSON.parse(localStorage.getItem("oshiMatchSave"));
 }catch(e){}
 if(!state || !Array.isArray(state.sent) || !Array.isArray(state.incoming)){
- state={sent:[],incoming:incomingOrder.slice(0,3),matches:[],chats:{},current:0};
+  state={
+    sent:[],
+    incoming:incomingOrder.slice(0,3),
+    matches:[],
+    chats:{},
+    current:0,
+    onboardingPending:true,
+    onboardingComplete:false
+  };
 }
 if(!state.matches)state.matches=[];
 if(!state.chats)state.chats={};
