@@ -732,12 +732,14 @@ function savePlayerProfile(){
 }
 
 function finishGettingStarted(){
+  state.onboardingPending = false;
   state.onboardingComplete = true;
   save();
 
   show("home");
   showInitialLikeNotice();
 }
+
 function show(id){
   const target = document.getElementById(id);
 
