@@ -632,8 +632,9 @@ function startNewLove(){
   state = createFreshLoveState();
 
   save();
-  openPlayerProfile(true);
+  openPlayerProfile();
 }
+
 function openPlayerProfile(startAfterSave){
   window.startAfterProfileSave = startAfterSave === true;
   const profile = state.playerProfile || {
