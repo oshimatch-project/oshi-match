@@ -691,12 +691,14 @@ function savePlayerProfile(){
       : 0
   };
 
-    save();
+  save();
   alert("プロフィールを保存したよ♡");
 
   if(window.startAfterProfileSave){
     window.startAfterProfileSave = false;
-    show("discover");
+    state.onboardingComplete = false;
+    save();
+    show("gettingStartedScreen");
   }else{
     show("home");
   }
