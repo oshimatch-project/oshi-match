@@ -7071,17 +7071,17 @@ try {
 }
   bindScreenButtons();
 updateFinalChoiceButton();
-
 if(localStorage.getItem("oshiMatchCurrentEnding")){
   showReplayScreen();
 }else if(state.onboardingPending){
   if(String(state.playerProfile.name || "").trim()){
     show("gettingStartedScreen");
   }else{
-    openPlayerProfile();
+    show("welcomeScreen");
   }
+}else{
+  show("home");
 }
-
 </script>
 
 </body>
