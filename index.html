@@ -7070,7 +7070,9 @@ Object.assign(window, {
 // 予約DMを確認し、期限が来たら届ける
 processScheduledDMs();
 setInterval(processScheduledDMs, 5000);
-try {
+processPendingDMReplies();
+setInterval(processPendingDMReplies, 500);
+  try {
   unlockIncoming(false);
   renderLikeBadge();
 renderDMBadge();
