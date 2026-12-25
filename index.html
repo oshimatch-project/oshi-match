@@ -719,16 +719,20 @@ function savePlayerProfile(){
     notice.style.display = "none";
   }, 8000);
 }
-
 function finishGettingStarted(){
   state.onboardingPending = false;
   state.onboardingComplete = true;
-  save();
 
+  state.unreadLikes = Math.max(
+    Number(state.unreadLikes) || 0,
+    state.incoming.length
+  );
+
+  save();
   show("home");
+  renderLikeBadge();
   showInitialLikeNotice();
 }
-
 function show(id){
   const target = document.getElementById(id);
 
