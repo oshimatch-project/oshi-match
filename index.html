@@ -4115,6 +4115,80 @@ function openDMReplyChoices(){
   save();
   renderChat(name);
 }
+function processPendingDMReplies(){
+  var queues = state.dmReplyQueue || {};
+  var now = Date.now();
+
+  Object.keys(queues).forEach(function(name){
+    var queue = queues[name];
+
+    if(!queue || !Array.isArray(queue.messages)){
+      delete queues[name];
+      if(state.dmReplyPending) delete state.dmReplyPending[name];
+      save();
+      return;
+    }
+
+    if(queue.nextAt > now) return;
+
+    var chat = state.chats[name] || [];
+    state.chats[name] = chat;
+
+    if(queue.nextIndex < queue.messages.length){
+      var message = queue.messages[queue.nextIndex];
+      chat.push(message);
+      queue.nextIndex++;
+
+      var title = document.getElementById("dmTitle");
+      var dmScreen = document.getElementById("dmScreen");
+      var isViewingThisDM =
+        dmScreen &&
+        !dmScreen.classList.contains("hidden") &&
+        title &&
+        title.textContent === name + "とのメッセージ";
+
+      if(!isViewingThisDM){
+        if(!state.unreadDMs || typeof state.unreadDMs !== "object"){
+          state.unreadDMs = {};
+        }
+
+        state.unreadDMs[name] =
+          (Number(state.unreadDMs[name]) || 0) + 1;
+
+        showDMNotice(name);
+      }
+
+      if(queue.nextIndex < queue.messages.length){
+        queue.nextAt = Date.now() + 1000;
+      }else{
+        if(queue.finalMessage){
+          if(!state.scheduledDMs){
+            state.scheduledDMs = {};
+          }
+
+          state.scheduledDMs[name] = {
+            at: Date.now() + 60000,
+            event: queue.finalMessage.event,
+            text: queue.finalMessage.text
+          };
+        }
+
+        delete queues[name];
+
+        if(state.dmReplyPending){
+          delete state.dmReplyPending[name];
+        }
+      }
+
+      save();
+      renderDMBadge();
+
+      if(isViewingThisDM){
+        renderChat(name);
+      }
+    }
+  });
+}
 
 function replyDM(name, index){
   var chat = state.chats[name] || [];
@@ -4122,6 +4196,10 @@ function replyDM(name, index){
 
   if(!state.dmReplyPending){
     state.dmReplyPending = {};
+  }
+
+  if(!state.dmReplyQueue){
+    state.dmReplyQueue = {};
   }
 
   if(state.dmReplyPending[name]) return;
@@ -4132,8 +4210,7 @@ function replyDM(name, index){
   var delayedFinalMessage = null;
   var originalPush = chat.push;
   var originalSave = save;
-  // 相手からの返答だけ一時的に預かる
-  // ななもり。の退会イベントでは自分の発言も順番に届ける
+
   var nanaCountBeforeReply = chat.filter(function(m){
     return m.from === "me" && !m.event;
   }).length;
@@ -4152,9 +4229,10 @@ function replyDM(name, index){
       delayedMessages.push(message);
       return chat.length + delayedMessages.length;
     }
+
     return originalPush.call(chat, message);
   };
-  // 返答が届くまでは保存を待つ
+
   save = function(){};
 
   try{
@@ -4164,7 +4242,6 @@ function replyDM(name, index){
     save = originalSave;
   }
 
-  // 岡平健治：既存の締めメッセージだけ取り分ける
   if(name === "岡平健治"){
     for(var i = delayedMessages.length - 1; i >= 0; i--){
       if(delayedMessages[i].event === "okahira_done"){
@@ -4173,7 +4250,6 @@ function replyDM(name, index){
       }
     }
 
-    // 以前のテスト用予約が残っていたら取り消す
     if(
       state.scheduledDMs &&
       state.scheduledDMs[name] &&
@@ -4183,7 +4259,6 @@ function replyDM(name, index){
     }
   }
 
-  // N：既存のエピローグだけ時間差で届ける
   if(name === "N"){
     for(var i = delayedMessages.length - 1; i >= 0; i--){
       if(delayedMessages[i].event === "n_date_epilogue"){
@@ -4193,7 +4268,6 @@ function replyDM(name, index){
     }
   }
 
-  // 小山慶一郎：既存のエピローグだけ時間差で届ける
   if(name === "小山慶一郎"){
     for(var i = delayedMessages.length - 1; i >= 0; i--){
       if(delayedMessages[i].event === "koyama_date_epilogue"){
@@ -4203,7 +4277,6 @@ function replyDM(name, index){
     }
   }
 
-  // 相手の返答がない特殊イベントはそのまま処理
   if(delayedMessages.length === 0){
     delete state.dmReplyPending[name];
     save();
@@ -4211,82 +4284,21 @@ function replyDM(name, index){
     return;
   }
 
-  // 返信待ちの間は入力欄と選択肢を隠す
   var replyPanel = document.getElementById("replyPanel");
   var composer = document.getElementById("dmComposer");
 
   if(replyPanel) replyPanel.style.display = "none";
   if(composer) composer.style.display = "none";
-  // 相手の返答を1通ずつ約1秒間隔で表示
-  var messageIndex = 0;
 
-  function deliverNextMessage(){
-    if(messageIndex >= delayedMessages.length){
-      // 最後の通常メッセージから1分後のエピローグを予約
-      if(delayedFinalMessage){
-        if(!state.scheduledDMs){
-          state.scheduledDMs = {};
-        }
+  state.dmReplyQueue[name] = {
+    messages: delayedMessages,
+    nextIndex: 0,
+    nextAt: Date.now() + 900,
+    finalMessage: delayedFinalMessage
+  };
 
-        state.scheduledDMs[name] = {
-          at: Date.now() + 60000,
-          event: delayedFinalMessage.event,
-          text: delayedFinalMessage.text
-        };
-      }
-
-      delete state.dmReplyPending[name];
-
-      save();
-
-      var title = document.getElementById("dmTitle");
-      var dmScreen = document.getElementById("dmScreen");
-      var isViewingThisDM =
-        dmScreen &&
-        !dmScreen.classList.contains("hidden") &&
-        title &&
-        title.textContent === name + "とのメッセージ";
-
-      if(isViewingThisDM){
-        renderChat(name);
-      }
-
-      return;
-    }
-
-    var message = delayedMessages[messageIndex];
-    originalPush.call(chat, message);
-    messageIndex++;
-
-    var title = document.getElementById("dmTitle");
-    var dmScreen = document.getElementById("dmScreen");
-    var isViewingThisDM =
-      dmScreen &&
-      !dmScreen.classList.contains("hidden") &&
-      title &&
-      title.textContent === name + "とのメッセージ";
-
-    if(!isViewingThisDM){
-  markDMUnread(name, 1);
-  showDMNotice(name);
+  save();
 }
-
-    save();
-
-    if(isViewingThisDM){
-      renderChat(name);
-    }
-
-    if(messageIndex < delayedMessages.length){
-      setTimeout(deliverNextMessage, 1000);
-    }else{
-      deliverNextMessage();
-    }
-  }
-
-  setTimeout(deliverNextMessage, 900);
-}
-
 function replyDMImmediate(name, index){
   var chat = state.chats[name] || [];
   state.chats[name] = chat;
