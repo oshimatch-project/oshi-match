@@ -1016,32 +1016,70 @@ function unlockIncoming(showNotice){
   }
 }
 
-function renderProfile(){
- const p=profiles[state.current];
+function findNextDiscoverIndex(startIndex){
+  for(let i = 0; i < profiles.length; i++){
+    const index = (startIndex + i) % profiles.length;
+    const name = profiles[index].name;
 
- let hobbyHtml="";
- if(p.hobby){
-  hobbyHtml='<p class="sub">好きなこと：'+p.hobby+'</p>';
- }
+    if(!has(state.matches, name)){
+      return index;
+    }
+  }
 
- let likedHtml="";
- if(has(state.sent,p.name)){
-  likedHtml='<p class="sub">♡ LIKE済み</p>';
- }
-
- document.getElementById("profileCard").innerHTML=
-  '<div class="tag">'+p.tag+'</div>'+
-  '<div class="name">'+p.name+'</div>'+
-  '<p class="profile-text">'+p.desc+'</p>'+
-  hobbyHtml+
-  likedHtml;
-
- document.getElementById("progress").textContent=
-  "気になる相手を見つけてみよう♡";
+  return -1;
 }
+
+function renderProfile(){
+  const nextIndex = findNextDiscoverIndex(state.current);
+  const actions = document.querySelector("#discover .actions");
+  const card = document.getElementById("profileCard");
+  const progress = document.getElementById("progress");
+
+  if(nextIndex === -1){
+    card.innerHTML =
+      '<div style="text-align:center;padding:24px">' +
+      '<div style="font-size:42px">💗</div>' +
+      '<h2>すべての出会いがマッチングしました♡</h2>' +
+      '<p>気になる相手とのメッセージを楽しんでね。</p>' +
+      '</div>';
+
+    progress.textContent = "新しい出会いを楽しんでね♡";
+
+    if(actions) actions.style.display = "none";
+    return;
+  }
+
+  state.current = nextIndex;
+
+  if(actions) actions.style.display = "";
+
+  const p = profiles[state.current];
+
+  let hobbyHtml = "";
+  if(p.hobby){
+    hobbyHtml = '<p class="sub">好きなこと：'+p.hobby+'</p>';
+  }
+
+  let likedHtml = "";
+  if(has(state.sent,p.name)){
+    likedHtml = '<p class="sub">♡ LIKE済み</p>';
+  }
+
+  card.innerHTML =
+    '<div class="tag">'+p.tag+'</div>'+
+    '<div class="name">'+p.name+'</div>'+
+    '<p class="profile-text">'+p.desc+'</p>'+
+    hobbyHtml+
+    likedHtml;
+
+  progress.textContent =
+    "気になる相手を見つけてみよう♡";
+}
+
 function nextProfile(){
- state.current=(state.current+1)%profiles.length;
- save();renderProfile();
+  state.current = (state.current + 1) % profiles.length;
+  save();
+  renderProfile();
 }
 
 function likeProfile(){
