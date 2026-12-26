@@ -1074,7 +1074,6 @@ function findNextDiscoverIndex(startIndex){
 
   return -1;
 }
-
 function renderProfile(){
   const nextIndex = findNextDiscoverIndex(state.current);
   const actions = document.querySelector("#discover .actions");
@@ -1101,6 +1100,14 @@ function renderProfile(){
 
   const p = profiles[state.current];
 
+  let photoHtml = "";
+  if(Array.isArray(p.photos) && p.photos.length > 0){
+    photoHtml =
+      '<img class="profile-main-photo" src="' +
+      p.photos[0] +
+      '" alt="' + p.name + 'のプロフィール写真">';
+  }
+
   let hobbyHtml = "";
   if(p.hobby){
     hobbyHtml = '<p class="sub">好きなこと：'+p.hobby+'</p>';
@@ -1111,7 +1118,8 @@ function renderProfile(){
     likedHtml = '<p class="sub">♡ LIKE済み</p>';
   }
 
-    card.innerHTML =
+  card.innerHTML =
+    photoHtml +
     '<div class="name">'+p.name+'</div>'+
     '<p class="profile-text">'+p.desc+'</p>'+
     hobbyHtml+
@@ -1120,7 +1128,6 @@ function renderProfile(){
   progress.textContent =
     "気になる相手を見つけてみよう♡";
 }
-
 function nextProfile(){
   state.current = (state.current + 1) % profiles.length;
   save();
