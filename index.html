@@ -100,10 +100,51 @@ nav button{flex:1;font-size:12px;padding:12px 4px}
   vertical-align:middle;
 }
 
-  input{width:100%;padding:13px;border:1px solid #e9ccd7;border-radius:14px;font-size:16px}
+  
+input{width:100%;padding:13px;border:1px solid #e9ccd7;border-radius:14px;font-size:16px}
 textarea,select{font-size:16px}
+
+/* プレイヤープロフィール画面 */
+#playerProfileScreen label{
+  display:block;
+  margin-bottom:8px;
+  color:#795968;
+  font-weight:bold;
+  font-size:15px;
+}
+
+#playerProfileScreen .card{
+  border:1px solid #f5e3eb;
+}
+
+#playerProfileScreen textarea{
+  display:block;
+  width:100%;
+  padding:14px;
+  border:1px solid #e9ccd7;
+  border-radius:14px;
+  background:#fffafd;
+  color:#493d45;
+  line-height:1.8;
+  resize:vertical;
+  min-height:110px;
+}
+
+#playerProfileScreen textarea:focus,
+#playerProfileScreen input:focus{
+  outline:none;
+  border-color:#ed8eaa;
+  box-shadow:0 0 0 3px #ed8eaa22;
+}
+
+#playerProfileScreen .small{
+  line-height:1.7;
+  margin:5px 0 10px;
+}
+
 .actions{display:flex;justify-content:center;gap:12px;margin:20px 0}
 .small{font-size:12px;color:#9c8490}
+
 </style>
 </head>
 <body>
