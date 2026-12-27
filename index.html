@@ -1413,6 +1413,104 @@ function renderProfile(){
   progress.textContent =
     "気になる相手を見つけてみよう♡";
 }
+  
+function initDiscoverSwipe(){
+  const card = document.getElementById("profileCard");
+  if(!card || card.dataset.swipeReady === "true") return;
+
+  card.dataset.swipeReady = "true";
+
+  let startX = 0;
+  let startY = 0;
+  let currentX = 0;
+  let dragging = false;
+  let activePointerId = null;
+  let swipeLocked = false;
+
+  card.addEventListener("pointerdown", function(event){
+    if(swipeLocked) return;
+    if(event.pointerType === "mouse") return;
+    if(event.target.closest("button, a, input, textarea, select")) return;
+
+    startX = event.clientX;
+    startY = event.clientY;
+    currentX = 0;
+    dragging = true;
+    activePointerId = event.pointerId;
+
+    card.style.transition = "none";
+    card.setPointerCapture(event.pointerId);
+  });
+
+  card.addEventListener("pointermove", function(event){
+    if(!dragging || event.pointerId !== activePointerId) return;
+
+    const dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+
+    if(Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+
+    event.preventDefault();
+
+    currentX = dx;
+    card.style.transform =
+      "translateX(" + dx + "px) rotate(" + (dx * 0.035) + "deg)";
+  });
+
+  function finishSwipe(event){
+    if(!dragging || event.pointerId !== activePointerId) return;
+
+    dragging = false;
+    activePointerId = null;
+
+    const dx = currentX;
+    const threshold = 90;
+
+    card.style.transition = "";
+
+    if(Math.abs(dx) >= threshold){
+      swipeLocked = true;
+
+      if(dx > 0){
+        card.classList.add("swipe-like");
+
+        setTimeout(function(){
+          card.classList.remove("swipe-like");
+          card.style.transform = "";
+          likeProfile();
+          swipeLocked = false;
+        }, 220);
+
+      }else{
+        card.classList.add("swipe-pass");
+
+        setTimeout(function(){
+          card.classList.remove("swipe-pass");
+          card.style.transform = "";
+          nextProfile();
+          swipeLocked = false;
+        }, 220);
+      }
+
+    }else{
+      card.style.transform = "";
+    }
+
+    currentX = 0;
+  }
+
+  card.addEventListener("pointerup", finishSwipe);
+  card.addEventListener("pointercancel", function(event){
+    if(!dragging || event.pointerId !== activePointerId) return;
+
+    dragging = false;
+    activePointerId = null;
+    currentX = 0;
+    card.style.transition = "";
+    card.style.transform = "";
+  });
+}
+
 function nextProfile(){
   state.current = (state.current + 1) % profiles.length;
   save();
