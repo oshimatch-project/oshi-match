@@ -6,152 +6,422 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OSHI MATCH</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#fff7fa;color:#493d45;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
-header{background:#ed8eaa;color:white;text-align:center;padding:18px;font-size:22px;font-weight:bold;letter-spacing:2px}
-main{max-width:520px;margin:auto;padding:18px}
-h2{color:#d66e91;font-size:21px}
-.sub{color:#987d89;font-size:13px}
-.card{background:white;border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 3px 14px #e9cbd533}
-.name{font-size:25px;font-weight:bold;margin:8px 0}
-.tag{display:inline-block;background:#fff0f5;color:#d66e91;border-radius:20px;padding:5px 12px;font-size:12px}
-.profile-text{line-height:1.8;white-space:pre-wrap}
-button{border:0;border-radius:24px;padding:13px 18px;font-size:15px;font-weight:bold;cursor:pointer;margin:5px 3px}
-.primary{background:#ed8eaa;color:white}
-.secondary{background:#fff0f5;color:#cb6b8c}
-.dark{background:#74616d;color:white}
-button:disabled{opacity:.4}
-nav{display:flex;gap:7px;position:sticky;bottom:0;background:#fff7fa;padding:10px 0}
-nav button{flex:1;font-size:12px;padding:12px 4px}
-.hidden{display:none!important}
-.item{border-bottom:1px solid #f4e5eb;padding:13px 3px}
-.item:last-child{border:0}
-.chat{
-  max-width:82%;
-  padding:12px 15px;
-  margin:10px 0;
-  border-radius:18px;
-  line-height:1.7;
-  overflow-wrap:anywhere;
+* {
+  box-sizing: border-box;
 }
 
-.mine{
-  background:#ffe5ee;
-  margin-left:auto;
-  border-radius:18px 18px 5px 18px;
-  position:relative;
+:root {
+  --cream: #fff6e5;
+  --cream-light: #fffaf2;
+  --pink: #ff4d91;
+  --pink-light: #ffe0ec;
+  --purple: #b77af2;
+  --blue: #65aaf5;
+  --ink: #211b1b;
+  --muted: #827773;
+  --line: #252020;
+  --white: #fffefd;
 }
 
-.mine::after{
-  content:"";
-  position:absolute;
-  right:-7px;
-  bottom:3px;
-  width:14px;
-  height:14px;
-  background:#ffe5ee;
-  clip-path:polygon(0 0,100% 100%,0 75%);
+html {
+  min-height: 100%;
+  background: var(--cream);
 }
 
-.theirs{
-  background:#fff;
-  margin-right:auto;
-  border-radius:18px 18px 18px 5px;
-  position:relative;
-  box-shadow:0 2px 6px #e9cbd533;
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family:
+    "Noto Sans JP",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    sans-serif;
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(#e9d8bd 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
 }
 
-.theirs::after{
-  content:"";
-  position:absolute;
-  left:-7px;
-  bottom:3px;
-  width:14px;
-  height:14px;
-  background:#fff;
-  clip-path:polygon(100% 0,0 100%,100% 75%);
+header {
+  position: relative;
+  z-index: 5;
+  background: var(--cream);
+  color: var(--ink);
+  text-align: center;
+  padding: 22px 16px;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
-.dm-composer{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  background:#fff;
-  border:1px solid #edcbd8;
-  border-radius:28px;
-  padding:13px 18px;
-  margin:14px 0;
-  color:#987d89;
-  cursor:pointer;
-  box-shadow:0 2px 8px #e9cbd533;
+main {
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+  padding: 14px 18px 30px;
 }
 
-.dm-badge{
-  display:none;
-  min-width:18px;
-  height:18px;
-  padding:0 5px;
-  border-radius:10px;
-  background:#e84b72;
-  color:#fff;
-  font-size:11px;
-  line-height:18px;
-  margin-left:3px;
-  vertical-align:middle;
+h2 {
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1px;
 }
 
-  
-input{width:100%;padding:13px;border:1px solid #e9ccd7;border-radius:14px;font-size:16px}
-textarea,select{font-size:16px}
-
-/* プレイヤープロフィール画面 */
-#playerProfileScreen label{
-  display:block;
-  margin-bottom:8px;
-  color:#795968;
-  font-weight:bold;
-  font-size:15px;
+h3 {
+  font-weight: 800;
 }
 
-#playerProfileScreen .card{
-  border:1px solid #f5e3eb;
+p {
+  line-height: 1.85;
 }
 
-#playerProfileScreen textarea{
-  display:block;
-  width:100%;
-  padding:14px;
-  border:1px solid #e9ccd7;
-  border-radius:14px;
-  background:#fffafd;
-  color:#493d45;
-  line-height:1.8;
-  resize:vertical;
-  min-height:110px;
+.sub {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card {
+  background: var(--white);
+  border: 2px solid var(--line);
+  border-radius: 5px;
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: 5px 6px 0 var(--line);
+}
+
+.name {
+  font-size: 27px;
+  font-weight: 900;
+  margin: 12px 0;
+  letter-spacing: 1px;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--pink);
+  color: white;
+  border: 2px solid var(--line);
+  border-radius: 30px;
+  padding: 5px 13px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.profile-text {
+  line-height: 1.95;
+  white-space: pre-wrap;
+  font-size: 15px;
+}
+
+button {
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 13px 19px;
+  font-size: 15px;
+  font-weight: 850;
+  letter-spacing: .3px;
+  cursor: pointer;
+  margin: 5px 3px;
+  box-shadow: 3px 4px 0 var(--line);
+  transition: transform .15s ease, box-shadow .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+  transform: translate(2px, 3px);
+  box-shadow: 1px 1px 0 var(--line);
+}
+
+.primary {
+  background: linear-gradient(
+    110deg,
+    #ff4d91 0%,
+    #c16de9 55%,
+    #65aaf5 100%
+  );
+  color: white;
+}
+
+.secondary {
+  background: white;
+  color: var(--ink);
+}
+
+.dark {
+  background: var(--ink);
+  color: white;
+}
+
+button:disabled {
+  opacity: .4;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 13px;
+  border: 1.5px solid #d9c9c3;
+  border-radius: 12px;
+  background: white;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+textarea,
+select {
+  font-size: 16px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px #b77af233;
+}
+
+nav {
+  display: flex;
+  gap: 7px;
+  position: fixed;
+  z-index: 100;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255, 250, 242, .96);
+  border-top: 1px solid #eadbcf;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+nav button {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 3px;
+  font-size: 12px;
+  border-width: 1.5px;
+  box-shadow: 2px 2px 0 var(--line);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.item {
+  border-bottom: 1px solid #eee2da;
+  padding: 14px 3px;
+}
+
+.item:last-child {
+  border: 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 探す：プロフィールカード */
+#discover #profileCard {
+  position: relative;
+  background: var(--white);
+  border: 3px solid var(--line);
+  border-radius: 4px;
+  padding: 14px;
+  box-shadow: 7px 8px 0 var(--line);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+}
+
+#discover #profileCard .name {
+  font-size: 29px;
+}
+
+.profile-main-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  border: 3px solid var(--line);
+  border-radius: 2px;
+  margin-bottom: 16px;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+#discover .actions button {
+  min-width: 120px;
+  min-height: 54px;
+  font-size: 17px;
+}
+
+#discover .actions .secondary {
+  color: var(--blue);
+}
+
+#discover .actions .primary {
+  color: white;
+}
+
+/* プレイヤープロフィール */
+#playerProfileScreen label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-weight: bold;
+  font-size: 15px;
+}
+
+#playerProfileScreen .card {
+  border: 2px solid var(--line);
+}
+
+#playerProfileScreen textarea {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d9c9c3;
+  border-radius: 12px;
+  background: #fffefd;
+  color: var(--ink);
+  line-height: 1.8;
+  resize: vertical;
+  min-height: 110px;
 }
 
 #playerProfileScreen textarea:focus,
-#playerProfileScreen input:focus{
-  outline:none;
-  border-color:#ed8eaa;
-  box-shadow:0 0 0 3px #ed8eaa22;
+#playerProfileScreen input:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px #b77af233;
 }
 
-#playerProfileScreen .small{
-  line-height:1.7;
-  margin:5px 0 10px;
+#playerProfileScreen .small {
+  line-height: 1.7;
+  margin: 5px 0 10px;
 }
 
-.actions{display:flex;justify-content:center;gap:12px;margin:20px 0}
-.small{font-size:12px;color:#9c8490}
-.profile-main-photo{
-  width:100%;
-  aspect-ratio:1 / 1;
-  object-fit:cover;
-  display:block;
-  border-radius:16px;
-  margin-bottom:16px;
+/* DM */
+.chat {
+  max-width: 82%;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border-radius: 18px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
+
+.mine {
+  background: linear-gradient(120deg, #ffe0ec, #f0e4ff);
+  margin-left: auto;
+  border-radius: 18px 18px 5px 18px;
+  position: relative;
+}
+
+.mine::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  bottom: 3px;
+  width: 14px;
+  height: 14px;
+  background: #f0e4ff;
+  clip-path: polygon(0 0,100% 100%,0 75%);
+}
+
+.theirs {
+  background: white;
+  margin-right: auto;
+  border-radius: 18px 18px 18px 5px;
+  position: relative;
+  box-shadow: 0 2px 7px #00000012;
+}
+
+.theirs::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  bottom: 3px;
+  width: 14px;
+  height: 14px;
+  background: white;
+  clip-path: polygon(100% 0,0 100%,100% 75%);
+}
+
+.dm-composer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border: 1.5px solid #e2cbd7;
+  border-radius: 28px;
+  padding: 13px 18px;
+  margin: 14px 0;
+  color: var(--muted);
+  cursor: pointer;
+  box-shadow: 0 2px 8px #0000000c;
+}
+
+.dm-badge {
+  display: none;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--pink);
+  color: white;
+  font-size: 11px;
+  line-height: 18px;
+  margin-left: 3px;
+  vertical-align: middle;
+}
+
+/* 通知 */
+#likeNotice,
+#dmNotice {
+  border: 2px solid var(--ink) !important;
+  border-radius: 14px !important;
+  background: #fff7fb !important;
+  box-shadow: 4px 5px 0 var(--ink) !important;
+}
+
+/* 小さい画面 */
+@media (max-width: 380px) {
+  main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  #discover .actions {
+    gap: 7px;
+  }
+
+  #discover .actions button {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
 </style>
 </head>
 <body>
