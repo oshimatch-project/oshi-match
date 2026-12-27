@@ -437,6 +437,144 @@ nav button {
   }
 }
 
+/* ===== HOME・LIKE・MATCH・DM デザイン refresh ===== */
+
+/* HOME */
+#home > .card {
+  padding: 28px 20px !important;
+  border-width: 3px;
+  box-shadow: 7px 8px 0 var(--line);
+  background:
+    radial-gradient(circle at 100% 0%, #ffe0ec 0, transparent 34%),
+    var(--white);
+}
+
+#home > .card > div:first-child {
+  display: inline-flex;
+  width: 76px;
+  height: 76px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffe0ec, #e9ddff);
+  margin-bottom: 8px;
+}
+
+#home h2 {
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+#home .card button {
+  display: block;
+  width: 100%;
+  margin: 13px 0;
+  min-height: 50px;
+}
+
+#home .card button.primary {
+  min-height: 58px;
+  font-size: 17px;
+}
+
+#home > .small {
+  margin-top: 22px;
+}
+
+/* LIKE */
+#likesScreen > h2 {
+  margin: 25px 0 8px;
+  padding-left: 12px;
+  border-left: 5px solid var(--pink);
+}
+
+#likesScreen > h2:first-child {
+  margin-top: 8px;
+}
+
+#likesScreen > .sub {
+  margin-bottom: 18px;
+}
+
+#likesScreen #incomingList,
+#likesScreen #outgoingList {
+  padding: 15px;
+  border-width: 2px;
+  box-shadow: 4px 5px 0 var(--line);
+}
+
+#likesScreen .item {
+  padding: 16px 5px;
+  line-height: 1.8;
+}
+
+/* マッチ一覧 */
+#matchesScreen > h2 {
+  margin: 8px 0 20px;
+  padding-left: 12px;
+  border-left: 5px solid var(--purple);
+}
+
+#matchesScreen #matchesList {
+  padding: 15px;
+}
+
+#matchesScreen .item {
+  padding: 17px 5px;
+  line-height: 1.8;
+}
+
+/* DM */
+#dmScreen > h2 {
+  margin: 8px 0 20px;
+  padding-left: 12px;
+  border-left: 5px solid var(--blue);
+}
+
+#dmScreen #chatLog {
+  padding: 12px 4px;
+}
+
+#dmScreen .chat {
+  padding: 13px 16px;
+  font-size: 15px;
+  line-height: 1.85;
+  box-shadow: 2px 3px 0 #211b1b18;
+}
+
+#dmScreen #replyPanel {
+  border-width: 2px;
+  box-shadow: 4px 5px 0 var(--line);
+}
+
+#dmScreen #replyChoices button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  text-align: left;
+  line-height: 1.6;
+}
+
+/* 共通：画面下部の戻るボタン */
+#home > .card,
+#likesScreen,
+#matchesScreen,
+#dmScreen {
+  animation: screenFadeIn .25s ease both;
+}
+
+@keyframes screenFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 </style>
 </head>
 <body>
