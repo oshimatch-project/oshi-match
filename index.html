@@ -742,6 +742,116 @@ body:has(#gettingStartedScreen:not(.hidden)) nav {
   margin-top: 12px;
   min-height: 54px;
 }
+  
+/* ===== 最終選択・エンディング画面 ===== */
+
+/* 最終選択 */
+#finalChoiceScreen {
+  padding-top: 18px;
+  animation: screenFadeIn .3s ease both;
+}
+
+#finalChoiceScreen > h2 {
+  margin: 12px 0;
+  text-align: center;
+  line-height: 1.6;
+  font-size: 23px;
+  background: linear-gradient(100deg, #ff4d91, #a875e8, #65aaf5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#finalChoiceScreen > .sub {
+  text-align: center;
+  line-height: 1.9;
+  margin: 14px 4px 24px;
+}
+
+#finalChoiceScreen > .card {
+  padding: 24px 18px;
+  border-width: 3px;
+  box-shadow: 7px 8px 0 var(--line);
+  background:
+    radial-gradient(circle at 0% 0%, #ffe0ec 0, transparent 42%),
+    radial-gradient(circle at 100% 100%, #e8ddff 0, transparent 42%),
+    var(--white);
+}
+
+#finalChoiceScreen > .card button {
+  display: block;
+  width: 100%;
+  min-height: 58px;
+  margin: 14px 0;
+  font-size: 16px;
+  letter-spacing: .5px;
+}
+
+#finalChoiceScreen > .card button:nth-child(1) {
+  background: linear-gradient(110deg, #ff6b9d, #ff9bb9);
+}
+
+#finalChoiceScreen > .card button:nth-child(2) {
+  background: linear-gradient(110deg, #9b7bea, #75a8f5);
+}
+
+#finalChoiceScreen > .card button:nth-child(3) {
+  background: linear-gradient(110deg, #b77af2, #e28cce);
+}
+
+#finalChoiceScreen > button.dark {
+  display: block;
+  width: 100%;
+  margin-top: 22px;
+}
+
+/* エンディング */
+#endingScreen {
+  padding-top: 22px;
+  animation: screenFadeIn .45s ease both;
+}
+
+#endingScreen > h2 {
+  margin: 12px 0 24px;
+  padding: 0 6px;
+  text-align: center;
+  font-size: 24px;
+  line-height: 1.65;
+  letter-spacing: 1px;
+  color: #a65ebc;
+}
+
+#endingScreen > .card {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 22px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 5% 0%, #ffe0ec 0, transparent 38%),
+    radial-gradient(circle at 100% 100%, #e7ddff 0, transparent 42%),
+    var(--white);
+  box-shadow: 6px 7px 0 var(--line);
+}
+
+#endingScreen #endingText {
+  position: relative;
+  margin: 0;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 2.1 !important;
+  letter-spacing: .3px;
+  overflow-wrap: anywhere;
+}
+
+#endingScreen > button.primary {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  margin: 28px 0 12px;
+  font-size: 17px;
+}
+
 </style>
 </head>
 <body>
