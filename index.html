@@ -575,6 +575,13 @@ nav button {
   }
 }
 
+/* タイトル・プロフィール・チュートリアルでは下部ナビを隠す */
+body:has(#welcomeScreen:not(.hidden)) nav,
+body:has(#playerProfileScreen:not(.hidden)) nav,
+body:has(#gettingStartedScreen:not(.hidden)) nav {
+  display: none;
+}
+
 </style>
 </head>
 <body>
