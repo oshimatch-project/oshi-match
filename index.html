@@ -1490,13 +1490,18 @@ function findNextDiscoverIndex(startIndex){
     const index = (startIndex + i) % profiles.length;
     const name = profiles[index].name;
 
-    if(!has(state.matches, name)){
+    // 自分からLIKE済み、またはマッチ済みの相手は除外
+    if(
+      !has(state.sent, name) &&
+      !has(state.matches, name)
+    ){
       return index;
     }
   }
 
   return -1;
 }
+
 function renderProfile(){
   const nextIndex = findNextDiscoverIndex(state.current);
   const actions = document.querySelector("#discover .actions");
