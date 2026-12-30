@@ -1621,6 +1621,12 @@ function savePlayerProfile(){
   }else{
     show("home");
   }
+  if(
+  localStorage.getItem("oshiMatchFinalChoiceSave") &&
+  !localStorage.getItem("oshiMatchCurrentEnding")
+){
+  showFinalChoiceNotice();
+}
 }
 
   function showInitialLikeNotice(){
