@@ -1042,6 +1042,71 @@ body:has(#gettingStartedScreen:not(.hidden)) nav {
     transform: translateY(0) scale(1);
   }
 }
+  /* OSHI MATCH ブランドロゴ */
+.brand-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 22px 16px;
+  font-size: 25px;
+  font-weight: 1000;
+  letter-spacing: 1px;
+}
+
+.brand-oshi {
+  color: var(--ink);
+  font-weight: 1000;
+  letter-spacing: 1px;
+}
+
+.brand-match {
+  color: var(--pink);
+  font-weight: 1000;
+  letter-spacing: 1px;
+}
+
+.welcome-card {
+  text-align: center;
+  padding: 48px 22px !important;
+}
+
+.welcome-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(32px, 9vw, 43px);
+  font-weight: 1000;
+  letter-spacing: 1px;
+}
+
+.welcome-line {
+  width: 54px;
+  height: 5px;
+  margin: 18px auto 24px;
+  border-radius: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--pink),
+    var(--purple),
+    var(--blue)
+  );
+}
+
+.home-card {
+  text-align: center;
+}
+
+.home-brand {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 22px;
+  font-size: 23px;
+  font-weight: 1000;
+  letter-spacing: 1px;
+}
 </style>
 </head>
 <body>
