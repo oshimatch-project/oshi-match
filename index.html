@@ -1720,9 +1720,13 @@ function savePlayerProfile(){
   if(!notice) return;
 
   notice.innerHTML =
-    '<strong>あなたにLIKEが届いています♡</strong><br>' +
-    '<p>あなたにLIKEを送った人が3人います♡</p>' +
-    '<button class="secondary" onclick="showLikes()">LIKEを見る♡</button>';
+  '<div class="notice-heading">' +
+    '<span class="notice-icon">♡</span>' +
+    '<span>あなたにLIKEが届いています！</span>' +
+    '<span class="notice-label">NEW</span>' +
+  '</div>' +
+  '<p>あなたにLIKEを送った人が3人います。</p>' +
+  '<button class="secondary" onclick="showLikes()">LIKEを見る</button>';
 
   notice.style.display = "block";
 
