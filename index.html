@@ -1035,6 +1035,24 @@ body:has(#gettingStartedScreen:not(.hidden)) nav {
   border-radius:14px;padding:16px;text-align:center;
   box-shadow:0 4px 16px #0002;">
 </div>
+  <div id="finalChoiceNotice" class="special-one-overlay" style="display:none">
+  <div class="special-one-notice">
+    <div class="special-one-sparkle">♡ ✦ ♡</div>
+    <div class="special-one-label">A SPECIAL MOMENT</div>
+    <h2>YOUR SPECIAL ONE ♡</h2>
+    <p class="special-one-lead">あなたの特別な人を選びましょう。</p>
+    <p class="special-one-message">
+      これまでの出会いを重ねてきたあなたへ。<br>
+      これから恋人として一緒に過ごしたい相手を選ぶときが来ました。
+    </p>
+    <button class="primary" onclick="openFinalChoiceFromNotice()">
+      相手を選ぶ ♡
+    </button>
+    <button class="secondary" onclick="closeFinalChoiceNotice()">
+      あとで見る
+    </button>
+  </div>
+</div>
 <script>
 const profiles = [
 {name:"岡平健治",desc:"音楽が好きで、ずっと曲を作ったり歌ったりしています。音楽って不思議なもので、言葉にできない気持ちまで伝えてくれることがあるよね。そんな話も、ゆっくりできたら嬉しいです。",hobby:"作詞・作曲・弾き語り"},
