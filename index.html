@@ -1107,6 +1107,158 @@ body:has(#gettingStartedScreen:not(.hidden)) nav {
   font-weight: 1000;
   letter-spacing: 1px;
 }
+  
+/* ===== 探す画面・プロフィールカード refresh ===== */
+
+#discover > h2 {
+  margin: 10px 0 8px;
+  padding-left: 12px;
+  border-left: 5px solid var(--pink);
+}
+
+#discover > .sub {
+  margin: 10px 0 18px;
+  padding: 9px 13px;
+  border: 1px solid #ead5df;
+  border-radius: 8px;
+  background: rgba(255,255,255,.72);
+  font-weight: 700;
+}
+
+#discover #profileCard {
+  padding: 18px;
+  border-width: 3px;
+  border-radius: 9px;
+  background:
+    radial-gradient(circle at 100% 0%, #ffe8f0 0, transparent 28%),
+    var(--white);
+  box-shadow: 7px 8px 0 var(--line);
+}
+
+#discover #profileCard .name {
+  margin: 17px 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--pink-light);
+  font-size: 27px;
+  line-height: 1.4;
+}
+
+#discover #profileCard .profile-text {
+  margin: 12px 0;
+  font-size: 15px;
+  line-height: 2;
+}
+
+#discover #profileCard .sub {
+  display: inline-block;
+  margin: 10px 5px 0 0;
+  padding: 7px 11px;
+  border: 1px solid #ead5df;
+  border-radius: 20px;
+  background: #fff3f7;
+  color: #8e5570;
+  font-weight: 700;
+}
+
+#discover #profileCard .profile-main-photo {
+  border-radius: 5px;
+  box-shadow: 3px 4px 0 var(--line);
+}
+
+#discover .actions {
+  gap: 14px;
+  margin: 24px 0 18px;
+}
+
+#discover .actions button {
+  min-height: 56px;
+  border-width: 2px;
+  box-shadow: 4px 5px 0 var(--line);
+}
+
+#discover .actions .secondary {
+  background: var(--white);
+  color: var(--ink);
+}
+
+#discover .actions .primary {
+  background: linear-gradient(110deg, var(--pink), var(--purple));
+}
+
+/* 全員マッチ済み */
+.discover-empty {
+  padding: 30px 12px;
+  text-align: center;
+}
+
+.discover-empty-mark {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 7px 15px;
+  border: 2px solid var(--line);
+  border-radius: 5px;
+  background: var(--pink-light);
+  color: var(--pink);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+/* LIKE・マッチ成立後の表示 */
+.discover-result {
+  padding: 24px 12px;
+  text-align: center;
+}
+
+.discover-result .result-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
+  min-height: 58px;
+  margin-bottom: 12px;
+  padding: 10px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--pink-light);
+  color: var(--pink);
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.discover-result h2 {
+  margin: 8px 0 14px;
+  line-height: 1.5;
+}
+
+.discover-result .name {
+  margin: 12px 0;
+}
+
+.discover-result p {
+  line-height: 1.8;
+}
+
+.discover-result.match-result {
+  padding: 28px 12px;
+  background:
+    radial-gradient(circle at 10% 0%, #ffe0ec, transparent 45%),
+    radial-gradient(circle at 100% 100%, #e8ddff, transparent 45%);
+  border-radius: 8px;
+}
+
+.discover-result.match-result .result-mark {
+  width: 72px;
+  height: 72px;
+  font-size: 34px;
+  background: linear-gradient(135deg, #ffe0ec, #e8ddff);
+}
+
+.discover-result button {
+  width: 100%;
+  margin-top: 18px;
+}
+
 </style>
 </head>
 <body>
