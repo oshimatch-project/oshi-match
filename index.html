@@ -1955,12 +1955,16 @@ function showDMNotice(name){
   var notice = document.getElementById("dmNotice");
   if(!notice) return;
 
-  notice.innerHTML =
-    '<strong>新着DMが届きました♡</strong><br>' +
-    name + 'さんからメッセージが届いています。<br>' +
-    '<button class="secondary" onclick="openDM(\'' +
-    name + '\')">DMを見る♡</button>';
-
+notice.innerHTML =
+  '<div class="notice-heading">' +
+    '<span class="notice-icon">✉</span>' +
+    '<span>新しいメッセージ</span>' +
+    '<span class="notice-label">未読</span>' +
+  '</div>' +
+  '<p>' + name + 'さんからメッセージが届いています。</p>' +
+  '<button class="secondary" onclick="openDM(\'' +
+  name + '\')">DMを見る</button>';
+  
   notice.style.display = "block";
 
   if(window.dmNoticeTimer){
