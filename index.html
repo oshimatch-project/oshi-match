@@ -1933,8 +1933,13 @@ function showLikeNotice(count){
   if(!notice) return;
 
   notice.innerHTML =
-    '<strong>新着LIKEが' + count + '件届きました♡</strong><br>' +
-    '<button class="secondary" onclick="showLikes()">LIKEを見る♡</button>';
+  '<div class="notice-heading">' +
+    '<span class="notice-icon">♡</span>' +
+    '<span>新着LIKEが届きました！</span>' +
+    '<span class="notice-label">NEW</span>' +
+  '</div>' +
+  '<p>新しいLIKEが' + count + '件届きました。</p>' +
+  '<button class="secondary" onclick="showLikes()">LIKEを見る</button>';
 
   notice.style.display = "block";
 
