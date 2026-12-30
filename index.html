@@ -876,9 +876,12 @@ body:has(#gettingStartedScreen:not(.hidden)) nav {
    <button class="secondary" onclick="openPlayerProfile()">プロフィールを登録♡</button>
     <button class="secondary" onclick="showLikes()">LIKEを見る♡ <span id="homeLikeBadge" class="dm-badge"></span></button>
 <button class="secondary" onclick="showMatches()">マッチ・DMを見る♡ <span id="homeDmBadge" class="dm-badge"></span></button>
- <button class="primary" id="finalChoiceHomeButton"
-  style="display:none"
-  onclick="showFinalChoice()">最終推しを選ぶ♡</button>
+ <div id="finalChoiceHomeButton" class="special-one-home" style="display:none">
+  <div class="special-one-label">♡ A SPECIAL MOMENT ♡</div>
+  <div class="special-one-title">YOUR SPECIAL ONE ♡</div>
+  <p>あなたの特別な人を選びましょう。</p>
+  <button class="primary" onclick="showFinalChoice()">相手を選ぶ ♡</button>
+</div>
   </div>
   <p class="small" style="text-align:center">あなたの恋の進行状況は、この端末に保存されます。</p>
 </section>
