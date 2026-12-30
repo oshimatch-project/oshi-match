@@ -2437,7 +2437,9 @@ function likeProfile(){
   }
 
   document.getElementById("profileCard").innerHTML =
-    '<div style="text-align:center;padding:18px">' +
+    '<div class="discover-result ' +
+    (matched ? 'match-result' : 'like-result') + '">' +
+    '<div class="result-mark">' + icon + '</div>' +
     '<div style="font-size:42px">' + icon + '</div>' +
     '<h2>' + heading + '</h2>' +
     '<div class="name">' + name + '</div>' +
