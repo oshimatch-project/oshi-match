@@ -1333,7 +1333,24 @@ function updateFinalChoiceButton(){
       ? "block"
       : "none";
 }
+function showFinalChoiceNotice(){
+  if(localStorage.getItem("oshiMatchFinalChoiceNoticeSeen")) return;
 
+  var notice = document.getElementById("finalChoiceNotice");
+  if(notice) notice.style.display = "flex";
+}
+
+function closeFinalChoiceNotice(){
+  localStorage.setItem("oshiMatchFinalChoiceNoticeSeen", "true");
+
+  var notice = document.getElementById("finalChoiceNotice");
+  if(notice) notice.style.display = "none";
+}
+
+function openFinalChoiceFromNotice(){
+  closeFinalChoiceNotice();
+  showFinalChoice();
+}
 var finalOshiEndings = {
   "五月雨空也": {
     title: "五月雨空也 END",
