@@ -851,7 +851,119 @@ body:has(#gettingStartedScreen:not(.hidden)) nav {
   margin: 28px 0 12px;
   font-size: 17px;
 }
+/* YOUR SPECIAL ONE：HOMEカード */
+.special-one-home {
+  margin-top: 22px;
+  padding: 22px 16px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 0% 0%, #ffe0ec 0, transparent 48%),
+    radial-gradient(circle at 100% 100%, #e7ddff 0, transparent 48%),
+    var(--white);
+  box-shadow: 5px 6px 0 var(--line);
+}
 
+.special-one-label {
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.special-one-title {
+  margin-top: 9px;
+  color: var(--pink);
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  text-align: center;
+}
+
+.special-one-home p {
+  margin: 9px 0 16px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.special-one-home button {
+  width: 100%;
+  min-height: 52px;
+}
+
+/* 解放時のお知らせ */
+.special-one-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(33, 27, 27, .62);
+  backdrop-filter: blur(5px);
+}
+
+.special-one-notice {
+  width: 100%;
+  max-width: 420px;
+  padding: 30px 22px 24px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 0% 0%, #ffe0ec 0, transparent 45%),
+    radial-gradient(circle at 100% 100%, #e7ddff 0, transparent 45%),
+    var(--cream-light);
+  box-shadow: 7px 8px 0 var(--line);
+  text-align: center;
+  animation: specialOneAppear .35s ease-out;
+}
+
+.special-one-sparkle {
+  margin-bottom: 12px;
+  color: var(--pink);
+  font-size: 27px;
+  letter-spacing: 8px;
+}
+
+.special-one-notice h2 {
+  margin: 12px 0;
+  color: var(--pink);
+  font-size: 25px;
+  line-height: 1.3;
+}
+
+.special-one-lead {
+  margin: 12px 0;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.special-one-message {
+  margin: 18px 0 24px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.special-one-notice button {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 9px;
+}
+
+@keyframes specialOneAppear {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
 </style>
 </head>
 <body>
