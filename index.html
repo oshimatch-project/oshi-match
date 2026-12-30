@@ -1312,7 +1312,6 @@ function hasCompletedAllExchanges(){
     });
   });
 }
-
 function maybeCreateFinalChoiceSave(){
   if(localStorage.getItem("oshiMatchFinalChoiceSave")) return;
   if(!hasCompletedAllExchanges()) return;
@@ -1321,8 +1320,10 @@ function maybeCreateFinalChoiceSave(){
     "oshiMatchFinalChoiceSave",
     JSON.stringify(state)
   );
-}
 
+  updateFinalChoiceButton();
+  showFinalChoiceNotice();
+}
 function updateFinalChoiceButton(){
   var button = document.getElementById("finalChoiceHomeButton");
   if(!button) return;
