@@ -4875,6 +4875,17 @@ function getLawFirstReplySet(){
   }
   if(!has(state.matches, name))return;
 
+  
+  // DM通知をタップしたら即時に閉じる
+  var dmNotice = document.getElementById("dmNotice");
+  if(dmNotice){
+    dmNotice.style.display = "none";
+  }
+  if(window.dmNoticeTimer){
+    clearTimeout(window.dmNoticeTimer);
+    window.dmNoticeTimer = null;
+  }
+
   markDMRead(name);
 
   if(!state.chats[name]){
