@@ -1768,7 +1768,80 @@ body:has(#gettingStartedScreen:not(.hidden)) nav {
     padding: 10px 12px;
   }
 }
+/* ===== リプレイ画面 デザイン refresh ===== */
 
+#replayScreen {
+  padding-top: 22px;
+  animation: screenFadeIn .4s ease both;
+}
+
+#replayScreen > h2 {
+  margin: 12px 0 16px;
+  text-align: center;
+  font-size: 25px;
+  line-height: 1.6;
+  background: linear-gradient(100deg, var(--pink), var(--purple), var(--blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#replayScreen > .sub {
+  margin: 12px 4px 26px;
+  text-align: center;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+#replayScreen > .card {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 20px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 0% 0%, #ffe0ec, transparent 42%),
+    radial-gradient(circle at 100% 100%, #e8ddff, transparent 42%),
+    var(--white);
+  box-shadow: 5px 6px 0 var(--line);
+}
+
+#replayScreen > .card h3 {
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed #d9c3df;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 1000;
+}
+
+#replayScreen #endingRecords {
+  margin: 0;
+  font-size: 15px;
+  line-height: 2 !important;
+  overflow-wrap: anywhere;
+}
+
+#replayScreen > button {
+  display: block;
+  width: 100%;
+  min-height: 58px;
+  margin: 16px 0;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+#replayScreen > button.primary {
+  margin-top: 26px;
+  background: linear-gradient(110deg, var(--pink), var(--purple));
+  box-shadow: 4px 5px 0 var(--line);
+}
+
+#replayScreen > button.secondary {
+  background: var(--white);
+  border: 2px solid var(--line);
+  box-shadow: 3px 4px 0 var(--line);
+}
 </style>
 </head>
 <body>
