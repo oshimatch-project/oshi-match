@@ -4215,63 +4215,11 @@ function getLawFirstReplySet(){
     return;
   }
   if(!has(state.matches, name))return;
-markDMRead(name);
+
+  markDMRead(name);
+
   if(!state.chats[name]){
-    var firstMessage = name === "五月雨空也"
-  ? getSamidareOpeningMessage()
-  : name === "岡平健治"
-      ? getProfileLinkedOpeningMessage(name)
-      : name === "N"
-      ? getProfileLinkedOpeningMessage(name)
-      : name === "小山慶一郎"
-      ? getProfileLinkedOpeningMessage(name)
-      : name === "手越祐也"
-      ? getProfileLinkedOpeningMessage(name)
-      : name === "榊ネス"
-      ? getProfileLinkedOpeningMessage(name)
-           : name === "フレッド・ウィーズリー"
-      ? getProfileLinkedOpeningMessage(name)
-    : name === "木手永四郎"
-　　　　? getProfileLinkedOpeningMessage(name)
-          : name === "ひよこあにき"
-      ? getProfileLinkedOpeningMessage(name)
-         : name === "ジョージ・ウィーズリー"
-      ? getProfileLinkedOpeningMessage(name)
-           : name === "高杉晋助"
-      ? getProfileLinkedOpeningMessage(name)
-            : name === "桐谷修二"
-      ? getProfileLinkedOpeningMessage(name)
-            : name === "不破湊"
-       ? getProfileLinkedOpeningMessage(name)
-            : name === "ペパー"
-       ? getProfileLinkedOpeningMessage(name)
-            : name === "六道骸"
-       ? getProfileLinkedOpeningMessage(name)
-            : name === "佐藤成樹"
-       ? getProfileLinkedOpeningMessage(name)
-            : name === "黒崎蘭丸"
-       ? getProfileLinkedOpeningMessage(name)
-             : name === "風真玲太"
-       ? getProfileLinkedOpeningMessage(name)
-             : name === "トラファルガー・ロー"
-       ? getProfileLinkedOpeningMessage(name)
-       : name === "ななもり。"
-       ? getProfileLinkedOpeningMessage(name)
-      : "マッチングありがとう！ " + name +
-        "です。こうしてお話しできて嬉しいです。";
-        if(
-        name !== "五月雨空也" &&
-        name !== "N" &&
-        name !== "黒崎蘭丸" &&
-        name !== "トラファルガー・ロー"
-      ){
-        firstMessage =
-          getPlayerCallName(name) + "！\n\n" + firstMessage;
-      }
-    state.chats[name] = [{
-      from:"them",
-      text:firstMessage
-    }];
+    createInitialDM(name);
   }else if(name === "岡平健治"){
     var chat = state.chats[name];
 
@@ -4281,6 +4229,7 @@ markDMRead(name);
       chat[0].text = "マッチングありがとう！岡平健治です。こうして話せるのも何かの縁だね。普段はどんな音楽を聴くの？";
     }
   }
+
     save();
   show("dmScreen");
 
