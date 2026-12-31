@@ -1187,7 +1187,7 @@ body:has(#gettingStartedScreen:not(.hidden)) nav {
 
 /* 全員マッチ済み */
 .discover-empty {
-  padding: 30px 12px;
+  padding: 30px さ12px;
   text-align: center;
 }
 
@@ -1257,6 +1257,149 @@ body:has(#gettingStartedScreen:not(.hidden)) nav {
 .discover-result button {
   width: 100%;
   margin-top: 18px;
+}
+
+/* ===== タイトル画面・ポップなエディトリアルデザイン ===== */
+
+/* 以前のロゴ用ボックス装飾を解除 */
+#welcomeScreen .card > div:first-child {
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+#welcomeScreen {
+  padding-top: 8px;
+}
+
+#welcomeScreen .welcome-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: min(690px, calc(100svh - 150px));
+  padding: 48px 22px 42px !important;
+  overflow: hidden;
+  border: 3px solid var(--line);
+  border-radius: 4px;
+  background:
+    radial-gradient(circle, #ead8bd 1.5px, transparent 1.7px);
+  background-size: 25px 25px;
+  background-color: #fff4df;
+  box-shadow: 7px 8px 0 var(--line);
+}
+
+/* 角のアクセント */
+#welcomeScreen .welcome-card::before {
+  content: "★";
+  position: absolute;
+  top: 22px;
+  left: 20px;
+  color: var(--pink);
+  font-size: 58px;
+  line-height: 1;
+  transform: rotate(-12deg);
+}
+
+#welcomeScreen .welcome-card::after {
+  content: "+";
+  position: absolute;
+  right: 20px;
+  bottom: 22px;
+  color: var(--blue);
+  font-size: 48px;
+  font-weight: 1000;
+  line-height: 1;
+}
+
+#welcomeScreen .welcome-logo {
+  display: block;
+  margin: 28px 0 22px;
+  line-height: .92;
+  letter-spacing: -2px;
+}
+
+#welcomeScreen .welcome-logo .brand-oshi {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--pink);
+  font-size: clamp(17px, 5vw, 23px);
+  letter-spacing: 7px;
+}
+
+#welcomeScreen .welcome-logo .brand-match {
+  display: block;
+  color: var(--ink);
+  font-size: clamp(58px, 17vw, 88px);
+  font-weight: 1000;
+  letter-spacing: -4px;
+  text-shadow: 4px 5px 0 var(--pink);
+}
+
+#welcomeScreen .welcome-line {
+  width: 76px;
+  height: 7px;
+  margin: 8px auto 25px;
+  border-radius: 0;
+  background: var(--blue);
+  transform: rotate(-3deg);
+}
+
+#welcomeScreen h2:first-of-type {
+  display: inline-block;
+  align-self: center;
+  margin: 8px 0 14px;
+  padding: 9px 13px;
+  background: var(--pink);
+  color: white;
+  font-size: clamp(19px, 5.5vw, 25px);
+  font-weight: 1000;
+  line-height: 1.5;
+  letter-spacing: 1px;
+  box-shadow: 4px 4px 0 var(--line);
+}
+
+#welcomeScreen .sub {
+  max-width: 290px;
+  align-self: center;
+  margin: 10px 0 28px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.9;
+}
+
+#welcomeScreen button.primary {
+  width: min(100%, 340px) !important;
+  min-height: 68px;
+  align-self: center;
+  margin-top: 8px;
+  border: 3px solid var(--line);
+  border-radius: 18px;
+  background: var(--pink);
+  color: white;
+  font-size: 21px;
+  font-weight: 1000;
+  letter-spacing: 1px;
+  box-shadow: 5px 6px 0 var(--line);
+}
+
+@media (max-height: 700px) {
+  #welcomeScreen .welcome-card {
+    min-height: 0;
+    padding-top: 30px !important;
+    padding-bottom: 30px !important;
+  }
+
+  #welcomeScreen .welcome-logo {
+    margin: 18px 0 14px;
+  }
 }
 
 </style>
