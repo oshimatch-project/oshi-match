@@ -1547,6 +1547,228 @@ body:has(#gettingStartedScreen:not(.hidden)) nav {
   background: var(--ink);
 }
 
+/* ===== LIKE・DM画面 デザイン refresh 2 ===== */
+
+/* LIKE画面 */
+#likesScreen {
+  padding-top: 10px;
+}
+
+#likesScreen > h2 {
+  margin: 26px 0 10px;
+  padding: 10px 0 10px 14px;
+  border-left: 6px solid var(--pink);
+  font-size: 21px;
+  font-weight: 1000;
+  line-height: 1.5;
+}
+
+#likesScreen > h2:first-child {
+  margin-top: 8px;
+}
+
+#likesScreen > .sub {
+  color: var(--muted);
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+#likesScreen #incomingList,
+#likesScreen #outgoingList {
+  padding: 12px 16px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 100% 0%, #ffe6ef, transparent 35%),
+    var(--white);
+  box-shadow: 4px 5px 0 var(--line);
+}
+
+#likesScreen #outgoingList {
+  background:
+    radial-gradient(circle at 100% 0%, #e9e2ff, transparent 35%),
+    var(--white);
+}
+
+#likesScreen .item {
+  padding: 17px 8px;
+  border-bottom: 1px dashed #e5cbd5;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+#likesScreen .item:last-child {
+  border-bottom: 0;
+}
+
+/* マッチ一覧 */
+#matchesScreen {
+  padding-top: 10px;
+}
+
+#matchesScreen > h2 {
+  padding: 10px 0 10px 14px;
+  border-left: 6px solid var(--purple);
+  font-size: 22px;
+  font-weight: 1000;
+}
+
+#matchesScreen #matchesList {
+  padding: 12px 16px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 100% 0%, #eee5ff, transparent 36%),
+    var(--white);
+  box-shadow: 5px 6px 0 var(--line);
+}
+
+#matchesScreen .item {
+  padding: 17px 8px;
+  border-bottom: 1px dashed #d9cce8;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+#matchesScreen .item:last-child {
+  border-bottom: 0;
+}
+
+/* DM画面 */
+#dmScreen {
+  padding-top: 10px;
+}
+
+#dmScreen > h2 {
+  margin-bottom: 18px;
+  padding: 10px 0 10px 14px;
+  border-left: 6px solid var(--blue);
+  font-size: 20px;
+  font-weight: 1000;
+  line-height: 1.5;
+}
+
+#dmScreen #chatLog {
+  min-height: 160px;
+  padding: 18px 8px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle, #e9e1d8 1px, transparent 1.5px);
+  background-size: 19px 19px;
+  background-color: #fffaf5;
+  box-shadow: 4px 5px 0 var(--line);
+}
+
+/* メッセージ吹き出し共通 */
+#dmScreen .chat {
+  width: fit-content;
+  max-width: 84%;
+  margin: 12px 0;
+  padding: 13px 16px;
+  border: 2px solid var(--line);
+  border-radius: 17px;
+  font-size: 15px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+  box-shadow: 2px 3px 0 #211b1b18;
+}
+
+/* 相手からのメッセージ */
+#dmScreen .chat.theirs {
+  margin-right: auto;
+  border-bottom-left-radius: 5px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+/* 自分のメッセージ */
+#dmScreen .chat.mine {
+  margin-left: auto;
+  border-bottom-right-radius: 5px;
+  background: #ffe0ec;
+  color: var(--ink);
+}
+
+/* 返信選択エリア */
+#dmScreen #replyPanel {
+  margin-top: 18px;
+  padding: 18px 16px !important;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 100% 0%, #e8e0ff, transparent 40%),
+    var(--white);
+  box-shadow: 4px 5px 0 var(--line);
+}
+
+#dmScreen #replyHeading {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+#dmScreen #replyChoices button {
+  min-height: 52px;
+  margin: 10px 0;
+  padding: 12px 15px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.7;
+  box-shadow: 2px 3px 0 var(--line);
+}
+
+#dmScreen #replyChoices button:active {
+  transform: translate(2px, 3px);
+  box-shadow: none;
+}
+
+/* メッセージ入力風のボタン */
+#dmScreen #dmComposer {
+  min-height: 54px;
+  margin: 16px 0;
+  padding: 12px 18px;
+  border: 2px solid var(--line);
+  border-radius: 28px;
+  background: var(--white);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 3px 4px 0 var(--line);
+}
+
+/* 戻るボタン */
+#likesScreen > button.dark,
+#matchesScreen > button.dark,
+#dmScreen > button.dark {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 22px;
+  border-radius: 12px;
+  font-weight: 900;
+}
+
+/* スマホ幅での調整 */
+@media (max-width: 420px) {
+  #dmScreen .chat {
+    max-width: 90%;
+    font-size: 14px;
+  }
+
+  #likesScreen #incomingList,
+  #likesScreen #outgoingList,
+  #matchesScreen #matchesList {
+    padding: 10px 12px;
+  }
+}
+
 </style>
 </head>
 <body>
