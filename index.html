@@ -2061,6 +2061,155 @@ body:has(#gettingStartedScreen:not(.hidden)) nav {
   font-weight: 900;
 }
 
+/* ===== ブランドロゴ・オンボーディング統一 ===== */
+
+/* タイトル：OSHIとMATCHを同じサイズに */
+#welcomeScreen .welcome-logo {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  font-size: clamp(32px, 9vw, 43px);
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+#welcomeScreen .welcome-logo .brand-oshi,
+#welcomeScreen .welcome-logo .brand-match {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+/* HOME：タイトルと同じロゴ表現に */
+#home > .card > .home-brand {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  width: auto;
+  height: auto;
+  margin: 10px 0 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: clamp(32px, 9vw, 43px);
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+#home .home-brand .brand-oshi,
+#home .home-brand .brand-match {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+/* HOME：以前のハート用丸枠を完全に解除 */
+#home > .card > .home-brand {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* チュートリアル：タイトル画面と統一 */
+#gettingStartedScreen > .card:first-child {
+  padding: 42px 20px !important;
+  text-align: center;
+  border: 3px solid var(--line);
+  border-radius: 4px;
+  background:
+    radial-gradient(circle, #ead8bd 1.5px, transparent 1.7px);
+  background-size: 25px 25px;
+  background-color: #fff4df;
+  box-shadow: 7px 8px 0 var(--line);
+}
+
+#gettingStartedScreen > .card:first-child > div:first-child {
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--pink);
+  font-size: 30px !important;
+}
+
+#gettingStartedScreen > .card:first-child h2:first-of-type {
+  margin: 10px 0 18px;
+  color: var(--pink);
+  font-size: clamp(32px, 9vw, 43px);
+  font-weight: 1000;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+#gettingStartedScreen > .card:first-child h2:nth-of-type(2) {
+  margin: 18px 0 8px;
+  color: var(--ink);
+  font-size: 19px !important;
+  font-weight: 900;
+  line-height: 1.6;
+}
+
+#gettingStartedScreen > .card:first-child .sub {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+/* ===== マッチ成功画面 ===== */
+
+/* ハートの丸枠を削除 */
+.discover-result.match-result .result-mark {
+  display: none;
+}
+
+/* 代わりにロゴ風のラベルを表示 */
+.discover-result.match-result::before {
+  content: "♡  MATCHING  ♡";
+  display: block;
+  margin: 0 auto 18px;
+  color: var(--pink);
+  font-size: 13px;
+  font-weight: 1000;
+  letter-spacing: 3px;
+}
+
+.discover-result.match-result {
+  padding: 34px 16px;
+  border: 3px solid var(--line);
+  border-radius: 5px;
+  box-shadow: 5px 6px 0 var(--line);
+}
+
+.discover-result.match-result h2 {
+  font-size: 25px;
+  font-weight: 1000;
+  line-height: 1.5;
+}
+
+.discover-result.match-result .name {
+  color: var(--pink);
+  font-size: 24px;
+  font-weight: 1000;
+}
+
 </style>
 </head>
 <body>
