@@ -4914,8 +4914,23 @@ function renderChatContent(name){
   if(replyHeading){
     replyHeading.textContent = "返信を選んでね。";
   }
+  
   var chat = state.chats[name] || [];
+
+  // 主要3人のデート中だけ専用デザインに切り替える
+  var isDateScene = chat.some(function(m){
+    return m.event === "kuya_date_started" ||
+           m.event === "reita_date_started" ||
+           m.event === "fuwa_date_started";
+  });
+
+  var dmScreenElement = document.getElementById("dmScreen");
+  if(dmScreenElement){
+    dmScreenElement.classList.toggle("date-scene", isDateScene);
+  }
+
   var chatHtml = "";
+
   var replyPanel = document.getElementById("replyPanel");
 
   if(replyPanel){
