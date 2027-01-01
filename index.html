@@ -1991,28 +1991,64 @@ body:has(#gettingStartedScreen:not(.hidden)) nav {
 
 /* デート開始の区切り */
 #dmScreen #chatLog .date-scene-divider {
-  margin: 26px 0 20px;
-  padding: 18px 10px;
+  margin: 30px 0 24px;
+  padding: 24px 10px;
   border-top: 1px solid #e8cbd8;
   border-bottom: 1px solid #e8cbd8;
-  background: linear-gradient(120deg, #fff0f5, #f3eaff);
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,.95), transparent 70%),
+    linear-gradient(120deg, #fff0f5, #f3eaff, #fff0f5);
+  background-size: 200% 200%;
   text-align: center;
   color: #9b5578;
+  animation: dateSceneReveal 2.2s ease both;
+  position: relative;
+  overflow: hidden;
 }
 
 #dmScreen #chatLog .date-scene-divider span {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 900;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
+  animation: dateSceneText 1.8s ease both;
 }
 
 #dmScreen #chatLog .date-scene-divider div {
-  margin-top: 6px;
-  font-size: 11px;
+  margin-top: 9px;
+  font-size: 12px;
   color: #a47b91;
+  letter-spacing: 1px;
+  animation: dateSceneText 2.2s ease both;
 }
 
+@keyframes dateSceneReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(.96);
+    background-position: 100% 50%;
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes dateSceneText {
+  0% {
+    opacity: 0;
+    letter-spacing: 6px;
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 3px;
+  }
+}
 /* デート開始後の相手のメッセージ */
 #dmScreen #chatLog .chat.date-chat {
   border: 1px solid #ead5df;
