@@ -2209,7 +2209,104 @@ body:has(#gettingStartedScreen:not(.hidden)) nav {
   font-size: 24px;
   font-weight: 1000;
 }
+/* ===== OSHI MATCH ロゴ統一・最終調整 ===== */
 
+/* タイトルロゴ：同じ文字サイズで色と影を反転 */
+#welcomeScreen .welcome-logo {
+  align-items: baseline;
+  gap: 10px;
+  font-size: clamp(34px, 9vw, 46px);
+  font-weight: 1000;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+#welcomeScreen .welcome-logo .brand-oshi {
+  color: var(--pink);
+  font-size: inherit;
+  text-shadow: 4px 5px 0 var(--ink);
+}
+
+#welcomeScreen .welcome-logo .brand-match {
+  color: var(--ink);
+  font-size: inherit;
+  text-shadow: 4px 5px 0 var(--pink);
+}
+
+/* HOMEロゴもタイトルと同じ */
+#home > .card > .home-brand {
+  align-items: baseline;
+  gap: 10px;
+  font-size: clamp(34px, 9vw, 46px);
+  font-weight: 1000;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+#home .home-brand .brand-oshi {
+  color: var(--pink);
+  text-shadow: 4px 5px 0 var(--ink);
+}
+
+#home .home-brand .brand-match {
+  color: var(--ink);
+  text-shadow: 4px 5px 0 var(--pink);
+}
+
+/* HOMEキャッチコピー */
+#home > .card > h2 {
+  margin: 22px 0 10px;
+  color: var(--ink);
+  font-size: 21px;
+  font-weight: 1000;
+  letter-spacing: .04em;
+}
+
+/* チュートリアルのタイトル部分 */
+#gettingStartedScreen > .card:first-child {
+  padding: 38px 16px 34px !important;
+  border: 3px solid var(--line);
+  border-radius: 4px;
+  background:
+    radial-gradient(circle, #ead8bd 1.5px, transparent 1.7px);
+  background-size: 25px 25px;
+  background-color: #fff4df;
+  box-shadow: 7px 8px 0 var(--line);
+}
+
+#gettingStartedScreen > .card:first-child > div:first-child {
+  margin: 0 0 12px;
+  color: var(--pink);
+  font-size: 30px !important;
+  font-weight: 1000;
+}
+
+#gettingStartedScreen > .card:first-child h2:first-of-type {
+  margin: 10px 0 20px;
+  color: var(--ink);
+  font-size: clamp(34px, 9vw, 46px) !important;
+  font-weight: 1000;
+  letter-spacing: 0;
+  line-height: 1;
+  text-shadow: 4px 5px 0 var(--pink);
+}
+
+#gettingStartedScreen > .card:first-child h2:nth-of-type(2) {
+  margin: 22px 0 8px;
+  color: var(--pink);
+  font-size: 19px !important;
+  font-weight: 1000;
+  line-height: 1.6;
+  text-shadow: 1px 1px 0 var(--ink);
+}
+
+#gettingStartedScreen > .card:first-child .sub {
+  margin: 8px 0 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.8;
+}
 </style>
 </head>
 <body>
