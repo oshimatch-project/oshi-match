@@ -9467,42 +9467,18 @@ function startTegoshiCall(name){
 　 save();
   renderChat(name);
 }
-
-function startKuyaDate(name){
-  if(name !== "五月雨空也") return;
+// 3人共通：デート中のメッセージを1通ずつ届ける
+function beginDateMessageSequence(name, messages){
 
   var chat = state.chats[name] || [];
-  var accepted = chat.some(function(m){
-    return m.event === "kuya_invite_answer";
-  });
-  var alreadyStarted = chat.some(function(m){
-    return m.event === "kuya_date_started";
-  });
-
-  if(!accepted || alreadyStarted) return;
 
   if(!state.dmReplyPending){
     state.dmReplyPending = {};
   }
+
   if(state.dmReplyPending[name]) return;
 
   state.dmReplyPending[name] = true;
-
-  var messages = [
-    {
-      from:"them",
-      text:"待った？ ……いや、俺も今来たところ。",
-      event:"kuya_date_started"
-    },
-    {
-      from:"them",
-      text:"サイゼリヤって落ち着くよね。こういうところで、ゆっくり話すのもいいと思って。"
-    },
-    {
-      from:"them",
-      text:"……別に緊張してるわけじゃないけど。"
-    }
-  ];
 
   var messageIndex = 0;
   var replyPanel = document.getElementById("replyPanel");
@@ -9512,12 +9488,14 @@ function startKuyaDate(name){
   if(composer) composer.style.display = "none";
 
   function deliverNextDateMessage(){
+
     if(messageIndex >= messages.length){
       delete state.dmReplyPending[name];
       save();
 
       var title = document.getElementById("dmTitle");
       var dmScreen = document.getElementById("dmScreen");
+
       var isViewingThisDM =
         dmScreen &&
         !dmScreen.classList.contains("hidden") &&
@@ -9533,8 +9511,11 @@ function startKuyaDate(name){
     chat.push(messages[messageIndex]);
     messageIndex++;
 
+    state.chats[name] = chat;
+
     var title = document.getElementById("dmTitle");
     var dmScreen = document.getElementById("dmScreen");
+
     var isViewingThisDM =
       dmScreen &&
       !dmScreen.classList.contains("hidden") &&
@@ -9552,70 +9533,117 @@ function startKuyaDate(name){
     }
 
     if(messageIndex < messages.length){
-      setTimeout(deliverNextDateMessage, 1000);
+      setTimeout(deliverNextDateMessage, 2200);
     }else{
       deliverNextDateMessage();
     }
   }
 
+  // デート開始まで少しだけ間を置く
   setTimeout(deliverNextDateMessage, 900);
 }
 
+
+// 五月雨空也
+function startKuyaDate(name){
+  if(name !== "五月雨空也") return;
+
+  var chat = state.chats[name] || [];
+
+  var accepted = chat.some(function(m){
+    return m.event === "kuya_invite_answer";
+  });
+
+  var alreadyStarted = chat.some(function(m){
+    return m.event === "kuya_date_started";
+  });
+
+  if(!accepted || alreadyStarted) return;
+
+  beginDateMessageSequence(name, [
+    {
+      from:"them",
+      text:"待った？ ……いや、俺も今来たところ。",
+      event:"kuya_date_started"
+    },
+    {
+      from:"them",
+      text:"サイゼリヤって落ち着くよね。こういうところで、ゆっくり話すのもいいと思って。"
+    },
+    {
+      from:"them",
+      text:"……別に緊張してるわけじゃないけど。"
+    }
+  ]);
+}
+
+
+// 風真玲太
 function startReitaDate(name){
   if(name !== "風真玲太") return;
 
   var chat = state.chats[name] || [];
-  var accepted = chat.some(function(m){ return m.event === "reita_invite_answer"; });
-  var alreadyStarted = chat.some(function(m){ return m.event === "reita_date_started"; });
+
+  var accepted = chat.some(function(m){
+    return m.event === "reita_invite_answer";
+  });
+
+  var alreadyStarted = chat.some(function(m){
+    return m.event === "reita_date_started";
+  });
 
   if(!accepted || alreadyStarted) return;
 
-  chat.push({
-    from:"them",
-    text:"待たせちゃったかな？今日は来てくれてありがとう！",
-    event:"reita_date_started"
-  });
-  chat.push({
-    from:"them",
-    text:"このカフェ、雰囲気がいいよね。君と来てみたかったんだ。"
-  });
-  chat.push({
-    from:"them",
-    text:"このあと少し街を歩かない？まだ君と一緒にいたいな。"
-  });
-
-  state.chats[name] = chat;
-  save();
-  renderChat(name);
+  beginDateMessageSequence(name, [
+    {
+      from:"them",
+      text:"待たせちゃったかな？今日は来てくれてありがとう！",
+      event:"reita_date_started"
+    },
+    {
+      from:"them",
+      text:"このカフェ、雰囲気がいいよね。君と来てみたかったんだ。"
+    },
+    {
+      from:"them",
+      text:"このあと少し街を歩かない？まだ君と一緒にいたいな。"
+    }
+  ]);
 }
+
+
+// 不破湊
 function startFuwaDate(name){
   if(name !== "不破湊") return;
 
   var chat = state.chats[name] || [];
-  var accepted = chat.some(function(m){ return m.event === "fuwa_invite_answer"; });
-  var alreadyStarted = chat.some(function(m){ return m.event === "fuwa_date_started"; });
+
+  var accepted = chat.some(function(m){
+    return m.event === "fuwa_invite_answer";
+  });
+
+  var alreadyStarted = chat.some(function(m){
+    return m.event === "fuwa_date_started";
+  });
 
   if(!accepted || alreadyStarted) return;
 
-  chat.push({
-    from:"them",
-    text:"お、来てくれたんや。待ってたよ〜。",
-    event:"fuwa_date_started"
-  });
-  chat.push({
-    from:"them",
-    text:"ここの夜カフェ、ええ雰囲気やろ？君と来てみたかってん。",
-  });
-  chat.push({
-    from:"them",
-    text:"今日は時間気にせんと、ゆっくり話そな。",
-  });
-
-  state.chats[name] = chat;
-  save();
-  renderChat(name);
+  beginDateMessageSequence(name, [
+    {
+      from:"them",
+      text:"お、来てくれたんや。待ってたよ〜。",
+      event:"fuwa_date_started"
+    },
+    {
+      from:"them",
+      text:"ここの夜カフェ、ええ雰囲気やろ？君と来てみたかってん。"
+    },
+    {
+      from:"them",
+      text:"今日は時間気にせんと、ゆっくり話そな。"
+    }
+  ]);
 }
-
 window.startFuwaDate = startFuwaDate;
 window.startReitaDate = startReitaDate;
 
