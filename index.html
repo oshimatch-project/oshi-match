@@ -5320,9 +5320,29 @@ function renderChatContent(name){
       return;
     }
   }
+  var dateSceneActive = false;
 
   chat.forEach(function(m){
-    if(m.event === "koyama_shige_notification" || m.event === "koyama_shige_reply"){
+
+    // デート開始イベント
+    var isDateStart =
+      m.event === "kuya_date_started" ||
+      m.event === "reita_date_started" ||
+      m.event === "fuwa_date_started";
+
+    if(isDateStart){
+      dateSceneActive = true;
+
+      chatHtml +=
+        '<div class="date-scene-divider">' +
+          '<span>♡ DATE START ♡</span>' +
+          '<div>ここから特別な時間が始まる</div>' +
+        '</div>';
+    }
+
+    if(m.event === "koyama_shige_notification" ||
+       m.event === "koyama_shige_reply"){
+
       chatHtml +=
         '<div style="background:#f3f0f7;border:1px solid #ded6eb;border-radius:12px;padding:12px;margin:12px auto;text-align:center;max-width:85%;">' +
           '<div style="font-size:11px;color:#88799d;margin-bottom:5px;">📩 新着通知</div>' +
@@ -5331,6 +5351,7 @@ function renderChatContent(name){
         '</div>';
       return;
     }
+
     if(m.event === "nanamori_retired"){
       chatHtml +=
         '<div style="background:#f3f0f7;border-radius:14px;padding:16px;margin:18px auto;text-align:center;max-width:90%;white-space:pre-line;color:#74616d;">' +
@@ -5338,15 +5359,22 @@ function renderChatContent(name){
         '</div>';
       return;
     }
+
     var type = "theirs";
     if(m.from === "me") type = "mine";
 
     var isEpilogue = m.event && /_date_epilogue$/.test(m.event);
+
+    var dateClass = dateSceneActive ? " date-chat" : "";
+
     var style = isEpilogue
       ? ' style="background:#f1eef7;color:#777;font-style:italic;text-align:center;"'
       : "";
 
-    chatHtml += '<div class="chat ' + type + '"' + style + '>' + m.text + '</div>';
+    chatHtml +=
+      '<div class="chat ' + type + dateClass + '"' + style + '>' +
+        m.text +
+      '</div>';
   });
   document.getElementById("chatLog").innerHTML = chatHtml;
 
