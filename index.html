@@ -3569,7 +3569,41 @@ function likeProfile(){
     dmButton = "<button class=\"primary\" onclick=\"openDM('" +
       name + "')\">メッセージを確認する♡</button>";
   }
+  let resultVisual = '<div class="result-mark">' + icon + '</div>';
 
+  if(matched){
+    const playerAvatars = ["🌸", "🐬", "🌙"];
+    const playerAvatar = playerAvatars[
+      Number(state.playerProfile && state.playerProfile.avatar) || 0
+    ] || "🌸";
+
+    const partnerProfile = profiles[state.current];
+
+    let partnerAvatarHtml = "";
+
+    if(
+      Array.isArray(partnerProfile.photos) &&
+      partnerProfile.photos.length > 0
+    ){
+      partnerAvatarHtml =
+        '<img src="' + partnerProfile.photos[0] +
+        '" alt="' + name + '">';
+    }else{
+      partnerAvatarHtml =
+        '<span>' + name.charAt(0) + '</span>';
+    }
+
+    resultVisual =
+      '<div class="match-avatars">' +
+        '<div class="match-avatar player-avatar">' +
+          playerAvatar +
+        '</div>' +
+        '<div class="match-heart">♡</div>' +
+        '<div class="match-avatar partner-avatar">' +
+          partnerAvatarHtml +
+        '</div>' +
+      '</div>';
+  }
   document.getElementById("profileCard").innerHTML =
     '<div class="discover-result ' +
     (matched ? 'match-result' : 'like-result') + '">' +
