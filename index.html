@@ -1987,48 +1987,34 @@ body:has(#gettingStartedScreen:not(.hidden)) nav {
   font-size: 23px;
   font-weight: 900;
 }
+/* ===== デート開始後の専用デザイン ===== */
 
-/* ===== デート専用画面 ===== */
-#dmScreen.date-scene {
-  padding: 18px 12px 28px;
-  border: 2px solid #e8cbd8;
-  border-radius: 10px;
-  background:
-    radial-gradient(circle at 100% 0%, #f8e5ef, transparent 35%),
-    linear-gradient(160deg, #fffaf2, #fff0f5);
-  box-shadow: 5px 6px 0 #d9bdca;
-}
-
-#dmScreen.date-scene > h2 {
-  margin: 4px 0 20px;
-  padding: 12px 8px;
-  border-bottom: 2px solid #e9c5d5;
-  color: #9b5578;
-  font-size: 19px;
+/* デート開始の区切り */
+#dmScreen #chatLog .date-scene-divider {
+  margin: 26px 0 20px;
+  padding: 18px 10px;
+  border-top: 1px solid #e8cbd8;
+  border-bottom: 1px solid #e8cbd8;
+  background: linear-gradient(120deg, #fff0f5, #f3eaff);
   text-align: center;
+  color: #9b5578;
 }
 
-#dmScreen.date-scene > h2::before {
-  content: "♡  DATE SCENE  ♡";
+#dmScreen #chatLog .date-scene-divider span {
   display: block;
-  margin-bottom: 8px;
-  color: #c4779b;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 900;
   letter-spacing: 2px;
 }
 
-#dmScreen.date-scene #chatLog {
-  padding: 16px 10px;
-  border: 1px solid #ead5df;
-  border-radius: 12px;
-  background: rgba(255,255,255,.68);
+#dmScreen #chatLog .date-scene-divider div {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #a47b91;
 }
 
-#dmScreen.date-scene #chatLog .chat {
-  max-width: 88%;
-  margin: 14px 0;
-  padding: 13px 16px;
+/* デート開始後の相手のメッセージ */
+#dmScreen #chatLog .chat.date-chat {
   border: 1px solid #ead5df;
   border-radius: 15px;
   box-shadow: 2px 3px 0 #ead5df;
@@ -2036,13 +2022,14 @@ body:has(#gettingStartedScreen:not(.hidden)) nav {
   font-size: 15px;
 }
 
-#dmScreen.date-scene #chatLog .chat.theirs {
+#dmScreen #chatLog .chat.date-chat.theirs {
   border-top-left-radius: 4px;
   background: #fffefd;
   color: #493b42;
 }
 
-#dmScreen.date-scene #chatLog .chat.mine {
+/* デート開始後の自分のメッセージ */
+#dmScreen #chatLog .chat.date-chat.mine {
   margin-left: auto;
   border-color: #e8c1d5;
   border-top-right-radius: 4px;
@@ -2050,17 +2037,17 @@ body:has(#gettingStartedScreen:not(.hidden)) nav {
   color: #633d50;
 }
 
-#dmScreen.date-scene #replyPanel {
+/* デート中の返信欄 */
+#dmScreen #replyPanel.date-scene {
   margin-top: 18px;
   border-color: #e8cbd8;
   background: rgba(255,255,255,.88);
 }
 
-#dmScreen.date-scene #replyHeading {
+#dmScreen #replyPanel.date-scene #replyHeading {
   color: #9b5578;
   font-weight: 900;
 }
-
 /* ===== ブランドロゴ・オンボーディング統一 ===== */
 
 /* タイトル：OSHIとMATCHを同じサイズに */
