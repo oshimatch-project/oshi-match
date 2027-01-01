@@ -5248,19 +5248,19 @@ function renderChatContent(name){
   }
   
   var chat = state.chats[name] || [];
-
-  // 主要3人のデート中だけ専用デザインに切り替える
+  // デート開始イベントがあるか確認
   var isDateScene = chat.some(function(m){
     return m.event === "kuya_date_started" ||
            m.event === "reita_date_started" ||
            m.event === "fuwa_date_started";
   });
 
-  var dmScreenElement = document.getElementById("dmScreen");
-  if(dmScreenElement){
-    dmScreenElement.classList.toggle("date-scene", isDateScene);
-  }
+  // 返信欄だけデート専用デザインにする
+  var replyPanel = document.getElementById("replyPanel");
 
+  if(replyPanel){
+    replyPanel.classList.toggle("date-scene", isDateScene);
+  }
   var chatHtml = "";
 
   var replyPanel = document.getElementById("replyPanel");
